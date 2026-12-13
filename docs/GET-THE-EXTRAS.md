@@ -125,6 +125,8 @@ These make pictures on the church's own computer: no account, no per-image cost,
 | Depth Anything V2 Small (Apache-2.0) | `npm run image:depth`: depth maps for 2.5D plates (also used by `npm run ingest:depth`) | the command below | 99 MB |
 | Real-ESRGAN (BSD-3-Clause) | `npm run image:upscale`: sharper, larger copies | the commands below | 52 MB |
 | macOS Vision (built in) | `npm run image:cutout` and `npm run qa:read` | nothing to install | — |
+| RIFE (MIT) | `npm run video:smooth`: smooth slow motion and higher frame rates for filmed footage | the commands below | 35 MB kept (436 MB download) |
+| EA's IRIS (BSD-3-Clause) | `npm run qa:iris`: second opinion on flashing, red flashes and harmful striped patterns | built from source (below); needs `cmake ninja nasm automake` from Homebrew | about 5 GB while building, under 600 MB after (the build caches in `vcpkg/buildtrees`, `packages` and `downloads` can be deleted) |
 
 ```bash
 mkdir -p ~/.cache/sermon-studio && curl -L -o ~/.cache/sermon-studio/depth_anything_v2_vits.onnx https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx
@@ -134,7 +136,25 @@ mkdir -p ~/.cache/sermon-studio && curl -L -o ~/.cache/sermon-studio/depth_anyth
 mkdir -p ~/.local/share/sermon-studio && cd ~/.local/share/sermon-studio && curl -L -o realesrgan.zip https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-macos.zip && unzip -o realesrgan.zip -d realesrgan && chmod +x realesrgan/realesrgan-ncnn-vulkan && rm realesrgan.zip
 ```
 
-On Windows or Linux, `image:make` and `image:cutout` are not available. Real-ESRGAN has builds for both on the same release page; put the program in the same folder.
+```bash
+mkdir -p ~/.local/share/sermon-studio/rife && cd ~/.local/share/sermon-studio && curl -L -o rife.zip https://github.com/nihui/rife-ncnn-vulkan/releases/download/20221029/rife-ncnn-vulkan-20221029-macos.zip && unzip -o -j rife.zip "rife-ncnn-vulkan-20221029-macos/rife-ncnn-vulkan" -d rife && unzip -o rife.zip "rife-ncnn-vulkan-20221029-macos/rife-v4.6/*" && mv rife-ncnn-vulkan-20221029-macos/rife-v4.6 rife/ && rm -rf rife.zip rife-ncnn-vulkan-20221029-macos && chmod +x rife/rife-ncnn-vulkan
+```
+
+IRIS (the build compiles OpenCV and FFmpeg once, which takes a while):
+
+```bash
+brew install cmake ninja nasm automake
+```
+
+```bash
+mkdir -p ~/.local/share/sermon-studio && cd ~/.local/share/sermon-studio && git clone https://github.com/microsoft/vcpkg.git && ./vcpkg/bootstrap-vcpkg.sh -disableMetrics && git clone https://github.com/electronicarts/IRIS.git iris
+```
+
+```bash
+cd ~/.local/share/sermon-studio/iris && VCPKG_ROOT=~/.local/share/sermon-studio/vcpkg cmake --preset macos-release -DBUILD_EXAMPLE_APP=ON -DBUILD_TESTS=OFF && cmake --build --preset macos-release
+```
+
+On Windows or Linux, EA's IRIS release page has a ready-made app: unzip it and set `IRIS_APP` to the path of `IrisApp`. RIFE has Windows and Linux builds on its release page too. `image:make` and `image:cutout` are not available there. Real-ESRGAN has builds for both on the same release page; put the program in the same folder.
 
 ## 8. Check the result
 

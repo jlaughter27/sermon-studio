@@ -88,6 +88,7 @@ For a photographic or painterly world (a hillside fold, an olive tree at dusk, a
 - **`npm run image:cutout -- <image>`** lifts the subject onto transparency, for layering: the tree in front, the words behind its branches.
 - **`npm run image:depth -- <image>`** makes the depth map `<DepthPlateStage>` needs for slow 2.5D parallax. It finds the map by name.
 - **`npm run image:upscale -- <image> --scale=2`** gives a sharper, larger copy, for parallax room or very wide walls.
+- **`npm run video:smooth -- <clip> --slow=2`** (or `--fps=60`) makes smooth slow motion or a higher frame rate from filmed footage, with RIFE. It is for real video in micro-films, loops and worship backgrounds; rendered slides already have every frame.
 
 ## Free textures (included)
 
@@ -133,7 +134,7 @@ Before rendering anything long:
 - `npm run deck:fit` (every approved word on screen, in order, at readable sizes) and `npm run deck:lint` (house rules).
 - `npm run qa:deck:guides` (contact sheet with the safe area drawn) for layouts that are not custom scenes.
 - For loops: `node scripts/qa-deck.mjs --prefix=<prefix> --mode=ambient-loop` checks the seam.
-- After export: `npm run qa:read` (reads the words back off each finished frame, to catch covered, clipped or faint words) and `npm run qa:motion`. It reports when each clip comes to rest (guide: 3.2 s), fails flashing that breaks the WCAG three-flashes rule, and notes big brightness jumps between slides, slides that look alike, and groups of slides that share one layout.
+- After export: `npm run qa:read` (reads the words back off each finished frame, to catch covered, clipped or faint words) and `npm run qa:motion`. Where IRIS is installed, also run `npm run qa:iris`: EA's analyser adds red flashes, extended flashing and harmful striped patterns. It reports when each clip comes to rest (guide: 3.2 s), fails flashing that breaks the WCAG three-flashes rule, and notes big brightness jumps between slides, slides that look alike, and groups of slides that share one layout.
 - Then `npm run critique:packet -- <deck>` and hand `out/critique/<deck>/REVIEW.md` to a fresh agent (the `frame-critic` skill). Measurements settle geometry; the critic judges taste. At most two rounds.
 - Look at the frames yourself as well.
 

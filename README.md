@@ -73,6 +73,8 @@ The commands you will use most:
 | `npm run forge:preview -- <effect>` · `forge:render` | seamless background loops rendered in Blender (optional, free) |
 | `npm run retro:show` · `retro:add` | what this church loved and never wants again, read before every build |
 | `npm run image:make` · `image:cutout` · `image:depth` · `image:upscale` | pictures made on this computer, free (optional, Apple Silicon) |
+| `npm run video:smooth -- <clip>` | smooth slow motion for filmed footage (optional) |
+| `npm run qa:iris` | EA's IRIS second opinion on flashing, red flashes and striped patterns (optional) |
 
 ## Try it in a few minutes
 
