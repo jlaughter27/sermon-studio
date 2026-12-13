@@ -1,21 +1,39 @@
 ---
 name: custom-sermon-build
-description: The main weekly job. Design this week's slides as one custom set, where every slide is its own scene and one visual idea runs through the whole message, the way the Advent "No More Dividing Walls" set was built. Use whenever a pastor shares a manuscript or asks for this week's slides, unless they ask for the quick plain version.
+description: The main weekly job. Dream up and design this week's slides as one custom set, where every slide is its own scene and one visual idea grows, builds and pays off as the sermon moves, the way the Advent "No More Dividing Walls" set was made. Use whenever a pastor shares a manuscript or asks for this week's slides, unless they ask for the quick plain version.
 ---
 
-# Build this week's slides as a custom set
+# Dream up this week's set
 
-This is what the studio is for. Plain template slides are a fallback for a short week. The goal every week is a set that could only belong to *this* message: one visual idea, born from the sermon, that changes slide by slide as the sermon moves.
+This is the creative heart of the studio, and you are the designer. The pastor did not install this to get templates. They want a set that only *this* sermon could have: one image found in the message that grows, builds on itself and pays off as the sermon moves, so the slides tell the sermon's story alongside the preacher.
 
-**Study the example before your first build:** `docs/examples/ADVENT-PEACE-WALKTHROUGH.md` walks through all 20 slides of a real message. Watch the clips in `samples/clips/custom-*.mp4`.
+**Take creative liberties.** Invent images the manuscript never describes, if they are true to what the slide means. Let scenes play on each other. Turn the outline into structure. Bridge two ideas with a picture nobody asked for. Propose a wordless beat before the turn. The pastor approves the direction before you build, so be bold in what you propose.
 
-## What never changes
+Before your first build, study what that looks like: `docs/examples/ADVENT-PEACE-WALKTHROUGH.md` (20 slides, slide by slide) and the clips in `samples/clips/custom-*.mp4`.
 
-- **The words come from the approved slide plan.** Scripture is shown word for word as it is in the manuscript, never shortened, never fetched. The preacher's sentences are kept. Scenes receive the words through props; never type them into a scene file.
-- **Everything readable is drawn with `FitBlock`** (`src/core/FitText.tsx`) inside the safe area, at this screen's minimum sizes (`useType()` in the series `theme.tsx`). That is how `npm run deck:fit` confirms every word is on screen and readable. A scene that draws text any other way cannot be checked, and the check says so.
-- **The preacher approves twice:** the words (the plan) and the ideas (the design brief), before you build.
-- **Each clip settles within about 3 seconds and holds its last picture still** (unless the church's booth loops; see `church.config.json`).
-- **Nothing that costs money and no new installs without a clear yes.**
+## What is fixed, and what is yours
+
+| Fixed (never bend these) | Yours (dream) |
+|---|---|
+| The words: scripture word for word from the manuscript, never shortened or fetched; the preacher's sentences kept. Scenes take the words from the approved plan through props. | The governing image, the metaphors, the materials, the colour story within the series look |
+| Readability: every word drawn with `FitBlock` inside the safe area, at this room's minimum sizes, so `npm run deck:fit` can confirm it | Layout, composition, scale, what happens in the wings |
+| The pastor approves the words, then the design direction, before you build | Motion, and what it means: things build, break, stitch, fall, rise, turn into other things |
+| Clips settle in about 3 seconds and hold their last picture (unless the booth loops) | How scenes connect: build-ups, callbacks, reversals, payoffs across the whole message |
+| Nothing that costs money; no installs without a yes | Short added accent lines, and wordless visual beats, proposed for approval |
+
+Everything in the right-hand column is open. If an instruction below ever seems to stop a good idea that keeps the left-hand column, the good idea wins.
+
+## How the Advent set dreamed
+
+The sermon was about peace and the walls that block it. The designer did not illustrate each sentence separately. It found one image, walls, and let it carry the whole message:
+
+- **The outline became structure.** The sermon named four walls (sin, past hurt, resentment, shame). They became four courses of a wall, one per slide, each slamming onto the last while the earlier ones dimmed. Because each clip starts where the last one ended, the congregation watched one wall rise across four slides.
+- **The scripture slide became the event.** The wall that had just been built tears open *on* the slide that reads "But now in Christ Jesus… he has destroyed the barrier, the dividing wall of hostility."
+- **Scenes played on each other.** The torn wall's two sides are stitched into one sheet with gold sutures ("one new humanity"), then its blocks tumble into the wings ("he broke down the wall"), and on the last slide the final remnants peel off the edges ("no more dividing walls"). The image kept paying off.
+- **It invented bridges.** "Peace was promised at the manger and finished at the cross" became the Bethlehem star lighting a manger whose shadow stretches across the floor into a cross. "Promise, path, proof" became a triptych of star, cross and empty tomb. "Far away… without God" became a lone star cut off by a torn fault line. The manuscript describes none of these pictures; the designer read the meaning and made them, and the pastor singled out the manger-to-cross slide as a favourite.
+- **It added accents.** Short script lines framed slides without touching a sentence: "A truce isn't peace", "But now in Christ Jesus", "From Bethlehem to Calvary", "Vertical peace creates horizontal courage", "Open doors, open lives".
+
+That is the bar: a set that plays on itself and on the sermon's outline and meaning, not a run of nice backgrounds.
 
 ## The order of work
 
@@ -25,27 +43,30 @@ This is what the studio is for. Plain template slides are a fallback for a short
 npm run deck:from-manuscript -- "<manuscript>" --series="…" --title="…" --custom --plan-only
 ```
 
-This writes `manuscripts/<name>.plan.md`: exactly what will be on screen, slide by slide, with long passages split so they stay readable. Read every "PLEASE CHECK" note. Show the preacher the slide list and fix the plan until they say the words are right. `--custom` is remembered in the plan (`# Build: custom`).
+This writes `manuscripts/<name>.plan.md`: exactly what will be on screen, with long passages split so they stay readable. Read every "PLEASE CHECK" note. Show the pastor the slide list and fix the plan until they say the words are right. The plan remembers the custom build (`# Build: custom`).
 
-### 2. Read the whole manuscript as a designer
+### 2. Dream before you design
 
-Read it start to finish before thinking about any single slide. Write down:
+Read the whole manuscript, start to finish, before thinking about any one slide.
 
-- **The governing image.** The one concrete picture the sermon keeps returning to. In the Advent example it was walls: the wall of sin, the walls between people, the dividing wall Christ tore down. Look for it in the central passage, the title, the illustrations, the closing line. If the preacher has one in mind, use theirs.
-- **The arc.** Where it opens, where the tension builds, **the turn** (the moment the gospel breaks in: "But now in Christ Jesus…"), and the landing.
-- **The series.** If this week belongs to a series, keep its palette, materials and type. Look in `src/bespoke/` for last week's folder and its `theme.tsx`, and at `lockedSeriesTheme` in `studio-memory/concept-ledger.json`. The governing image changes week to week; the series look does not.
+1. **Map the sermon.** Write out its movements: the opening, the problem, how the tension builds (often the numbered points), **the turn** (where the gospel breaks in), the application, and the landing. Note where the central passage is read.
+2. **Gather raw material.** List every concrete thing the sermon touches: objects, places, actions, stories, the images inside the scripture itself (walls, water, bread, seed, road, light, door, stone, table…). The best governing image is usually already in the text, waiting.
+3. **Pitch three directions.** Write three genuinely different governing images. For each: one paragraph on why it is true to this sermon, and the three moments it would create (how it begins, what happens at the turn, how it lands). Push past the first, obvious idea at least once.
+4. **Choose the one with the richest arc.** The strongest image can *change*: it can be built, broken, filled, emptied, lit, grown, opened, joined. An image that only sits there gives you twenty backgrounds. An image that changes gives you a story.
+5. **If this week is part of a series, keep the series look** (palette, materials, type) from last week's `src/bespoke/<last week>/theme.tsx` and `lockedSeriesTheme` in `studio-memory/concept-ledger.json`. The governing image is new each week. A callback to last week's image is a gift, when it fits.
 
 ### 3. Write the design brief
 
-Copy `manuscripts/DESIGN-BRIEF-TEMPLATE.md` to `manuscripts/<name>.design.md` and fill it in:
+Copy `manuscripts/DESIGN-BRIEF-TEMPLATE.md` to `manuscripts/<name>.design.md`. It holds:
 
-- **Series language:** palette (and what each colour means), the material (paper, stone, light, glass…), the type pairing, the motion personality.
-- **The motif's arc:** one line per slide saying what state the governing image is in. This is what makes a set feel built "slide after slide" instead of twenty separate graphics.
-- **Each slide:** its words (first line from the plan), its role in the arc, a visual idea born from *that slide's own* nouns and verbs, the layout (different from the slide before), what the motion means, and what carries over from the previous slide.
-- **Hero moments:** at most two big set pieces per message. Usually the turn and the landing.
-- **Accents:** short added lines that frame a slide, like "From Bethlehem to Calvary" or "But now in Christ Jesus". List each one as *added*, so the preacher can approve or strike it. Accents never replace or alter the preacher's sentences.
+- the three directions you considered, and the one you chose;
+- the series look;
+- **the image's journey**: one line per slide saying what state it is in. Read it top to bottom; it should feel like a story;
+- **devices**: where it builds up, where it turns, where it calls back, where it pays off;
+- one block per slide: its role, the picture (from its own words and its place in the journey), layout, what the motion means, and what carries over from the slide before;
+- **liberties you are proposing**: accent lines, invented bridge images, wordless beats (a `[BLANK]` slide in the plan, designed as a scene). List each so the pastor can keep or strike it.
 
-Then show the preacher the brief: the governing image, the arc, and one line per slide. Adjust until they are excited about it.
+Show the pastor the chosen direction, the journey, and one line per slide. Mention the two directions you did not choose, in a sentence each; they may prefer one. Adjust until they are excited. If they are only satisfied, dream again.
 
 ### 4. Build
 
@@ -57,18 +78,20 @@ npm run deck:from-manuscript -- manuscripts/<name>.plan.md --select
 npm run scene:new -- --all
 ```
 
-The first command makes the deck; every slide shows a plain kit version of its words until its scene exists. The second writes `src/bespoke/<name>/theme.tsx` (the series language), one starting scene per slide, and registers them. Starting scenes already take their words from the plan, draw them with `FitBlock`, and move with the motion library. Your job is the design.
+The first command builds the deck. Every slide shows a plain version of its words until its scene exists, so it always renders. The second command writes `src/bespoke/<name>/theme.tsx` (the series look) and one starting scene per slide, and registers them.
 
-1. **Set the series language in `theme.tsx` first** (colours, fonts, the ground), so every scene shares it.
-2. **First pass, all slides:** layout, the main shape of each visual idea, text in place. Render the contact sheet (`npm run deck:fit`) and read the arc in order. Does the motif visibly travel from slide to slide?
-3. **Second pass, slide by slide:** motion and detail. Use the motion library (`CLAUDE.md` section 2A): pick the weight by what the thing is (`"text"`, `"label"`, `"card"`, `"sheet"`, `"wall"`), pass `travelPx` for large shapes, wrap fast large shapes in `<MotionBlur>`, multiply ambient motion by `m.rest`.
-4. **Continuity:** when the arc continues across slides, start each scene where the previous one ended. In the example, slides 5–8 each show the earlier wall courses already in place (dimmed) and add one more; the booth's cut from one clip to the next then feels like one wall being built.
-5. **Scripture slides stay quiet.** The motif frames the passage and never competes with it. Highlight a key phrase at most.
-6. **Accents** that the preacher approved go in the scene as design text, with a comment `// accent, approved in the brief`.
+**The starting scenes are scaffolding, deliberately plain.** Keep only their contract: words come from props, every readable word goes through `FitBlock`, and motion uses `useMotion()`. Replace the composition entirely with your design. A scene that still looks like the starting scene is not designed.
 
-Files stay under about 800 lines; one file per scene is the default.
+1. **Set the series look in `theme.tsx`** so every scene shares palette, materials, type and motion feel.
+2. **Build the journey first.** Rough in every slide (the main shapes, the state of the image, the text in place), then render the contact sheet (`npm run deck:fit`) and read it in order. Does the image visibly travel, build and pay off? Fix the story before polishing any one slide.
+3. **Then make each slide sing:** motion, detail, light, texture. Use the motion library (`CLAUDE.md` section 2A). Pick the weight by what the thing is (`"text"`, `"label"`, `"card"`, `"sheet"`, `"wall"`). Pass `travelPx` for big shapes, wrap fast big shapes in `<MotionBlur>`, and multiply ambient motion by `m.rest` so the last frame holds still.
+4. **Continuity is a device, not a rule.** When the journey continues, open the scene in the state the previous one ended in (the earlier wall courses already standing), then move it on. When the sermon turns, let the image turn too.
+5. **On scripture slides the passage is the hero, and the scene responds to it.** Keep the words clear and calm, and let the world around them do something meaningful: the wall tears open, a fault line isolates, an arch frames, a city descends in the wings.
+6. **Approved accents** go in the scene as design text, marked `// accent, approved in the brief`.
 
-### 5. Check
+Keep files under about 800 lines; one file per scene is the default.
+
+### 5. Check: the words and the story
 
 ```bash
 npm run deck:fit
@@ -80,12 +103,19 @@ Every slide must show ✓: no "WORDS DIFFER", no "not measured", nothing too sma
 npm run deck:lint
 ```
 
-Fix every ✗. A `[not-designed-yet]` warning lists slides still showing the plain kit version.
+Fix every ✗. Warnings list slides still plain or with unfilled design notes.
 
-Then look, properly:
+Then judge it as a designer:
 
-- Open the contact sheet (`out/qa/<name>/fit-sheet.jpg`) and read the whole set in order, as the congregation will.
-- **Get an independent critique.** Give a fresh agent (one that has not seen your reasoning) the brief, the contact sheet, and three frames from each clip (start, middle, last). Ask it to judge: can every word be read from the back row? Does each slide's picture say something about its own words? Does the governing image travel and develop? Is anything generic, cluttered or just decoration? Fix what it finds, then look again.
+- **Read the contact sheet in order** (`out/qa/<name>/fit-sheet.jpg`), as the congregation will meet it. Can you tell the sermon's story from the pictures alone?
+- **Get an independent critique.** Give a fresh agent (one that has not seen your reasoning) the brief, the contact sheet, and three frames from each clip (start, middle, last). Ask it:
+  - Is every word readable from the back row?
+  - Does each picture say something about its own words?
+  - Does the image build and pay off across the set?
+  - Which slides feel generic, timid or merely decorative?
+  - Where could the set be braver?
+
+  Fix what it finds, then look again.
 
 ### 6. Export and hand over
 
@@ -97,16 +127,30 @@ npm run export:sunday
 npm run qa:motion
 ```
 
-Only hand over a pack the export says is fully verified. Tell the person the folder, the number of clips, and how the booth plays them. After a big change to motion, compare the settled last frames with the previous render, so nothing quietly disappeared.
+Only hand over a pack the export says is fully verified. Tell the pastor the folder, the number of clips, how the booth plays them, and, in two sentences, the story the set tells. After a big change to motion, compare the settled last frames with the previous render, so nothing quietly disappeared.
+
+## A designer's toolkit (ideas, not a menu)
+
+- **Build-up:** an image accumulates across slides as the sermon's points accumulate (courses of a wall, stones on an altar, threads on a loom, steps up a hill).
+- **The turn as an event:** whatever was built breaks, opens, fills or lights up on the slide where the gospel breaks in.
+- **Transformation:** one object becomes another and carries the meaning across (a manger's shadow becomes a cross; a seed becomes a tree; a broken wall becomes a doorway).
+- **Callback and payoff:** something set up early returns changed at the end (the wall's last remnants peel away on the final slide).
+- **Split and join:** two sides that the sermon reconciles are drawn apart, then joined (two sheets stitched into one).
+- **The outline as architecture:** numbered points become courses, panels, stations, steps or chapters of one object.
+- **Scale:** move from a macro detail to the wide world, or the reverse, to mirror the sermon zooming out to "all things new".
+- **Light as grace:** keep one colour or light for what God does, and let it grow as the sermon moves.
+- **Silence:** a wordless beat before the turn, or plenty of empty space on a prayer slide, can be the strongest slide in the set.
+
+For moments that need more than drawn shapes and type (photographic depth plates, symbol morphs, micro-films, characters, 3D, Blender atmosphere plates), see `.claude/skills/studio-toolbox/SKILL.md`. Earlier builds in `src/anthology/`, `src/complex/` and `src/samples/` show techniques. They are not a menu to reskin. `npm run studio:interpret` checks a deck for ideas that repeat earlier builds; its suggested metaphors come from a fixed list and are never your idea.
+
+## On an LED wall
+
+- Use warm white, not pure white.
+- No full-frame blur filters.
+- Drive motion from the frame number only; never `Math.random()`.
+- Big shapes never cross the screen in a flash; the speed limit handles this.
+- At most two huge set-piece moments per message (usually the turn and the landing), so they keep their weight.
 
 ## When the plain version is right
 
-A short week, a guest speaker, or a preacher who wants simple: build without `--custom` (or switch with `--kit`), and the `sunday-deck` skill covers the rest. A custom build can also ship with a few slides left plain; the deck check lists them so it is never a surprise.
-
-## Craft notes
-
-- **One image, many states, beats many images.** Twenty unrelated graphics feel like a template library. One idea that changes as the sermon moves feels like the sermon.
-- **The picture should be impossible without the words.** "Christmas got them a truce" became two trench fronts with a thin truce wire that snaps; "peace was promised at the manger and finished at the cross" became the star lighting a manger whose shadow stretches into a cross. If a slide's idea would fit any sermon, it is not done.
-- **Earlier work is reference, not a menu.** `src/anthology/`, `src/complex/`, `src/samples/` and past series show techniques. Do not reskin them. `npm run studio:interpret` checks a deck for ideas that repeat earlier builds (`studio-memory/concept-ledger.json`). Treat its suggested metaphors as a check, not as your idea.
-- **Pacing:** vary the layout every slide, ration the hero moments, give prayer and reflection slides room to breathe.
-- **On an LED wall:** warm white instead of pure white, no full-frame blur filters, motion only from the frame number (never `Math.random()`), and big shapes that never cross the screen in a flash.
+A short week, a guest speaker, or a pastor who wants simple: build without `--custom`, or switch an existing plan with `--kit`, and use the `sunday-deck` skill. A custom set can also ship with a few slides left plain; the deck check lists them, so that is never a surprise.

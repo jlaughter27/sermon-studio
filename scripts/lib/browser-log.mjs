@@ -41,7 +41,7 @@ export function createBrowserLogFilter() {
     const count = missing.size;
     console.log(
       `\nNote: ${count > 0 ? `${count} ` : ""}licensed typeface and artwork files used by the hand-built showcase scenes are not in this folder ` +
-        "(docs/ASSETS-NOT-INCLUDED.md). The Paper & Ink slides do not use them. A slide that does need one stops with an error naming the file."
+        "(docs/GET-THE-EXTRAS.md). The Paper & Ink slides do not use them. A slide that does need one stops with an error naming the file."
     );
   };
 

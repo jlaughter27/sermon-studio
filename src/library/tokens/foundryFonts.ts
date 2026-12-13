@@ -92,7 +92,7 @@ export function ensureFoundryFonts(extra: LocalFontSpec[] = []): void {
       if (missing.length > 0) {
         // Informational on purpose: the render scripts collect this and say it once (scripts/lib/browser-log.mjs).
         console.info(
-          `${missing.length} licensed typeface file(s) are not in public/fonts/, so scenes that ask for them use a fallback typeface. See docs/ASSETS-NOT-INCLUDED.md.`
+          `${missing.length} licensed typeface file(s) are not in public/fonts/, so scenes that ask for them use a fallback typeface. See docs/GET-THE-EXTRAS.md.`
         );
       }
       fontsReady = true;

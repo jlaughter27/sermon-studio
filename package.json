@@ -9,6 +9,8 @@
     "studio:sunday": "node scripts/setup-church.mjs --mode=sunday",
     "studio:all": "node scripts/setup-church.mjs --mode=all",
     "doctor": "node scripts/doctor.mjs",
+    "extras:check": "node scripts/extras.mjs check",
+    "extras:place": "node scripts/extras.mjs place",
     "setup:church": "node scripts/setup-church.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test scripts/lib/*.test.mjs",

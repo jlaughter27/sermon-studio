@@ -104,14 +104,14 @@ else add("info", "PDF manuscripts", "poppler is not installed, so PDF manuscript
 if (version("ffmpeg", ["-version"])) add("ok", "Video checks", "system ffmpeg found");
 else add("info", "Video checks", "no system ffmpeg; the copy that comes with Remotion is used instead (slower, works)");
 
-// ── 6. Artwork and typefaces that are not part of the shared copy ────────────
+// ── 6. Extras: typefaces, textures, video and plates a shared copy leaves out ──
 try {
-  const manifest = readJson("public/ASSETS.manifest.json");
-  const absent = manifest.filter((entry) => entry.redistributable !== true && !exists(entry.path));
-  if (absent.length === 0) add("ok", "Extra artwork", "every file the hand-built showcase scenes use is present");
-  else add("info", "Extra artwork", `${absent.length} licensed typefaces, photos and videos used by the hand-built showcase scenes are not in this copy`, "Not needed for Sunday slides (the Paper & Ink kit draws everything itself). See docs/ASSETS-NOT-INCLUDED.md to add your own.");
+  const { EXTRAS } = await import("./lib/extras.mjs");
+  const absent = EXTRAS.filter((e) => !exists(`public/${e.path}`));
+  if (absent.length === 0) add("ok", "Extras", "typefaces, textures, video and plates are all in place");
+  else add("info", "Extras", `${absent.length} of ${EXTRAS.length} typefaces, textures, video clips and plates are not in this copy`, "Recommended before the first custom set (new sets and the plain kit work without them):  npm run extras:check   then docs/GET-THE-EXTRAS.md");
 } catch {
-  add("info", "Extra artwork", "no asset list found (public/ASSETS.manifest.json)");
+  add("info", "Extras", "could not read scripts/lib/extras.mjs");
 }
 
 // ── 7. Internet (typefaces for the older themes are fetched when a render starts) ──

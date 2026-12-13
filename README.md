@@ -50,7 +50,7 @@ Plain-language guide for people: [docs/INSTALL-FOR-PASTORS.md](docs/INSTALL-FOR-
 
 Start with [docs/START-HERE.md](docs/START-HERE.md) and follow it from the top: install check, the questions to ask the church, the screen test. `CLAUDE.md` holds the rules for working in this folder.
 
-**Every week, build a custom set.** Follow `.claude/skills/custom-sermon-build/SKILL.md` and study [the worked example](docs/examples/ADVENT-PEACE-WALKTHROUGH.md) first. The plain kit (`.claude/skills/sunday-deck/`) is the fallback for short weeks, not the goal.
+**Every week, dream up a custom set.** Follow `.claude/skills/custom-sermon-build/SKILL.md` and study [the worked example](docs/examples/ADVENT-PEACE-WALKTHROUGH.md) first. You are the designer: only the words and readability are fixed, and the rest is yours to imagine, with the pastor's approval of the direction. The plain kit (`.claude/skills/sunday-deck/`) is the fallback for short weeks, not the goal.
 
 The commands you will use most:
 
@@ -58,6 +58,7 @@ The commands you will use most:
 |---|---|
 | `npm install` | installs the studio's packages (once) |
 | `npm run doctor` | says whether this folder is ready and what the next step is |
+| `npm run extras:check` | lists the typefaces, textures, video and plates still to gather ([guide](docs/GET-THE-EXTRAS.md)) |
 | `npm run setup:church -- --name=… --width=… --height=…` | saves the church's answers |
 | `npm run screen:test` | makes the test pattern for the real screen |
 | `npm run deck:from-manuscript -- "<file>" --custom --plan-only` | the exact words for every slide, for the preacher to approve |
@@ -85,7 +86,7 @@ The clips land in `out/sunday-pack/sample-psalm-23/`. The first render downloads
 
 ## What is not in this folder
 
-- **Some typefaces, photos, video and textures.** New custom sets and the plain version do not need any of them. Some of the existing showcase scenes do, and the Advent example shows its paper as a flat colour without them; [docs/ASSETS-NOT-INCLUDED.md](docs/ASSETS-NOT-INCLUDED.md) lists each file and where it goes.
+- **Some typefaces, textures, video clips and photographic plates** that may not be passed on. New custom sets and the plain version do not need them; the showcase scenes, gold-foil lettering and depth plates do. Your assistant can gather them for you: [docs/GET-THE-EXTRAS.md](docs/GET-THE-EXTRAS.md) gives it every file, the official place to get it (the typefaces are free from Fontshare), what to look for when a replacement is needed, and a command that puts each file in place. `npm run extras:check` shows what is still missing.
 - **A church's settings.** `church.config.json` starts as a placeholder until setup is done.
 
 ## Good to know

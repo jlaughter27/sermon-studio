@@ -13,8 +13,8 @@
  *   - this church's sermon decks and slide plans, its audit notes and audit history
  *   - installed third-party skills (.agents/) and every symbolic link
  * It also replaces this church's name, city and web address in text files with neutral
- * placeholders, points the active deck at the bundled sample message, and writes
- * docs/ASSETS-NOT-INCLUDED.md. It then scans the result and fails if anything identifying is left.
+ * placeholders, and points the active deck at the bundled sample message (docs/GET-THE-EXTRAS.md
+ * tells the receiving church how to get what was left out). It then scans the result and fails if anything identifying is left.
  *
  * The output folder is replaced on every run, except for its `.git` folder (so the shared
  * repository keeps its history). It never touches git and never uses the network.
@@ -224,56 +224,7 @@ try {
 }
 if (!fs.existsSync(path.join(OUT, "src/activeDeck.ts"))) fail("The sample deck was built but src/activeDeck.ts was not written.");
 
-// docs/ASSETS-NOT-INCLUDED.md — what was left out and which scenes look for it.
-const sourceFiles = tracked.filter((rel) => /^src\/.*\.(ts|tsx)$/.test(rel) && fs.existsSync(path.join(OUT, rel)));
-const sourceText = new Map(sourceFiles.map((rel) => [rel, fs.readFileSync(path.join(OUT, rel), "utf8")]));
-const usersOf = (publicRel) => sourceFiles.filter((rel) => sourceText.get(rel).includes(publicRel));
-const leftOut = manifest.filter((entry) => entry.redistributable !== true && entry.path !== "public/plates/plates.manifest.json");
-const privateRefs = new Map();
-for (const [rel, text] of sourceText) {
-  for (const match of text.matchAll(/["'`](local\/[A-Za-z0-9_./-]+\.[a-z0-9]+)["'`]/g)) {
-    if (!privateRefs.has(match[1])) privateRefs.set(match[1], new Set());
-    privateRefs.get(match[1]).add(rel);
-  }
-}
-const row = (cells) => `| ${cells.join(" | ")} |`;
-const notIncluded = [
-  "# Artwork and typefaces that are not in this copy",
-  "",
-  "The weekly path (manuscript → Paper & Ink slides) needs **none** of these: that kit draws its paper in code and its typefaces arrive with `npm install`.",
-  "",
-  "The hand-built showcase scenes (`src/anthology/`, `src/samples/`, `src/complex/`, `src/library/`, `src/bespoke/`) were made for one church and use typefaces, photos, video and textures that may not be passed on. Those files were left out. A scene that looks for a missing file either falls back to a plain typeface or stops with a \"could not load\" message naming the file.",
-  "",
-  "To use one of those scenes, put your own file at the path it expects (below), inside `public/`. Keep anything you bought, and anything showing people, in `public/local/` — that folder is never committed.",
-  "",
-  "## Typefaces (free, but each church downloads its own copy)",
-  "",
-  "These come from Fontshare (fontshare.com). The licence lets you use them free; it does not let anyone hand the files on. Download each family, and save the variable `.woff2` files under `public/fonts/` with exactly these names. Without them the scenes that ask for them use a fallback typeface.",
-  "",
-  row(["File to add", "Used by"]),
-  row(["---", "---"]),
-  ...leftOut.filter((e) => e.path.startsWith("public/fonts/")).map((e) => row([`\`${e.path}\``, "`src/library/tokens/foundryFonts.ts` (loaded for the showcase scenes)"])),
-  "",
-  "## Photos, video and textures",
-  "",
-  row(["File the code looks for", "What it was", "Used by"]),
-  row(["---", "---", "---"]),
-  ...leftOut
-    .filter((e) => !e.path.startsWith("public/fonts/"))
-    .map((e) => row([`\`${e.path}\``, e.source ?? "", usersOf(e.path.replace(/^public\//, "")).map((f) => `\`${f}\``).join(", ") || "—"])),
-  "",
-  "## Private artwork (`public/local/`)",
-  "",
-  "These scenes were built around the original church's own series artwork. Supply your own image or audio at the same path, or change the path in the scene.",
-  "",
-  row(["File the code looks for", "Used by"]),
-  row(["---", "---"]),
-  ...[...privateRefs.entries()].sort().map(([file, users]) => row([`\`public/${file}\``, [...users].sort().map((f) => `\`${f}\``).join(", ")])),
-  "",
-  "`npm run doctor` counts how many of the listed files are present.",
-  "",
-].join("\n");
-write("docs/ASSETS-NOT-INCLUDED.md", notIncluded);
+// What was left out, and how to get each file, is docs/GET-THE-EXTRAS.md plus `npm run extras:check`.
 
 let sourceCommit = "";
 try {

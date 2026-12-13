@@ -8,7 +8,6 @@
  *   --json          Write structured report to `out/audit/latest-audit.json`
  */
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import sharp from "sharp";
@@ -184,20 +183,14 @@ const record = (id, status, detail) => results.push({ id, status, detail });
   }
 }
 
-// 7. skills-and-mcp-sync
+// 7. skills: the studio's own skills ship in .claude/skills/ (personal copies under ~/.agents/skills are optional)
 {
-  const skillPaths = [
-    path.join(os.homedir(), ".agents/skills/sermon-director/SKILL.md"),
-    path.join(os.homedir(), ".agents/skills/series-theme-forge/SKILL.md"),
-    path.join(os.homedir(), ".agents/skills/motion-qa-critic/SKILL.md"),
-  ];
-  const stale = skillPaths.filter(
-    (p) => !fs.existsSync(p) || !/V(?:4\.5|5\.\d|6\.\d|7\.\d)/.test(fs.readFileSync(p, "utf8"))
-  );
-  if (stale.length > 0) {
-    record("skills-and-mcp-sync", "WARN", `Skills missing V6/V7 header: ${stale.map((p) => path.basename(path.dirname(p))).join(", ")}`);
+  const needed = ["custom-sermon-build", "studio-toolbox", "setup-church", "sunday-deck"];
+  const missing = needed.filter((name) => !fs.existsSync(path.join(STUDIO_ROOT, ".claude/skills", name, "SKILL.md")));
+  if (missing.length > 0) {
+    record("skills-and-mcp-sync", "WARN", `Project skills missing from .claude/skills/: ${missing.join(", ")}`);
   } else {
-    record("skills-and-mcp-sync", "PASS", "All 3 permanent Sermon Studio skills synchronized at V6/V7");
+    record("skills-and-mcp-sync", "PASS", `All ${needed.length} studio skills present in .claude/skills/`);
   }
 }
 

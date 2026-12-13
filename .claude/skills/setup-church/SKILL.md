@@ -16,6 +16,10 @@ Run `npm run doctor` and report plainly what it says. It checks Node.js (20 or n
 
 Do not install anything without telling the person what and why, and getting a yes.
 
+## 1B. Offer the extras
+
+Run `npm run extras:check`. Tell the person, in a few lines, what a shared copy leaves out (Fontshare typefaces, foil and paper textures, a few video clips, photographic plates) and that new custom sets work without them, but the showcase scenes and the richest looks need them. If they want them, follow `docs/GET-THE-EXTRAS.md` step by step, asking before each download. Doing it now or after the interview are both fine.
+
 ## 2. Interview
 
 Ask the questions in `docs/START-HERE.md` section 2 in plain words, three or four at a time, not as one long form. Rules:

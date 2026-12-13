@@ -26,7 +26,7 @@ Scenes designed for one church's Advent message on a 1900 × 700 LED wall, using
 | `custom-scene-walls.gif` | the closing slide: two walls part |
 | `clips/custom-1-wall-breach.mp4` … `custom-4-walls-part.mp4` | the first six seconds of four scenes |
 
-These scenes use that church's own paper photographs, which are not included in this folder (see `docs/ASSETS-NOT-INCLUDED.md`), so in a shared copy the paper shows as a flat colour. You can still open the whole set in the Studio: `npm run deck:select -- advent-week2-peace-walls`. The scripture on them is quoted from the NIV and ESV as preached.
+These scenes use that church's own paper photographs, which are not included in this folder (see `docs/GET-THE-EXTRAS.md`), so in a shared copy the paper shows as a flat colour. You can still open the whole set in the Studio: `npm run deck:select -- advent-week2-peace-walls`. The scripture on them is quoted from the NIV and ESV as preached.
 
 ## Showcase: 25 more ideas
 
@@ -62,4 +62,4 @@ Ten-second clips of other things the engine has made, for inspiration. Like the 
 | S24 | [Topographic Mountain Ascent](showcase/s24-topographic-mountain-ascent.mp4) | contour lines rising for a Psalm of Ascent |
 | S25 | [Sunday Countdown Broadcast](showcase/s25-sunday-countdown-broadcast.mp4) | a countdown before the service, with sound-wave bars |
 
-The code for each one is in `src/samples/` (`AdventSamples.tsx` for S01–S06, `StudioSamplesA.tsx` to `StudioSamplesD.tsx` for the rest). S01–S08 and S12–S14 use photos, video or paper textures that are not in this folder, so they will not look the same if you render them yourself. All 25 are in the Studio sidebar (`npm run studio`, then the "03-Advent-Reimagined" and "04-Multi-Series-Showcase" folders), where you can play them and change the words.
+The code for each one is in `src/samples/` (`AdventSamples.tsx` for S01–S06, `StudioSamplesA.tsx` to `StudioSamplesD.tsx` for the rest). S01–S08 and S12–S14 use photos, video or paper textures that are not in this folder, so they will not look the same if you render them yourself. All 25 are in the Studio sidebar once the full library is switched on (`npm run studio:all`, then `npm run studio`; look in the "03-Advent-Reimagined" and "04-Multi-Series-Showcase" folders). `npm run studio:sunday` returns to the faster weekly view.

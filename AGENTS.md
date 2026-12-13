@@ -1,11 +1,12 @@
 # Sermon Studio — instructions for AI coding assistants
 
-This folder turns a sermon manuscript into a custom set of animated slide clips for a church's screen. **Its purpose is context-born design:** each week, read the whole sermon, find the one picture it keeps returning to, and design every slide as its own scene that carries that picture through the message. Plain template slides are only the fallback for a short week.
+This folder turns a sermon manuscript into a custom set of animated slide clips for a church's screen. **Its purpose is context-born design, with creative liberty.** Each week, read the whole sermon, find the one image it keeps returning to, and design every slide as its own scene, so the image builds, turns and pays off as the sermon moves. Invent pictures the manuscript never describes, when they are true to each slide's meaning. Only the words and readability are fixed; the rest is yours to dream, with the pastor's approval of the direction. Plain template slides are only the fallback for a short week.
 
 1. Run `npm run doctor`. It says whether the folder is ready and what the next step is.
-2. If the church has not been set up, follow `docs/START-HERE.md` from the top: install check, questions to ask the church, test pattern on the real screen, the sample message.
+2. If the church has not been set up, follow `docs/START-HERE.md` from the top: install check, gathering the extras (`docs/GET-THE-EXTRAS.md`: Fontshare typefaces, textures, video, plates, optional Blender), questions to ask the church, test pattern on the real screen, the sample message.
 3. Every week, follow `.claude/skills/custom-sermon-build/SKILL.md`, after studying `docs/examples/ADVENT-PEACE-WALKTHROUGH.md`.
-4. The full working rules are in `CLAUDE.md`. Read it before changing or creating any deck or scene. It applies to every assistant, not only Claude.
+4. For bigger instruments (depth plates, symbol morphs, micro-films, characters, 3D, Blender plates, new series looks) see `.claude/skills/studio-toolbox/SKILL.md`.
+5. The full working rules are in `CLAUDE.md`. Read it before changing or creating any deck or scene. It applies to every assistant, not only Claude.
 
 Rules that are never broken:
 

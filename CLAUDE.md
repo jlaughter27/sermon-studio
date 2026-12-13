@@ -6,9 +6,11 @@ Read `church.config.json`, `studio-memory/taste.json`, and `studio-memory/concep
 
 > **First time in this folder?** Run `npm run doctor`. If it says the church has not been set up (or `church.config.json` still shows the placeholder church), stop and follow `docs/START-HERE.md` from the top before making anything: install check, church and screen interview, test pattern on the real screen, then the sample message.
 >
-> **Weekly Sunday slides — a custom set for the message (the main job).** Follow `.claude/skills/custom-sermon-build/SKILL.md`; study `docs/examples/ADVENT-PEACE-WALKTHROUGH.md` first. Read the whole manuscript, find its governing image, write a design brief (`manuscripts/DESIGN-BRIEF-TEMPLATE.md`), get the preacher's approval, then design every slide as its own scene:
+> **Weekly Sunday slides — a custom set for the message (the main job).** Follow `.claude/skills/custom-sermon-build/SKILL.md`; study `docs/examples/ADVENT-PEACE-WALKTHROUGH.md` first. You are the designer: take creative liberties. Read the whole manuscript, pitch three governing images, choose the one with the richest arc, and let it build, turn and pay off across the slides. Only the words and readability are fixed. Write a design brief (`manuscripts/DESIGN-BRIEF-TEMPLATE.md`), get the preacher's approval, then design every slide as its own scene:
 > `npm run deck:from-manuscript -- "<manuscript>" --custom --plan-only` → preacher approves the words → design brief approved → `npm run deck:from-manuscript -- manuscripts/<name>.plan.md --select` → `npm run scene:new -- --all` → design each scene → `npm run deck:fit` (every slide ✓) → `npm run export:sunday` → `npm run qa:motion`.
 > Custom scenes take their words from the plan (props) and draw all readable text with `FitBlock` (`src/core/FitText.tsx`), which **refuses text below the screen's minimum size** and lets `deck:fit` confirm every approved word is on screen — split the text, never bypass the check.
+>
+> **Bigger instruments** (depth plates, symbol morphs, micro-films, characters, 3D, Blender plates, series looks): `.claude/skills/studio-toolbox/SKILL.md`. **A shared copy** gathers its missing typefaces, textures, video and plates with `docs/GET-THE-EXTRAS.md` and `npm run extras:check`.
 >
 > **Short week:** the plain **Paper & Ink kit** (`src/kits/paper-ink/`, layouts `kit-*`, skill `sunday-deck`): the same command without `--custom`. It is a fallback, not the goal.
 >
@@ -22,7 +24,7 @@ Read `church.config.json`, `studio-memory/taste.json`, and `studio-memory/concep
   1. A newly invented **`visualMetaphor`** born directly from the slide's text (never recycled from `concept-ledger.json` unless `allowReferenceReuse: true`).
   2. A distinct **`spatialTopology`** (`horizontal-musical-staff`, `wing-loom-convergence`, `diagonal-kenosis-staircase`, `macro-specimen-split`, `asymmetric-negative-void`, `cantilever-counterweight`, `interlocking-typographic-architecture`, etc.) so consecutive slides never default to identical centered `kicker + script + wordmark + subtitle` stacks.
   3. A **`kineticMechanism`** where frame-driven motion physically enacts the meaning rather than generic fade-ups.
-- **First-Class Bespoke Scenes in Any Deck:** Use `layout: "bespoke-scene"` + `bespokeSceneId` + `designContext` (`src/bespoke/registry.ts`, scaffoldable via `npm run studio:bespoke -- --id=<SceneId> --text="..." --ref="..."`) to mount custom per-slide React/WebGL2/SVG designs directly inside Sunday decks with full `--intro-loop`, multi-screen, lower-third, and social-card support.
+- **First-Class Bespoke Scenes in Any Deck:** Every slide of a custom build is `layout: "bespoke-scene"` with a `bespokeSceneId`. Build the deck with `npm run deck:from-manuscript -- <plan> --custom --select` and start scenes with `npm run scene:new -- --all` (writes `src/bespoke/<deck>/`, registers it). Scenes take their words from props and draw them with `FitBlock`. `npm run studio:interpret` is an originality check against `concept-ledger.json`; its suggested metaphors come from a fixed keyword list and are not the design.
 
 ---
 
@@ -147,7 +149,7 @@ The main weekly path is the custom build above (skill `custom-sermon-build`). Th
 - `src/kits/paper-ink/` — shareable series kit (`kit-title`, `kit-statement`, `kit-scripture`, `kit-quote`, `kit-question`, `kit-contrast`, `kit-points`, `kit-blank`); paper drawn in code, OFL typefaces, four colourways
 - `scripts/lib/manuscript.mjs`, `scripts/manuscript-reader.mjs`, `scripts/fit-check.mjs`, `scripts/qa-motion.mjs`, `scripts/screen-test.mjs`, `scripts/lib/verify.mjs` — manuscript reader, measured fit check, motion check, screen test pattern, clip verification
 - `src/core/motion.ts` (+ `motionMath.ts`, `MotionBlur.tsx`) — the motion library: weighted moves, speed limit, follow-through, rest envelope, pendulum / drop-and-bounce physics, speed-gated motion blur
-- `docs/START-HERE.md` (new-church setup + weekly steps), `docs/INSTALL-FOR-PASTORS.md`, `docs/ARCHITECTURE.md`, `docs/ASSETS-NOT-INCLUDED.md` (shared copies only), `docs/V5.1-RELEASE-NOTES.md`, `docs/PHOTOREALISTIC-PLATES.md`
+- `docs/START-HERE.md` (new-church setup + weekly steps), `docs/INSTALL-FOR-PASTORS.md`, `docs/ARCHITECTURE.md`, `docs/GET-THE-EXTRAS.md` (shared copies only), `docs/V5.1-RELEASE-NOTES.md`, `docs/PHOTOREALISTIC-PLATES.md`
 - `scripts/doctor.mjs` (`npm run doctor`: setup self-check), `scripts/make-share-copy.mjs` (`npm run share:build`: clean copy for another church), `src/core/staticFiles.ts` (ask whether a `public/` file exists before preloading it), `samples/` (rendered examples)
 
 ## 5. Studio Speed & Publishing Helpers

@@ -59,6 +59,10 @@ In a shared copy of the studio the church's paper photographs are not included, 
 | 19 | Revelation 21:4–5 (every tear… all things new) | the promise | gold dawn light blooming behind the passage | radial bloom; "Behold, I am making all things new" is lit |
 | 20 | …No more dividing walls. | **the landing** (hero) | the last wall remnants peel off to the far edges, leaving one unbroken horizon | the walls part fully; NO MORE drops in with weight |
 
+## Where it dreamed
+
+Most of the pictures above are the designer's reading of the sermon, not anything the manuscript describes: trench lines and a snapping truce wire, a star cut off by a fault line, gold sutures, rubble falling into the wings, a manger whose shadow becomes a cross (a slide the pastor singled out as a favourite), a triptych of star, cross and empty tomb. The sermon supplied the meaning and the governing image (walls); the designer supplied the pictures and the way they connect. That freedom, kept true to each slide's meaning, is what to aim for.
+
 ## What to copy from it
 
 - **One image, many states.** Walls are drawn on slide 4, built on 5–8, broken on 9, stitched over on 10, torn down on 11, and gone on 20. Most other slides still belong to the idea: thresholds, open doors, open gates.

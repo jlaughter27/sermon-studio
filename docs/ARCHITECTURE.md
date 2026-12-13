@@ -2,7 +2,7 @@
 
 Technical notes for people (and assistants) changing the studio itself. To set the studio up or make weekly slides, read [START-HERE.md](START-HERE.md) instead. `CLAUDE.md` in the main folder is the current rule book; where the two disagree, `CLAUDE.md` wins.
 
-The engine is built on Remotion `4.0.549`. Screen size and safe area always come from `church.config.json`, never from numbers written into a scene. Several of the hand-built pieces listed below use typefaces and artwork that are not part of a shared copy; see [ASSETS-NOT-INCLUDED.md](ASSETS-NOT-INCLUDED.md).
+The engine is built on Remotion `4.0.549`. Screen size and safe area always come from `church.config.json`, never from numbers written into a scene. Several of the hand-built pieces listed below use typefaces and artwork that are not part of a shared copy; see [GET-THE-EXTRAS.md](GET-THE-EXTRAS.md).
 
 ## Architecture Highlights
 - **Core Engine (`src/core/`):**

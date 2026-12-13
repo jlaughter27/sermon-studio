@@ -45,10 +45,18 @@ npm run doctor
 
 Two notes it may print that are **not** problems:
 
-- "licensed typefaces, photos and videos … are not in this copy" — the hand-built showcase scenes were made with files that may not be passed on. Sunday slides do not use them. `docs/ASSETS-NOT-INCLUDED.md` lists them.
+- "licensed typefaces, photos and videos … are not in this copy" — the hand-built showcase scenes were made with files that may not be passed on. Sunday slides do not use them. `docs/GET-THE-EXTRAS.md` lists them.
 - "poppler is not installed" — only needed to read PDF manuscripts directly.
 
 Optional, ask first: Remotion publishes its own skills for assistants (`npx remotion skills add`). They help when designing new animated scenes. They are not needed for weekly slides.
+
+### 1B. Get the extras (recommended, once)
+
+A shared copy leaves out typefaces, textures, video clips and photographic plates that may not be passed on. New custom sets and the plain kit work without them, but the showcase scenes, gold-foil lettering and photographic depth plates need them to look like the original. Follow `docs/GET-THE-EXTRAS.md`: it lists every file, where to get it officially (the typefaces are free from fontshare.com), what to search for when a stock replacement is needed, and how to put each file in place. Ask before every download.
+
+```bash
+npm run extras:check
+```
 
 ---
 
@@ -122,7 +130,7 @@ Run the test again after any change.
 
 ### Then make the sample message for this screen
 
-A short sample message ships with the studio (`manuscripts/sample-psalm-23.md` is the marked manuscript, `manuscripts/sample-psalm-23.plan.md` the slide plan made from it). Build it for the screen you just set up and export it. A plan carries its own look on its `# Look:` line (the sample says forest), so add `--look=` to see it in the look this church chose:
+This uses the quick plain version on purpose: it tests the screen, not the design. A short sample message ships with the studio (`manuscripts/sample-psalm-23.md` is the marked manuscript, `manuscripts/sample-psalm-23.plan.md` the slide plan made from it). Build it for the screen you just set up and export it. A plan carries its own look on its `# Look:` line (the sample says forest), so add `--look=` to see it in the look this church chose:
 
 ```bash
 npm run deck:from-manuscript -- manuscripts/sample-psalm-23.plan.md --look=midnight --select
@@ -163,7 +171,7 @@ In short:
 npm run deck:from-manuscript -- "path/to/sermon.pdf" --series="Advent" --title="No More Dividing Walls" --custom --plan-only
 ```
 
-2. **Read the whole manuscript as a designer.** Find the governing image (the one picture the sermon keeps returning to), the turn, and the landing. If the message belongs to a series, keep last week's look (`src/bespoke/<last week>/theme.tsx`).
+2. **Dream before you design.** Read the whole manuscript. Map its movements (the points, the turn, the landing), gather the concrete images it touches, pitch three different governing images, and choose the one that can change the most as the sermon moves. Take creative liberties: invent pictures the manuscript never describes, when they are true to each slide's meaning. If the message belongs to a series, keep last week's look (`src/bespoke/<last week>/theme.tsx`).
 3. **Write the design brief** from `manuscripts/DESIGN-BRIEF-TEMPLATE.md`: the series look, how the image changes slide by slide, and one block per slide (role, visual idea from its own words, layout, what the motion means, what carries over). List any added accent lines for approval. **Show it to the preacher** and adjust until they are excited about it.
 4. **Build:**
 
@@ -256,10 +264,14 @@ The folder also holds `SUNDAY-QA-SHEET.jpg` (every slide at a glance), `thumbs/`
 | `KIT TYPEFACES DID NOT LOAD` | the studio's packages are missing or incomplete | run `npm install`, then render again |
 | A render stops with `Timeout … Fetching … font` | no internet (older themes fetch typefaces from Google Fonts at start-up) | connect and render again |
 | "Note: licensed typeface and artwork files … are not in this folder" | expected in a shared copy | nothing; Sunday slides do not use them |
-| A hand-built showcase scene stops with "could not load" and a file under `public/` | that scene needs artwork that is not in this copy | add your own file at that path (`docs/ASSETS-NOT-INCLUDED.md`), or use a different scene |
+| A hand-built showcase scene stops with "could not load" and a file under `public/` | that scene needs artwork that is not in this copy | add your own file at that path (`docs/GET-THE-EXTRAS.md`), or use a different scene |
 | The plan was rebuilt from the manuscript and the edits seem gone | the edited plan was kept beside the new one as `<name>.plan.previous-….md` | copy the lines you want back into `<name>.plan.md` (or replace it with the previous file), then rebuild from the plan |
 | Need last week's deck again | every deck stays in `src/decks/` | `npm run deck:select -- <name>`, then export |
 | Scripture shows the wrong translation label | the label comes from the plan's `# Translation:` line | change that line (or end one tag with it: `[SCRIPTURE John 3:16 KJV]`) and rebuild |
+| `✗ WORDS DIFFER — … “word” is not on screen in that order` | a custom scene shows different words from the approved plan (typed in, shortened, or reordered) | draw the slide's words from props (`props.body`, `props.headline`, `props.slide…`), never typed into the scene |
+| `! not measured: draw this scene's text with FitBlock` | a custom scene sets its text some other way, so its words and size cannot be checked | use `FitBlock` for every readable word (see any scene `npm run scene:new` starts) |
+| `[not-designed-yet] … still show the plain kit version` | those custom slides have no scene yet | `npm run scene:new -- --all`, then design them, or keep them plain on purpose |
+| `[design-notes] … still say TODO` | a scene's notes at the top of its file were never filled in | fill them in from the design brief: role, visual idea, layout, motion, what carries over |
 | `SLIDE HAS NO TEXT` | a slide in the plan has a tag with nothing under it | add the words or delete that block |
 | `TOO MANY POINTS` | a hand-written points slide has more than four | split the list (the plan does this for you) |
 | "…already exists and was not made by this command" | the name would replace a hand-built deck | pick another `--slug=`, or add `--overwrite` if you mean it |
