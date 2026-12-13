@@ -5,7 +5,7 @@
   "hardConstraints": [
     {
       "id": "safe-box-23-10",
-      "rule": "All text and functional graphics (QR codes) stay strictly inside x ∈ [437, 1463], y ∈ [70, 630] (Sample 1900x700 LED wall).",
+      "rule": "All text and functional graphics (QR codes) stay inside the safe box computed from church.config.json for each screen (computeSafeBox / <SafeBox>).",
       "check": "safeBox"
     },
     {

@@ -16,6 +16,7 @@ import { bundle } from "@remotion/bundler";
 import { getCompositions, openBrowser, renderStill } from "@remotion/renderer";
 import { STUDIO_ROOT } from "./lib/active-deck.mjs";
 import { writePrepressPdf } from "./lib/pdfWriter.mjs";
+import { studioChromiumOptions } from "./lib/runtime.mjs";
 
 const PRINT_PRESETS = {
   letter: { label: 'US Letter (8.5×11")', wIn: 8.5, hIn: 11, dpi: 300 },
@@ -50,7 +51,7 @@ console.log(
 );
 
 const serveUrl = await bundle({ entryPoint: path.join(STUDIO_ROOT, "src/index.ts") });
-const browser = await openBrowser("chrome");
+const browser = await openBrowser("chrome", { chromiumOptions: studioChromiumOptions() });
 
 const rawPng = path.join(outDir, `${outSlug}-raw.png`);
 const finalPng = path.join(outDir, `${outSlug}-${preset.dpi}dpi.png`);

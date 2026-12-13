@@ -653,8 +653,19 @@ export function itemsFromParagraphs(inputParagraphs, options = {}) {
     // what the preacher says after it (often a question to the room) is not.
     const lastQuoted = quotedAuthor ? chunks.reduce((lastIdx, c, i) => (/[“‘”’]/.test(c.text.replace(/(\w)’(\w)/g, "$1$2")) ? i : lastIdx), -1) : -1;
     chunks.forEach((chunk, i) => {
-      if (i <= lastQuoted) items.push({ type: "QUOTE", author: quotedAuthor, text: chunk.text });
-      else items.push({ type: chunk.kind, text: chunk.text });
+      if (i <= lastQuoted) {
+        // "Charles Spurgeon wrote, “…”" — the name is shown as the attribution, so the lead-in
+        // would put it on screen twice. Take the lead-in off the first slide and say so.
+        let text = chunk.text;
+        if (i === 0) {
+          const lead = text.match(/^(.{2,80}?)\s+(?:once\s+)?(?:wrote|writes|said|says|put it(?:\s+this\s+way)?|observed|noted)\s*[,:]\s*(?=[“"‘])/);
+          if (lead && lead[1].trim() === quotedAuthor) {
+            text = text.slice(lead[0].length);
+            notes.push(`Took “${lead[0].trim()}” off the quote slide, because ${quotedAuthor} is already shown as the attribution. Put it back in the plan if you want it on screen.`);
+          }
+        }
+        items.push({ type: "QUOTE", author: quotedAuthor, text });
+      } else items.push({ type: chunk.kind, text: chunk.text });
     });
     if (chunks.length > 1) {
       notes.push(`One marked paragraph became ${chunks.length} slides so each stays large: “${short(clean)}”. Merge them in the plan if you want it on one slide.`);

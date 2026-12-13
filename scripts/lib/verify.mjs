@@ -153,6 +153,136 @@ export async function motionSeries(file, width = 240) {
   return series;
 }
 
+/**
+ * Frame-to-frame change and, for each frame, its distance from the final picture.
+ * The second catches slow drifts that change too little per frame to register on the first.
+ */
+export async function motionProfile(file, width = 240, fps = 30) {
+  const stream = run("ffmpeg", ["-v", "error", "-i", file, "-vf", `scale=${width}:-2,format=gray`, "-f", "image2pipe", "-vcodec", "png", "-"], {
+    maxBuffer: 1024 * 1024 * 1024,
+    stdio: ["ignore", "pipe", "ignore"],
+  });
+  const pngs = [];
+  let at = stream.indexOf(PNG_SIGNATURE);
+  while (at !== -1) {
+    const next = stream.indexOf(PNG_SIGNATURE, at + PNG_SIGNATURE.length);
+    pngs.push(stream.subarray(at, next === -1 ? stream.length : next));
+    at = next;
+  }
+  const frames = [];
+  let w = 0;
+  let h = 0;
+  for (const png of pngs) {
+    const { data, info } = await sharp(png).greyscale().raw().toBuffer({ resolveWithObject: true });
+    w = info.width;
+    h = info.height;
+    frames.push({ data });
+  }
+  const series = [];
+  for (let i = 1; i < frames.length; i++) series.push(meanAbsDiff(frames[i - 1], frames[i]));
+  const last = frames[frames.length - 1];
+  // How much the picture changes over half a second, in the region that changes most (a 12 × 4
+  // grid): a small shape still travelling counts even when it barely moves the whole-frame
+  // average, while slow ambient drift (which only adds up over many seconds) does not.
+  const restWindow = Math.max(1, Math.round(fps / 2));
+  const restSpeed = [];
+  for (let i = 0; i + restWindow < frames.length; i++) restSpeed.push(maxRegionDiff(frames[i].data, frames[i + restWindow].data, w, h));
+  const cellLuminance = frames.map((f) => gridLuminance(f.data, w, h));
+  return { series, restSpeed, restWindow, first: frames[0], last, cellLuminance, grid: FLASH_GRID };
+}
+
+/** Grid for the at-rest measure: a cell is about 1/12 of the width and 1/4 of the height. */
+export const REST_GRID = { cols: 12, rows: 4 };
+
+/** The largest mean absolute difference (0–255) of any REST_GRID cell between two greyscale frames. */
+function maxRegionDiff(a, b, w, h) {
+  const { cols, rows } = REST_GRID;
+  const sums = new Float64Array(cols * rows);
+  const counts = new Uint32Array(cols * rows);
+  for (let y = 0; y < h; y++) {
+    const row = Math.min(rows - 1, Math.floor((y * rows) / h));
+    for (let x = 0; x < w; x++) {
+      const cell = row * cols + Math.min(cols - 1, Math.floor((x * cols) / w));
+      sums[cell] += Math.abs(a[y * w + x] - b[y * w + x]);
+      counts[cell] += 1;
+    }
+  }
+  let worst = 0;
+  for (let i = 0; i < sums.length; i++) if (counts[i]) worst = Math.max(worst, sums[i] / counts[i]);
+  return worst;
+}
+
+/** Grid used for flash detection: each cell is roughly a sixth of the width and a third of the height. */
+export const FLASH_GRID = { cols: 6, rows: 3 };
+const SRGB_TO_LINEAR = Array.from({ length: 256 }, (_, v) => {
+  const c = v / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+});
+
+/** Mean relative luminance (0–1, linear light) of each grid cell of a greyscale frame. */
+function gridLuminance(data, w, h) {
+  const { cols, rows } = FLASH_GRID;
+  const sums = new Float64Array(cols * rows);
+  const counts = new Uint32Array(cols * rows);
+  for (let y = 0; y < h; y++) {
+    const row = Math.min(rows - 1, Math.floor((y * rows) / h));
+    for (let x = 0; x < w; x++) {
+      const cell = row * cols + Math.min(cols - 1, Math.floor((x * cols) / w));
+      sums[cell] += SRGB_TO_LINEAR[data[y * w + x]];
+      counts[cell] += 1;
+    }
+  }
+  return Array.from(sums, (sum, i) => (counts[i] ? sum / counts[i] : 0));
+}
+
+/**
+ * General-flash count, after WCAG 2.3.1: a flash is a pair of opposing changes in relative
+ * luminance of at least 0.1 where the darker state is below 0.8. Returns, per grid cell, the most
+ * flashes found in any one-second window. (Red flashes are not checked here; that needs colour.)
+ */
+export function flashesPerSecond(cellLuminance, fps) {
+  const cells = cellLuminance[0]?.length ?? 0;
+  const worst = new Array(cells).fill(0);
+  const windowFrames = Math.max(1, Math.round(fps));
+  for (let c = 0; c < cells; c++) {
+    // A transition is a change of at least 0.1 from the last turning point; the turning point
+    // follows the light while it keeps moving the same way.
+    const transitions = [];
+    let ref = cellLuminance[0][c];
+    let direction = 0;
+    for (let f = 1; f < cellLuminance.length; f++) {
+      const v = cellLuminance[f][c];
+      const big = Math.abs(v - ref) >= 0.1 && Math.min(v, ref) < 0.8;
+      if (direction === 0) {
+        if (big) {
+          transitions.push(f);
+          direction = Math.sign(v - ref);
+          ref = v;
+        }
+      } else if (Math.sign(v - ref) === direction) {
+        ref = v;
+      } else if (big) {
+        transitions.push(f);
+        direction = -direction;
+        ref = v;
+      }
+    }
+    for (let i = 0; i < transitions.length; i++) {
+      let j = i;
+      while (j + 1 < transitions.length && transitions[j + 1] - transitions[i] < windowFrames) j++;
+      worst[c] = Math.max(worst[c], Math.floor((j - i + 1) / 2));
+    }
+  }
+  return worst;
+}
+
+/** Mean relative luminance of a whole greyscale frame (0–1). */
+export const frameLuminance = (frame) => {
+  let sum = 0;
+  for (let i = 0; i < frame.data.length; i++) sum += SRGB_TO_LINEAR[frame.data[i]];
+  return frame.data.length ? sum / frame.data.length : 0;
+};
+
 /** Mean absolute difference between two frames, on a 0–255 scale. */
 export function meanAbsDiff(a, b) {
   if (a.data.length !== b.data.length) return 255;

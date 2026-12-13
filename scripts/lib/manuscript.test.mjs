@@ -272,7 +272,8 @@ test("only a named person's quoted words are attributed to them", () => {
     ["QUESTION", null],
     ["STATEMENT", null],
   ]);
-  assert.equal(items[1].text, "Tim Keller said, ‘The gospel is this.’");
+  // The "Tim Keller said," lead-in is dropped (with a note) because his name is the attribution.
+  assert.equal(items[1].text, "‘The gospel is this.’");
 });
 
 test("a quote keeps the manuscript's capitalisation", () => {
@@ -353,4 +354,15 @@ test("the plan's Translation line labels every passage, and a tag can override i
   assert.match(written, /^\[SCRIPTURE John 1:5 ESV\]$/m);
   const relabelled = parsePlan(written.replace("# Translation: KJV", "# Translation: NKJV"), { translation: "NIV" });
   assert.deepEqual(relabelled.items.filter((item) => item.type === "SCRIPTURE").map((item) => item.translation), ["NKJV", "ESV"]);
+});
+
+test("a quote's 'Name wrote,' lead-in is not shown twice, and the change is reported", () => {
+  const result = itemsFromParagraphs(
+    [{ text: "Charles Spurgeon wrote, “The sweetest word of the whole is that monosyllable, ‘My.’” (slide)", bold: false, tinted: false }],
+    { translation: "KJV", maxStatementWords: 20 }
+  );
+  const quote = result.items.find((item) => item.type === "QUOTE");
+  assert.equal(quote.author, "Charles Spurgeon");
+  assert.equal(quote.text, "“The sweetest word of the whole is that monosyllable, ‘My.’”");
+  assert.ok(result.notes.some((n) => n.includes("Charles Spurgeon wrote,")));
 });

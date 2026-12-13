@@ -13,6 +13,7 @@ import { bundle } from "@remotion/bundler";
 import { getCompositions, openBrowser, renderStill } from "@remotion/renderer";
 import { STUDIO_ROOT } from "./lib/active-deck.mjs";
 import { writePrepressPdf } from "./lib/pdfWriter.mjs";
+import { studioChromiumOptions } from "./lib/runtime.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -27,7 +28,7 @@ const outDir = path.join(STUDIO_ROOT, "out/design-carousel", outSlug);
 fs.mkdirSync(outDir, { recursive: true });
 
 const serveUrl = await bundle({ entryPoint: path.join(STUDIO_ROOT, "src/index.ts") });
-const browser = await openBrowser("chrome");
+const browser = await openBrowser("chrome", { chromiumOptions: studioChromiumOptions() });
 
 try {
   const inputProps = { brand };

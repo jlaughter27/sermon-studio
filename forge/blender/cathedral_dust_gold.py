@@ -33,6 +33,8 @@ for dev in prefs.devices:
 scene.cycles.device = "GPU"
 scene.cycles.samples = 32
 scene.cycles.use_denoising = True
+if hasattr(scene.cycles, "denoising_use_gpu"):
+    scene.cycles.denoising_use_gpu = True
 
 scene.render.resolution_x = 1900
 scene.render.resolution_y = 700
@@ -40,6 +42,8 @@ scene.render.resolution_percentage = 100
 scene.render.fps = 30
 scene.frame_start = 1
 scene.frame_end = frames
+if hasattr(scene.render.image_settings, "media_type"):
+    scene.render.image_settings.media_type = "VIDEO"  # required before FFMPEG in Blender 5
 scene.render.image_settings.file_format = "FFMPEG"
 scene.render.ffmpeg.format = "MPEG4"
 scene.render.ffmpeg.codec = "H264"
@@ -94,14 +98,12 @@ for i in range(120):
     amp_x = rng.uniform(0.12, 0.35)
     amp_z = rng.uniform(0.15, 0.42)
     # Exact C-infinity periodic keyframes over period `frames` (frame(frames + 1) === frame(1), zero duplicate seam frame!)
-    for f in range(1, frames + 1, 15):
+    # Keyed on every frame (Blender 5 removed action.fcurves, and keys every 15 frames froze the
+    # last 14 frames and snapped at the loop point).
+    for f in range(1, frames + 1):
         ang = ((f - 1) / float(frames)) * math.tau + phase
         mote.location = (base_x + math.cos(ang) * amp_x, base_y, base_z + math.sin(ang) * amp_z)
         mote.keyframe_insert(data_path="location", frame=f)
-    if mote.animation_data and mote.animation_data.action:
-        for fc in mote.animation_data.action.fcurves:
-            for kp in fc.keyframe_points:
-                kp.interpolation = "LINEAR"
 
 bpy.ops.render.render(animation=True)
 

@@ -185,8 +185,15 @@ npm run scene:new -- --all
 
 Every slide shows a plain version of its words until its scene is designed, so the deck always renders. Set the series look in `src/bespoke/<name>/theme.tsx`, then design each scene: first all slides roughly, then motion and detail.
 
-5. **Check:** `npm run deck:fit` must show ✓ for every slide (every approved word on screen, nothing too small, nothing "not measured"). `npm run deck:lint` lists any slide still showing the plain version. Look at the contact sheet in order, and have a fresh agent critique it (readability, whether each picture says something about its own words, whether the idea travels).
+5. **Check:** (to export a single slide while working: `npm run export:sunday -- --prefix=<slide id>`) `npm run deck:fit` must show ✓ for every slide (every approved word on screen, nothing too small, nothing "not measured"). `npm run deck:lint` lists any slide still showing the plain version. Look at the contact sheet in order. Then `npm run critique:packet -- <name>` and give `out/critique/<name>/REVIEW.md` to a fresh agent with the `frame-critic` skill (readability, whether each picture says something about its own words, whether the idea travels). Two rounds at most.
 6. **Export and hand over** exactly as in section 6B, steps 3–5.
+7. **Offer the rest of the week** once the slides are approved (the `sermon-week-kit` skill): social graphics, a small-group guide, a daily devotional, a family page, notes with blanks, a prayer guide, a recap email, YouTube text. Make only what the person picks:
+
+   ```bash
+   npm run week:new -- --only=small-group,devotional,notes
+   ```
+
+   Fill in the drafts in `manuscripts/<name>.week/`, then `npm run week:check` (every scripture quotation must match the manuscript word for word), `npm run week:pdf`, and `npm run week:social -- --slides=<id>,<id>` for phone-sized graphics. These work on the selected deck.
 
 ## 6B. The quick plain version (short weeks)
 
@@ -261,6 +268,7 @@ The folder also holds `SUNDAY-QA-SHEET.jpg` (every slide at a glance), `thumbs/`
 | Export ends with "FAILED" clips | those clips are not in the pack | read the reason beside each one; export again after fixing |
 | A clip looks frozen or pops when it repeats | the booth is looping a play-once clip (or the other way round) | re-check question 9 and set `--playback` to match |
 | `npm install` prints "npm warn install-scripts …" | newer versions of npm skip packages' own install steps unless approved | nothing, if `npm run doctor` and a render work (they did in testing on a Mac). If a render later says a program inside a package is missing, run `npm rebuild` and try again |
+| A render fails with a GPU, WebGL or `angle` error | renders draw on the graphics card by default on Mac and Windows (faster), and this computer's card or driver refused | put `SERMON_STUDIO_GL=swangle ` in front of the command (for example `SERMON_STUDIO_GL=swangle npm run export:sunday`) to draw in software; it is slower but works everywhere |
 | `KIT TYPEFACES DID NOT LOAD` | the studio's packages are missing or incomplete | run `npm install`, then render again |
 | A render stops with `Timeout … Fetching … font` | no internet (older themes fetch typefaces from Google Fonts at start-up) | connect and render again |
 | "Note: licensed typeface and artwork files … are not in this folder" | expected in a shared copy | nothing; Sunday slides do not use them |
@@ -270,7 +278,7 @@ The folder also holds `SUNDAY-QA-SHEET.jpg` (every slide at a glance), `thumbs/`
 | Scripture shows the wrong translation label | the label comes from the plan's `# Translation:` line | change that line (or end one tag with it: `[SCRIPTURE John 3:16 KJV]`) and rebuild |
 | `✗ WORDS DIFFER — … “word” is not on screen in that order` | a custom scene shows different words from the approved plan (typed in, shortened, or reordered) | draw the slide's words from props (`props.body`, `props.headline`, `props.slide…`), never typed into the scene |
 | `! not measured: draw this scene's text with FitBlock` | a custom scene sets its text some other way, so its words and size cannot be checked | use `FitBlock` for every readable word (see any scene `npm run scene:new` starts) |
-| `[not-designed-yet] … still show the plain kit version` | those custom slides have no scene yet | `npm run scene:new -- --all`, then design them, or keep them plain on purpose |
+| `[not-designed-yet] … still show the plain kit version` | those custom slides have no scene yet (this appears before `scene:new`) | `npm run scene:new -- --all`, then design them, or keep them plain on purpose |
 | `[design-notes] … still say TODO` | a scene's notes at the top of its file were never filled in | fill them in from the design brief: role, visual idea, layout, motion, what carries over |
 | `SLIDE HAS NO TEXT` | a slide in the plan has a tag with nothing under it | add the words or delete that block |
 | `TOO MANY POINTS` | a hand-written points slide has more than four | split the list (the plan does this for you) |

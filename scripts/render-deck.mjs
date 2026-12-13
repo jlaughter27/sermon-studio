@@ -17,6 +17,7 @@ import crypto from "node:crypto";
 import { bundle } from "@remotion/bundler";
 import { getCompositions, openBrowser, renderMedia, renderStill } from "@remotion/renderer";
 import { STUDIO_ROOT, getActiveDeckInfo } from "./lib/active-deck.mjs";
+import { studioChromiumOptions } from "./lib/runtime.mjs";
 
 const ENTRY = path.join(STUDIO_ROOT, "src/index.ts");
 
@@ -127,7 +128,7 @@ console.log(
 
 const t0 = Date.now();
 const serveUrl = await bundle({ entryPoint: ENTRY });
-const browser = await openBrowser("chrome");
+const browser = await openBrowser("chrome", { chromiumOptions: studioChromiumOptions() });
 
 let rendered = 0;
 let skipped = 0;

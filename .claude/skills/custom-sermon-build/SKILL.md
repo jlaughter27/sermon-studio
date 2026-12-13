@@ -15,7 +15,7 @@ Before your first build, study what that looks like: `docs/examples/ADVENT-PEACE
 
 | Fixed (never bend these) | Yours (dream) |
 |---|---|
-| The words: scripture word for word from the manuscript, never shortened or fetched; the preacher's sentences kept. Scenes take the words from the approved plan through props. | The governing image, the metaphors, the materials, the colour story within the series look |
+| The words: scripture word for word from the manuscript, never shortened or fetched; the preacher's sentences kept. Scenes take those words from the approved plan through props; never type the preacher's words or scripture into a scene file. (Approved accents are your design words, so they do live in the scene.) | The governing image, the metaphors, the materials, the colour story within the series look |
 | Readability: every word drawn with `FitBlock` inside the safe area, at this room's minimum sizes, so `npm run deck:fit` can confirm it | Layout, composition, scale, what happens in the wings |
 | The pastor approves the words, then the design direction, before you build | Motion, and what it means: things build, break, stitch, fall, rise, turn into other things |
 | Clips settle in about 3 seconds and hold their last picture (unless the booth loops) | How scenes connect: build-ups, callbacks, reversals, payoffs across the whole message |
@@ -42,6 +42,8 @@ That is the bar: a set that plays on itself and on the sermon's outline and mean
 ```bash
 npm run deck:from-manuscript -- "<manuscript>" --series="…" --title="…" --custom --plan-only
 ```
+
+Add `--translation=KJV` (or whichever) when the manuscript quotes a different translation from the church's usual one; the reader prints the label it used.
 
 This writes `manuscripts/<name>.plan.md`: exactly what will be on screen, with long passages split so they stay readable. Read every "PLEASE CHECK" note. Show the pastor the slide list and fix the plan until they say the words are right. The plan remembers the custom build (`# Build: custom`).
 
@@ -80,16 +82,25 @@ npm run scene:new -- --all
 
 The first command builds the deck. Every slide shows a plain version of its words until its scene exists, so it always renders. The second command writes `src/bespoke/<name>/theme.tsx` (the series look) and one starting scene per slide, and registers them.
 
+From here on, slides show their starting scene rather than the plain kit version, and `npm run deck:lint` lists any scene whose design notes still say TODO.
+
 **The starting scenes are scaffolding, deliberately plain.** Keep only their contract: words come from props, every readable word goes through `FitBlock`, and motion uses `useMotion()`. Replace the composition entirely with your design. A scene that still looks like the starting scene is not designed.
 
 1. **Set the series look in `theme.tsx`** so every scene shares palette, materials, type and motion feel.
 2. **Build the journey first.** Rough in every slide (the main shapes, the state of the image, the text in place), then render the contact sheet (`npm run deck:fit`) and read it in order. Does the image visibly travel, build and pay off? Fix the story before polishing any one slide.
-3. **Then make each slide sing:** motion, detail, light, texture. Use the motion library (`CLAUDE.md` section 2A). Pick the weight by what the thing is (`"text"`, `"label"`, `"card"`, `"sheet"`, `"wall"`). Pass `travelPx` for big shapes, wrap fast big shapes in `<MotionBlur>`, and multiply ambient motion by `m.rest` so the last frame holds still.
+3. **Then make each slide sing:** motion, detail, light, texture. Give each slide's motion a verb taken from its own words (gathers, tears, rises, settles), not a house fade; the `motion-direction` skill has the vocabulary and timings. Use the motion library (`CLAUDE.md` section 2A). Pick the weight by what the thing is (`"text"`, `"label"`, `"card"`, `"sheet"`, `"wall"`). Pass `travelPx` for big shapes, wrap fast big shapes in `<MotionBlur>`, and multiply ambient motion by `m.rest` so the last frame holds still.
 4. **Continuity is a device, not a rule.** When the journey continues, open the scene in the state the previous one ended in (the earlier wall courses already standing), then move it on. When the sermon turns, let the image turn too.
 5. **On scripture slides the passage is the hero, and the scene responds to it.** Keep the words clear and calm, and let the world around them do something meaningful: the wall tears open, a fault line isolates, an arch frames, a city descends in the wings.
 6. **Approved accents** go in the scene as design text, marked `// accent, approved in the brief`.
 
-Keep files under about 800 lines; one file per scene is the default.
+**Practical notes:**
+- Only files named like a scene id (`SP2-07.tsx`) are registered as scenes. Put shared drawing code (the series marks, a reusable path or object) in `theme.tsx` or any other file name in the same folder.
+- Every clip is the same length, set by `proPresenter.loopHoldSeconds` in `church.config.json` (10 seconds unless changed). Finish every beat by about 3 seconds; the rest is the held picture.
+- Display faces whose spaces read tight: give `FitBlock` a `font.wordSpacingEm` (for example `0.06`). It is measured, so the fit stays exact.
+- To look at a moment mid-animation: `npx remotion still src/index.ts <slide id> out/look.png --frame=45`, or open the Studio (`npm run studio`).
+- To export one slide while you work: `npm run export:sunday -- --prefix=<slide id>`.
+- Keep files under about 800 lines; one file per scene is the default.
+- Torn between two directions for a slide? Build both and compare them as pictures, not words: `npm run scene:new -- <deck> --slide=<ID> --variants=A,B`, then `npm run pitch:frames` (see `studio-toolbox`).
 
 ### 5. Check: the words and the story
 
@@ -103,19 +114,19 @@ Every slide must show ✓: no "WORDS DIFFER", no "not measured", nothing too sma
 npm run deck:lint
 ```
 
-Fix every ✗. Warnings list slides still plain or with unfilled design notes.
+Fix every ✗. Warnings list slides still showing the plain kit version (only before `scene:new`) and scenes whose design notes still say TODO.
 
 Then judge it as a designer:
 
 - **Read the contact sheet in order** (`out/qa/<name>/fit-sheet.jpg`), as the congregation will meet it. Can you tell the sermon's story from the pictures alone?
-- **Get an independent critique.** Give a fresh agent (one that has not seen your reasoning) the brief, the contact sheet, and three frames from each clip (start, middle, last). Ask it:
+- **Get an independent critique.** `npm run critique:packet -- <deck>` gathers the brief, the plan, frame strips from every clip (start, 1 s, 2 s, 3 s, held), the journey sheet, a one-eighth-size back-row sheet and the measurements into `out/critique/<deck>/`. Give `REVIEW.md` to a fresh agent that has not seen your reasoning, using the `frame-critic` skill (a different model is better still). It answers a yes/no rubric and lists problems by severity: trust the measurements for sizes and fit, and the critic for taste:
   - Is every word readable from the back row?
   - Does each picture say something about its own words?
   - Does the image build and pay off across the set?
   - Which slides feel generic, timid or merely decorative?
   - Where could the set be braver?
 
-  Fix what it finds, then look again.
+  Fix what it finds, then look again. Two rounds at most; after that, the pastor's eye decides.
 
 ### 6. Export and hand over
 
@@ -127,7 +138,11 @@ npm run export:sunday
 npm run qa:motion
 ```
 
-Only hand over a pack the export says is fully verified. Tell the pastor the folder, the number of clips, how the booth plays them, and, in two sentences, the story the set tells. After a big change to motion, compare the settled last frames with the previous render, so nothing quietly disappeared.
+The motion check reports when each clip's words are readable ("settles") and when the whole picture reaches its final state ("at rest", guide: about 3 seconds). It fails flashing that breaks the WCAG three-flashes rule (fix it before Sunday: it can trigger seizures), and notes large brightness jumps between slides and slides that look alike. Only hand over a pack the export says is fully verified. Tell the pastor the folder, the number of clips, how the booth plays them, and, in two sentences, the story the set tells. After a big change to motion, compare the settled last frames with the previous render, so nothing quietly disappeared.
+
+### 7. Offer the rest of the week
+
+Once the pastor approves the slides, offer the follow-ups with the `sermon-week-kit` skill: social graphics for the week, a small-group guide, a daily devotional, a family page, sermon notes with blanks, a prayer guide, a recap email, YouTube text. Ask once, as a short list they can tick; make only what they choose, and keep every scripture quotation word for word from the manuscript.
 
 ## A designer's toolkit (ideas, not a menu)
 

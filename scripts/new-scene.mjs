@@ -8,7 +8,9 @@
  * For a deck built with `npm run deck:from-manuscript -- <plan> --custom --select`. It writes
  *   src/bespoke/<deck>/theme.tsx      the series language every scene shares (once; then it is yours)
  *   src/bespoke/<deck>/<SCENE>.tsx    one starting scene per slide (never overwritten)
- *   src/bespoke/<deck>/index.ts       the list of scenes in that folder (rewritten each run)
+ *   src/bespoke/<deck>/index.ts       the list of scenes in that folder (rewritten each run; only files
+ *                                     named like SP2-07.tsx are scenes, so shared drawing code can live in
+ *                                     theme.tsx or any other file name)
  * and adds the folder to src/bespoke/registry.ts once.
  *
  * A starting scene already does the parts that must not go wrong: it takes the slide's words from
@@ -25,6 +27,16 @@ const argv = process.argv.slice(2);
 const flag = (name) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const all = argv.includes("--all");
 const wanted = flag("slide");
+// --variants=A,B,C: start competing versions of one slide (pitch frames), named SP2-09@A.tsx …
+const variants = (flag("variants") ?? "").split(",").map((v) => v.trim().toUpperCase()).filter(Boolean);
+if (variants.length && (all || !wanted)) {
+  console.error("\n✗ --variants needs one --slide (for example  --slide=SP2-09 --variants=A,B,C)\n");
+  process.exit(1);
+}
+if (variants.some((v) => !/^[A-Z]$/.test(v))) {
+  console.error("\n✗ Variants are single letters:  --variants=A,B,C\n");
+  process.exit(1);
+}
 const fail = (message) => {
   console.error(`\n✗ ${message}\n`);
   process.exit(1);
@@ -166,8 +178,9 @@ const wordsFor = (s) => {
 };
 
 let written = 0;
-for (const s of targets) {
-  const id = String(s.bespokeSceneId);
+const jobs = variants.length ? targets.flatMap((s) => variants.map((v) => ({ s, id: `${s.bespokeSceneId}@${v}` }))) : targets.map((s) => ({ s, id: String(s.bespokeSceneId) }));
+for (const { s, id: jobId } of jobs) {
+  const id = jobId;
   const file = path.join(folder, `${id}.tsx`);
   if (fs.existsSync(file)) {
     console.log(`· ${path.relative(STUDIO_ROOT, file)} already exists (left as it is)`);
@@ -228,9 +241,12 @@ export const ${componentName(id)}: React.FC<SceneProps> = (props) => {
 }
 
 // ── index.ts: every scene in this folder ─────────────────────────────────────
+// Scene files are named by scene id (e.g. SP2-07.tsx). Any other file (theme.tsx, shared.tsx,
+// parts/…) is a helper and is not registered.
+const SCENE_FILE = /^[A-Z0-9]+-\d{2,3}(@[A-Z])?\.tsx$/;
 const sceneFiles = fs
   .readdirSync(folder)
-  .filter((f) => f.endsWith(".tsx") && f !== "theme.tsx")
+  .filter((f) => SCENE_FILE.test(f))
   .map((f) => f.replace(/\.tsx$/, ""))
   .sort();
 fs.writeFileSync(

@@ -18,6 +18,7 @@ import sharp from "sharp";
 import { bundle } from "@remotion/bundler";
 import { getCompositions, openBrowser, renderStill } from "@remotion/renderer";
 import { STUDIO_ROOT, getActiveDeckInfo, resolveBin } from "./lib/active-deck.mjs";
+import { studioChromiumOptions } from "./lib/runtime.mjs";
 
 const ENTRY = path.join(STUDIO_ROOT, "src/index.ts");
 
@@ -44,7 +45,7 @@ console.log(
 );
 
 const serveUrl = await bundle({ entryPoint: ENTRY });
-const browser = await openBrowser("chrome");
+const browser = await openBrowser("chrome", { chromiumOptions: studioChromiumOptions() });
 
 try {
   const allComps = await getCompositions(serveUrl, { puppeteerInstance: browser });

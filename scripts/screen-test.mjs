@@ -14,7 +14,7 @@ import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { getCompositions, openBrowser, renderMedia, renderStill } from "@remotion/renderer";
 import { createBrowserLogFilter } from "./lib/browser-log.mjs";
-import { STUDIO_ROOT } from "./lib/runtime.mjs";
+import { STUDIO_ROOT, studioChromiumOptions } from "./lib/runtime.mjs";
 import { verifyClip } from "./lib/verify.mjs";
 
 const stillOnly = process.argv.includes("--still");
@@ -22,7 +22,7 @@ const outDir = path.join(STUDIO_ROOT, "out/screen-test");
 fs.mkdirSync(outDir, { recursive: true });
 
 const serveUrl = await bundle({ entryPoint: path.join(STUDIO_ROOT, "src/index.ts") });
-const browser = await openBrowser("chrome");
+const browser = await openBrowser("chrome", { chromiumOptions: studioChromiumOptions() });
 const browserLog = createBrowserLogFilter();
 let failed = false;
 try {

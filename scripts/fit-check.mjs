@@ -18,6 +18,7 @@ import { getCompositions, openBrowser, renderStill } from "@remotion/renderer";
 import { createBrowserLogFilter } from "./lib/browser-log.mjs";
 import { firstMissingWord, wordsOnSlide } from "./lib/scenes.mjs";
 import { STUDIO_ROOT, getActiveDeckInfo } from "./lib/active-deck.mjs";
+import { studioChromiumOptions } from "./lib/runtime.mjs";
 
 const FIT_REPORT_PREFIX = "FITREPORT ";
 const SHEET_COLUMNS = 3;
@@ -38,7 +39,7 @@ export async function runFitCheck({ quiet = false } = {}) {
 
   log(`Measuring text on ${deck.slideIds.length} slides of "${deck.deckId}"…`);
   const serveUrl = await bundle({ entryPoint: path.join(STUDIO_ROOT, "src/index.ts") });
-  const browser = await openBrowser("chrome");
+  const browser = await openBrowser("chrome", { chromiumOptions: studioChromiumOptions() });
   const browserLog = createBrowserLogFilter();
   const inputProps = { allowMisfit: true, fitReport: true };
   const slides = [];

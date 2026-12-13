@@ -29,12 +29,16 @@ for dev in prefs.devices:
 scene.cycles.device = "GPU"
 scene.cycles.samples = 48
 scene.cycles.use_denoising = True
+if hasattr(scene.cycles, "denoising_use_gpu"):
+    scene.cycles.denoising_use_gpu = True
 
 scene.render.resolution_x = 1900
 scene.render.resolution_y = 700
 scene.render.fps = 30
 scene.frame_start = 1
 scene.frame_end = frames
+if hasattr(scene.render.image_settings, "media_type"):
+    scene.render.image_settings.media_type = "VIDEO"  # required before FFMPEG in Blender 5
 scene.render.image_settings.file_format = "FFMPEG"
 scene.render.ffmpeg.format = "MPEG4"
 scene.render.ffmpeg.codec = "H264"

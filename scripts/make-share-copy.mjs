@@ -16,10 +16,15 @@
  * placeholders, and points the active deck at the bundled sample message (docs/GET-THE-EXTRAS.md
  * tells the receiving church how to get what was left out). It then scans the result and fails if anything identifying is left.
  *
+ * It copies the last commit (HEAD), not the working folder, so unfinished or uncommitted work
+ * (yours or another assistant's) never reaches the copy. `--working-tree` copies the folder as it
+ * is on disk instead.
+ *
  * The output folder is replaced on every run, except for its `.git` folder (so the shared
- * repository keeps its history). It never touches git and never uses the network.
+ * repository keeps its history). It never changes the studio's git state and never uses the network.
  */
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -50,7 +55,7 @@ const SKIP_PREFIX = [
 const SAMPLE_ONLY_FOLDERS = [
   // The Advent "No More Dividing Walls" deck ships as the worked example of a custom set (docs/examples/).
   { prefix: "src/decks/", keep: /^src\/decks\/(sample-|advent-week2-peace-walls\.deck\.ts$)/, reason: "this church's sermon deck" },
-  { prefix: "manuscripts/", keep: /^manuscripts\/(README\.md|sample-)/, reason: "this church's manuscript or plan" },
+  { prefix: "manuscripts/", keep: /^manuscripts\/(README\.md|DESIGN-BRIEF-TEMPLATE\.md|sample-)/, reason: "this church's manuscript or plan" },
 ];
 /**
  * Optional, never shared: `share.private.json` in the studio folder lists wording that is specific
@@ -145,19 +150,29 @@ const neutralise = (text) => {
 const forbidden = [...new Set([...replacements.map(([needle]) => needle), ...privateList.forbid, ...ALWAYS_FORBIDDEN])];
 
 // ── Choose the files ─────────────────────────────────────────────────────────
+const WORKING_TREE = process.argv.includes("--working-tree");
 let tracked;
+let SOURCE = ROOT;
 try {
-  tracked = execFileSync("git", ["ls-files", "-z", "-co", "--exclude-standard"], { cwd: ROOT, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).split("\0").filter(Boolean);
+  if (WORKING_TREE) {
+    tracked = execFileSync("git", ["ls-files", "-z", "-co", "--exclude-standard"], { cwd: ROOT, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).split("\0").filter(Boolean);
+  } else {
+    tracked = execFileSync("git", ["ls-tree", "-r", "-z", "--name-only", "HEAD"], { cwd: ROOT, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).split("\0").filter(Boolean);
+    SOURCE = fs.mkdtempSync(path.join(os.tmpdir(), "sermon-share-"));
+    const source = SOURCE;
+    process.on("exit", () => fs.rmSync(source, { recursive: true, force: true }));
+    execFileSync("sh", ["-c", 'git archive --format=tar HEAD | tar -x -C "$1"', "sh", SOURCE], { cwd: ROOT, stdio: ["ignore", "ignore", "pipe"] });
+  }
 } catch {
-  fail("This needs git: the copy is made from the files git tracks (plus new files it does not ignore) in the studio folder.");
+  fail("This needs git (and tar): the copy is made from the last commit of the studio folder.");
 }
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: ROOT, encoding: "utf8" }).trim();
-const manifest = readJson(path.join(ROOT, MANIFEST_REL));
+const manifest = readJson(path.join(SOURCE, MANIFEST_REL));
 const assetByPath = new Map(manifest.map((entry) => [entry.path, entry]));
 
 const skipped = [];
 const skipReason = (rel) => {
-  const stat = fs.lstatSync(path.join(ROOT, rel), { throwIfNoEntry: false });
+  const stat = fs.lstatSync(path.join(SOURCE, rel), { throwIfNoEntry: false });
   if (!stat) return "deleted in the working folder";
   if (stat.isSymbolicLink()) return "symbolic link";
   if (!stat.isFile()) return "not a regular file";
@@ -182,7 +197,7 @@ for (const rel of tracked) {
     skipped.push({ rel, reason });
     continue;
   }
-  const from = path.join(ROOT, rel);
+  const from = path.join(SOURCE, rel);
   const to = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(to), { recursive: true });
   const size = fs.statSync(from).size;
@@ -275,7 +290,11 @@ for (const [reason, count] of [...byReason.entries()].sort((a, b) => b[1] - a[1]
 console.log(`  ${binaries.length} non-text files in the copy (${(binaries.reduce((sum, b) => sum + b.size, 0) / 1024 / 1024).toFixed(1)} MB):`);
 for (const b of binaries.sort((a, z) => z.size - a.size).slice(0, 12)) console.log(`    ${String(Math.round(b.size / 1024)).padStart(6)} KB  ${b.rel}`);
 if (binaries.length > 12) console.log(`    … and ${binaries.length - 12} more`);
-if (dirty) console.log("\n  ! The studio folder has uncommitted changes. The copy uses the files as they are on disk now.");
+if (dirty) {
+  console.log(WORKING_TREE
+    ? "\n  ! The studio folder has uncommitted changes. The copy uses the files as they are on disk now."
+    : "\n  i The studio folder has uncommitted changes; they are not in the copy (it is made from the last commit).");
+}
 if (problems.length > 0) {
   console.error(`\n✗ ${problems.length} problem(s) in the copy. Do not share it yet:`);
   for (const p of problems.slice(0, 60)) console.error(`    ${p}`);

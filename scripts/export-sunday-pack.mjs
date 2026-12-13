@@ -7,7 +7,7 @@ import { getCompositions, openBrowser, renderMedia, renderStill } from "@remotio
 import { createBrowserLogFilter } from "./lib/browser-log.mjs";
 import { getActiveDeckInfo } from "./lib/active-deck.mjs";
 import { buildContactSheet } from "./lib/contactSheet.mjs";
-import { STUDIO_ROOT, detectConcurrency, loadChurchConfig } from "./lib/runtime.mjs";
+import { STUDIO_ROOT, detectConcurrency, loadChurchConfig, studioChromiumOptions } from "./lib/runtime.mjs";
 import { resolvePlayback, verifyClip } from "./lib/verify.mjs";
 
 /**
@@ -185,7 +185,7 @@ const serveUrl = await bundle({
   entryPoint: path.join(STUDIO_ROOT, "src/index.ts"),
   webpackOverride: (cfg) => cfg,
 });
-const browser = await openBrowser("chrome");
+const browser = await openBrowser("chrome", { chromiumOptions: studioChromiumOptions() });
 const browserLog = createBrowserLogFilter();
 
 const rows = [];

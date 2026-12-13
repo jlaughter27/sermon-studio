@@ -7,8 +7,9 @@ import { interpretContextItem } from "./interpret-slide-context.mjs";
  * Intelligent V6 Manuscript-to-Deck Director (`npm run deck:from-manuscript -- <file.md> [options]`)
  *
  * V6 Upgrades:
- *  - Auto-fetches verbatim ESV passages from `api.esv.org` whenever `[SCRIPTURE Ref]` omits inline text
- *    and `ESV_API_KEY` is configured in `.env.local` or process.env
+ *  - Scripture always comes from the manuscript. It is never fetched (the ESV fetch was removed on
+ *    2026-12-13: house rule, and Crossway's terms bar AI systems from processing ESV text). A
+ *    `[SCRIPTURE Ref]` with no text gets a visible placeholder to fill in from the manuscript.
  *  - Discovers ALL ingested 2.5D plates in `public/plates/` automatically (instead of 2 hardcoded filenames)
  *  - Ranks teaching layouts dynamically by `studio-memory/taste.json` `layoutAffinity` scores
  *  - Recognizes `[WORD GREEK|HEBREW word | translit | phonetic | Ref]\nMeaning` and `[BREATHE]` Tier-0 silence cues
@@ -57,30 +58,6 @@ const candidateStatementLayouts = [
 const statementLayouts = [...candidateStatementLayouts].sort(
   (a, b) => (taste.layoutAffinity?.[b]?.score ?? 0.85) - (taste.layoutAffinity?.[a]?.score ?? 0.85)
 );
-
-async function fetchVerbatimEsvIfNeeded(reference) {
-  const key = process.env.ESV_API_KEY;
-  if (!key) return null;
-  try {
-    const url = new URL("https://api.esv.org/v3/passage/text/");
-    url.searchParams.set("q", reference);
-    url.searchParams.set("include-passage-references", "false");
-    url.searchParams.set("include-verse-numbers", "false");
-    url.searchParams.set("include-first-verse-numbers", "false");
-    url.searchParams.set("include-footnotes", "false");
-    url.searchParams.set("include-headings", "false");
-    url.searchParams.set("include-short-copyright", "false");
-    const res = await fetch(url, {
-      headers: { Authorization: `Token ${key}` },
-      signal: AbortSignal.timeout(8_000),
-    });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return (json.passages ?? []).join(" ").replace(/\s+/g, " ").trim() || null;
-  } catch {
-    return null;
-  }
-}
 
 function splitVerbatimScripture(text, maxWords = 34) {
   const sentences = text.match(/[^.!?]+[.!?]+["”’']?|[^.!?]+$/g)?.map((s) => s.trim()).filter(Boolean) ?? [text];
@@ -181,19 +158,14 @@ for (const block of blocks) {
     continue;
   }
 
-  // 4. Scripture block (`[SCRIPTURE Ref]\nOptional body...` — auto-fetches ESV API when body is omitted!)
+  // 4. Scripture block (`[SCRIPTURE Ref]\nText...`): the text must be in the manuscript, word for word.
   const scMatch = block.match(/^(?:\[SCRIPTURE\s+([^\]]+)\]|##\s*SCRIPTURE[:\s]+([^\n]+))(?:\n([\s\S]+))?$/i);
   if (scMatch) {
     const ref = (scMatch[1] ?? scMatch[2]).trim();
     let body = (scMatch[3] ?? "").replace(/\n+/g, " ").trim();
     if (!body) {
-      const fetched = await fetchVerbatimEsvIfNeeded(ref);
-      if (fetched) {
-        body = fetched;
-        console.log(`  📖 Auto-fetched verbatim ESV for ${ref}`);
-      } else {
-        body = `[Paste verbatim ${config.defaultTranslation} text for ${ref} or set ESV_API_KEY in .env.local]`;
-      }
+      body = `[Paste the ${config.defaultTranslation} text of ${ref} here, word for word from the manuscript]`;
+      console.log(`  ! ${ref} has no text in the manuscript: left a placeholder to fill in`);
     }
     const chunks = splitVerbatimScripture(body, 34);
     chunks.forEach((chunk, ci) => {

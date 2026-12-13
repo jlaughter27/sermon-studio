@@ -22,6 +22,8 @@ export type FitFont = {
   fontFamily: string;
   fontWeight?: number | string;
   letterSpacing?: string;
+  /** Extra space between words, in em (e.g. 0.08). For display faces whose spaces read too tight. */
+  wordSpacingEm?: number;
   textTransform?: "uppercase" | "lowercase" | "capitalize" | "none";
   fontStyle?: "normal" | "italic";
 };
@@ -123,7 +125,7 @@ export const fitTextBlock = (opts: {
   if (words.length === 0) return { fontSize: maxSize, lines: [], belowMin: false, height: 0 };
 
   const w100 = words.map((w) => widthAt100(w, font));
-  const space100 = Math.max(1, widthAt100("a a", font) - 2 * widthAt100("a", font));
+  const space100 = Math.max(1, widthAt100("a a", font) - 2 * widthAt100("a", font)) + (font.wordSpacingEm ?? 0) * 100;
 
   let best: { size: number; ranges: [number, number][] } | null = null;
   for (let lines = 1; lines <= Math.min(maxLines, words.length); lines++) {
@@ -298,6 +300,7 @@ export const FitBlock: React.FC<{
         fontWeight: font.fontWeight ?? 400,
         fontStyle: font.fontStyle ?? "normal",
         letterSpacing: font.letterSpacing,
+        wordSpacing: font.wordSpacingEm ? `${font.wordSpacingEm}em` : undefined,
         textTransform: font.textTransform,
         fontSize: fit.fontSize,
         lineHeight,

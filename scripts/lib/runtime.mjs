@@ -13,6 +13,33 @@ export function loadChurchConfig() {
   return JSON.parse(fs.readFileSync(target, "utf8"));
 }
 
+const GL_RENDERERS = ["angle", "swangle", "egl", "swiftshader", "vulkan", "angle-egl"];
+
+/**
+ * How the headless renderer draws WebGL. "angle" uses the graphics card: on an Apple Silicon Mac it
+ * rendered WebGL scenes 2–3.4x faster and ordinary scenes about 30% faster than the software
+ * default, with identical frames run to run (tested 2026-12-13). It is the default on Mac and
+ * Windows. Set SERMON_STUDIO_GL=swangle (software) if a render fails with a GPU or WebGL error.
+ * Returns null to leave Remotion's own default in place.
+ */
+export function studioGl() {
+  const wanted = (process.env.SERMON_STUDIO_GL ?? "").trim();
+  if (wanted === "default") return null;
+  if (wanted) {
+    if (!GL_RENDERERS.includes(wanted)) {
+      throw new Error(`SERMON_STUDIO_GL="${wanted}" is not one of: ${GL_RENDERERS.join(", ")}, default`);
+    }
+    return wanted;
+  }
+  return process.platform === "darwin" || process.platform === "win32" ? "angle" : null;
+}
+
+/** Options for openBrowser(): every render that reuses the browser inherits the GL setting. */
+export function studioChromiumOptions() {
+  const gl = studioGl();
+  return gl ? { gl } : {};
+}
+
 /** Auto-detects safe parallel render concurrency across Mac/Windows/Linux CPUs. */
 export function detectConcurrency(maxCap = 12) {
   const cores = os.cpus()?.length || 4;

@@ -28,6 +28,8 @@ for d in prefs.devices:
 scene.cycles.device = "GPU"
 scene.cycles.samples = 16
 scene.cycles.use_denoising = True
+if hasattr(scene.cycles, "denoising_use_gpu"):
+    scene.cycles.denoising_use_gpu = True
 scene.render.resolution_x = 1900
 scene.render.resolution_y = 700
 scene.render.image_settings.file_format = "PNG"

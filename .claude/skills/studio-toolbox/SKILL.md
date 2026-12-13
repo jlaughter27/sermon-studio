@@ -1,6 +1,6 @@
 ---
 name: studio-toolbox
-description: The studio's bigger instruments, for a custom set that needs more than drawn shapes and type. Covers 2.5D photographic depth plates, symbol morphs and passage annotation, micro-films timed to a voiceover, 2D character rigs, 3D scenes, worship background loops, series theme packs and the Blender plate bake. Use while designing a custom set (custom-sermon-build), when planning a new series' look, or when a pastor asks what else the studio can do.
+description: The studio's bigger instruments, for a custom set that needs more than drawn shapes and type. Covers 2.5D photographic depth plates, symbol morphs and passage annotation, micro-films timed to a voiceover, 2D character rigs, 3D scenes, worship background loops, series theme packs, Blender background loops and pitch frames for choosing between ideas. Use while designing a custom set (custom-sermon-build), when planning a new series' look, or when a pastor asks what else the studio can do.
 ---
 
 # The studio toolbox
@@ -68,17 +68,28 @@ When a new series starts (before week one):
 
 ## Blender atmosphere plates (optional)
 
-`forge/blender/` renders 30-second seamless plates entirely from code: sunbeams and dust, silk folds, candlelit stone, nebula, cathedral rays, a glass brain. Install Blender (free), then follow `forge/README.md`. The scripts target Apple Silicon (Cycles on Metal); `docs/GET-THE-EXTRAS.md` section 5 says what to change for NVIDIA. For interactive work inside Blender, `forge/blender-mcp.json` configures the optional blender-mcp server (ask before installing it).
+`forge/` renders 30-second seamless background loops entirely from code. Install Blender (free; ask first), then:
+
+- `npm run forge:list` and `npm run forge:preview -- <effect>` (four frames in seconds, with a check that the centre stays dark enough for words).
+- `npm run forge:render -- <effect>` renders the loop as resumable PNG frames, proves the loop is seamless (frame N+1 must equal frame 1), checks the centre, and encodes the MP4 into `out/forge/<effect>/`. Copy it into `public/plates/` when it earns its place.
+- Effects: `window_shafts` (light through a lancet window), `embers_loop` (warm rising specks for a `screen`-blend overlay), `water_caustics` (rippling light lines in the wings). New effects follow the two loop rules in `forge/README.md`.
+- The older Cycles scripts (sunbeams and dust, silk folds, candlelit stone, nebula, cathedral rays, a glass brain) still work on Blender 5 but are slower and cannot resume.
+- A plate is atmosphere for a series, not the idea of a slide: the scene on top still carries the governing image. `docs/GET-THE-EXTRAS.md` section 5 covers NVIDIA. For interactive work inside Blender, `forge/blender-mcp.json` configures the optional blender-mcp server (ask before installing it).
+
+## Choosing between ideas: pitch frames
+
+When two or three directions for a slide are all plausible, do not argue in words. `npm run scene:new -- <deck> --slide=<ID> --variants=A,B` makes `<ID>@A.tsx` and `<ID>@B.tsx`; build each as a real attempt; `npm run pitch:frames -- <deck> --slide=<ID>` puts them side by side (early and held frames) in `out/pitch/<deck>/<ID>.jpg`. Show the sheet, let the pastor (or a fresh critic) choose, then `npm run pitch:choose -- <deck> --slide=<ID> --variant=B` keeps the winner and files the rest away.
 
 ## Quality gates for big pieces
 
 Before rendering anything long:
 
-- `npm run deck:fit` (words and sizes) and `npm run deck:lint` (house rules).
+- `npm run deck:fit` (every approved word on screen, in order, at readable sizes) and `npm run deck:lint` (house rules).
 - `npm run qa:deck:guides` (contact sheet with the safe area drawn) for layouts that are not custom scenes.
 - For loops: `node scripts/qa-deck.mjs --prefix=<prefix> --mode=ambient-loop` checks the seam.
-- After export: `npm run qa:motion`.
-- Look at the frames yourself, and get a fresh agent's critique (see `custom-sermon-build`).
+- After export: `npm run qa:motion`. It reports when each clip comes to rest (guide: 3.2 s), fails flashing that breaks the WCAG three-flashes rule, and notes big brightness jumps between slides and slides that look alike.
+- Then `npm run critique:packet -- <deck>` and hand `out/critique/<deck>/REVIEW.md` to a fresh agent (the `frame-critic` skill). Measurements settle geometry; the critic judges taste. At most two rounds.
+- Look at the frames yourself as well.
 
 ## Never
 

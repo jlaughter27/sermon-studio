@@ -14,6 +14,7 @@ import sharp from "sharp";
 import { bundle } from "@remotion/bundler";
 import { getCompositions, openBrowser, renderStill } from "@remotion/renderer";
 import { STUDIO_ROOT } from "./lib/active-deck.mjs";
+import { studioChromiumOptions } from "./lib/runtime.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -120,7 +121,7 @@ async function evaluateRenderedFrame(pngPath) {
 }
 
 const serveUrl = await bundle({ entryPoint: path.join(STUDIO_ROOT, "src/index.ts") });
-const browser = await openBrowser("chrome");
+const browser = await openBrowser("chrome", { chromiumOptions: studioChromiumOptions() });
 const reports = [];
 
 try {

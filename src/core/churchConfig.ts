@@ -20,7 +20,7 @@ export interface TypeMinimums {
   kicker: number;
   title: number;
   /** How the numbers were derived, for reports. */
-  basis: "explicit" | "viewing-distance" | "canvas-default";
+  basis: "explicit" | "viewing-distance" | "canvas-default" | "phone";
 }
 
 export interface NamedScreenTarget extends ScreenSpec {
@@ -183,6 +183,19 @@ export function resolveTypeMinimums(width: number, height: number): TypeMinimums
   const screens: ScreenSpec[] = [CHURCH_CONFIG.screen, ...(CHURCH_CONFIG.extraScreens ?? [])];
   const screen = screens.find((s) => s.width === width && s.height === height);
   const isPrimary = screen === CHURCH_CONFIG.screen;
+
+  // A portrait or square canvas that is not one of the church's screens is a phone image (social
+  // posts, stories). It is read from a foot away, so its minimums follow the width, not a back row.
+  if (!screen && height >= width * 0.95) {
+    return {
+      scripture: Math.round(width * 0.04),
+      statement: Math.round(width * 0.05),
+      reference: Math.round(width * 0.022),
+      kicker: Math.round(width * 0.02),
+      title: Math.round(width * 0.075),
+      basis: "phone",
+    };
+  }
 
   let derived: Omit<TypeMinimums, "basis"> = defaults;
   let basis: TypeMinimums["basis"] = "canvas-default";

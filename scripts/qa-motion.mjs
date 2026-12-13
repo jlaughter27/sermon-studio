@@ -8,18 +8,27 @@
  *
  * For each clip it reads every frame once and reports:
  *   settles   when the entrance is over and the words can be read (seconds)
+ *   at rest   when every beat is over (seconds): after this, no region of the picture (a 12 × 4 grid)
+ *             changes much within any half second. Catches a small shape still travelling, which
+ *             barely shows in "settles"; gentle ambient drift does not count
  *   peak      the fastest single-frame change (big, fast shapes read as a flash on an LED wall)
  *   hold      how much the picture keeps moving once settled (the "living" ambient motion)
  *   ending    how much it is still moving in the last half second (should be ~0 when the booth
  *             holds the last frame; for loops the first/last frame seam is checked by the export)
  *
- * Warnings are advice for the designer, not export failures. Numbers are mean change per frame
+ * It also checks, across the pack:
+ *   flashes   WCAG 2.3.1 general flashes (more than 3 in any second fails; on a wall that fills
+ *             the room, any region counts). Red flashes need colour and are not checked here.
+ *   cuts      brightness jumps from one clip's last frame to the next clip's first frame
+ *   sameness  consecutive held pictures that look almost the same
+ *
+ * Flash failures are errors (exit 1). Everything else is advice for the designer, not an export failure. Numbers are mean change per frame
  * on a 0–255 scale, measured on a small greyscale copy of the clip.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { STUDIO_ROOT, loadChurchConfig } from "./lib/runtime.mjs";
-import { motionSeries, probeClip, resolvePlayback } from "./lib/verify.mjs";
+import { flashesPerSecond, frameLuminance, meanAbsDiff, motionProfile, probeClip, resolvePlayback } from "./lib/verify.mjs";
 
 const LIMITS = {
   /** Change per frame below which the picture counts as settled. */
@@ -28,10 +37,22 @@ const LIMITS = {
   settleSeconds: 1.6,
   /** A single frame changing more than this reads as a flash or a jump. */
   peak: 14,
+  /** Change over half a second, in the region that changes most, below which the picture counts as
+   *  at rest. Encoding noise stays under 1.5 and gentle ambient drift under 4; a small shape still
+   *  travelling goes well over 5. */
+  restBelow: 5.0,
+  /** The whole entrance, every beat of it, should be over within this many seconds. */
+  restSeconds: 3.2,
   /** Movement left in the final half second of a play-once clip. */
   endingAtRest: 0.35,
   /** Ambient movement above this competes with reading. */
   holdBusy: 0.6,
+  /** WCAG 2.3.1: no more than three flashes in any one second. */
+  flashesPerSecond: 3,
+  /** Share of the frame that may flash before it is a failure rather than a warning. */
+  flashAreaFail: 0.25,
+  /** Change in mean relative luminance across a cut that is worth a look (house rule). */
+  cutJump: 0.2,
 };
 
 const argv = process.argv.slice(2);
@@ -63,11 +84,16 @@ if (clips.length === 0) {
 
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 const rows = [];
+const errors = [];
 for (const file of clips) {
   const full = path.join(folder, file);
   const info = probeClip(full);
   const fps = info?.fps || 30;
-  const series = await motionSeries(full);
+  const { series, restSpeed, restWindow, first, last, cellLuminance } = await motionProfile(full, 240, fps);
+  const flashes = flashesPerSecond(cellLuminance, fps);
+  const flashingCells = flashes.filter((n) => n > LIMITS.flashesPerSecond).length;
+  const flashArea = flashes.length ? flashingCells / flashes.length : 0;
+  const maxFlashes = Math.max(0, ...flashes);
   if (series.length < 4) {
     rows.push({ file, error: "could not read frames" });
     continue;
@@ -82,37 +108,92 @@ for (const file of clips) {
       break;
     }
   }
+  // At rest = the middle of the last half-second window in which some region still changed a lot.
+  let restFrame = 0;
+  for (let i = restSpeed.length - 1; i >= 0; i--) {
+    if (restSpeed[i] >= LIMITS.restBelow) {
+      restFrame = i + Math.round(restWindow / 2);
+      break;
+    }
+  }
   const peak = Math.max(...series);
   const peakFrame = series.indexOf(peak);
   const hold = mean(series.slice(Math.min(settleFrame, series.length - 1), Math.max(settleFrame + 1, series.length - window)));
   const ending = mean(series.slice(-window));
   const warnings = [];
   if (!isHoldLoop && settleFrame / fps > LIMITS.settleSeconds) warnings.push(settleFrame >= series.length ? "never settles — something is always moving a lot" : `takes ${(settleFrame / fps).toFixed(1)}s before the words hold still`);
+  if (!isHoldLoop && playback === "play-once-hold-last-frame" && restFrame / fps > LIMITS.restSeconds) warnings.push(`keeps changing until ${(restFrame / fps).toFixed(1)}s before it reaches its final picture — finish every beat by about ${LIMITS.restSeconds}s`);
   if (peak > LIMITS.peak) warnings.push(`jumps hard at ${(peakFrame / fps).toFixed(2)}s (${peak.toFixed(0)}) — slow the big shape down or add motion blur`);
   if (hold > LIMITS.holdBusy) warnings.push(`background keeps moving a lot while people read (${hold.toFixed(2)})`);
   if (!isHoldLoop && playback === "play-once-hold-last-frame" && ending > LIMITS.endingAtRest) warnings.push(`still moving when it ends (${ending.toFixed(2)}) — the held last frame will look frozen mid-move`);
-  rows.push({ file, frames: series.length + 1, settles: settleFrame / fps, peak, peakAt: peakFrame / fps, hold, ending, warnings });
+  const flashError = flashArea >= LIMITS.flashAreaFail;
+  if (flashingCells > 0) {
+    const message = `flashes ${maxFlashes} times a second over ${Math.round(flashArea * 100)}% of the picture (limit: ${LIMITS.flashesPerSecond} a second) — can trigger seizures; slow the change down or make it smaller`;
+    if (flashError) errors.push(`${file}: ${message}`);
+    else warnings.push(message);
+  }
+  rows.push({ file, first, last, flashes: maxFlashes, flashArea, flashError, frames: series.length + 1, settles: settleFrame / fps, atRest: restFrame / fps, peak, peakAt: peakFrame / fps, hold, ending, warnings });
+}
+
+// ── Across the pack: cuts between clips, and consecutive pictures that look alike ──
+const ok = rows.filter((r) => !r.error);
+const packNotes = [];
+const heldDiffs = [];
+const jumps = [];
+for (let i = 1; i < ok.length; i++) {
+  const prev = ok[i - 1];
+  const cur = ok[i];
+  jumps.push({ at: `${prev.file.slice(0, 2)}→${cur.file.slice(0, 2)}`, jump: Math.abs(frameLuminance(prev.last) - frameLuminance(cur.first)) });
+  heldDiffs.push({ i, diff: meanAbsDiff(prev.last, cur.last) });
+}
+// One line, not one per cut: a set that alternates light and dark pages is a normal design choice.
+const bigJumps = jumps.filter((j) => j.jump > LIMITS.cutJump);
+if (bigJumps.length) {
+  const largest = bigJumps.reduce((a, b) => (b.jump > a.jump ? b : a));
+  packNotes.push(
+    `${bigJumps.length} of ${jumps.length} cuts change the overall brightness by more than ${LIMITS.cutJump} (largest ${largest.jump.toFixed(2)} at ${largest.at}). Alternating light and dark slides is fine; a jump from near-black to near-white (0.8 or more) can dazzle a dark room.`
+  );
+}
+if (heldDiffs.length >= 3) {
+  const sorted = heldDiffs.map((d) => d.diff).sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  for (const d of heldDiffs) {
+    if (d.diff < Math.max(5, median * 0.4)) packNotes.push(`${ok[d.i - 1].file.slice(0, 2)} and ${ok[d.i].file.slice(0, 2)}: the held pictures look almost the same (difference ${d.diff.toFixed(1)}; this pack's median is ${median.toFixed(1)}) — deliberate continuity, or a layout repeated?`);
+  }
+}
+for (const r of ok) {
+  delete r.first;
+  delete r.last;
 }
 
 if (asJson) {
-  console.log(JSON.stringify({ folder, playback, limits: LIMITS, clips: rows }, null, 2));
-  process.exit(0);
+  console.log(JSON.stringify({ folder, playback, limits: LIMITS, clips: rows, pack: packNotes, errors }, null, 2));
+  process.exit(errors.length ? 1 : 0);
 }
 
 console.log(`\nMotion check — ${path.relative(STUDIO_ROOT, folder)}   (booth playback: ${playback})\n`);
-console.log(`  ${"clip".padEnd(46)}settles   peak    hold   ending`);
+console.log(`  ${"clip".padEnd(46)}${"settles".padEnd(10)}${"at rest".padEnd(10)}${"peak".padEnd(8)}${"hold".padEnd(7)}ending`);
 for (const r of rows) {
   if (r.error) {
     console.log(`  ${r.file.padEnd(46)}✗ ${r.error}`);
     continue;
   }
-  console.log(`  ${r.file.slice(0, 44).padEnd(46)}${`${r.settles.toFixed(2)}s`.padEnd(10)}${r.peak.toFixed(1).padEnd(8)}${r.hold.toFixed(2).padEnd(7)}${r.ending.toFixed(2)}${r.warnings.length ? "   ⚠" : ""}`);
+  console.log(`  ${r.file.slice(0, 44).padEnd(46)}${`${r.settles.toFixed(2)}s`.padEnd(10)}${`${r.atRest.toFixed(2)}s`.padEnd(10)}${r.peak.toFixed(1).padEnd(8)}${r.hold.toFixed(2).padEnd(7)}${r.ending.toFixed(2)}${r.warnings.length ? "   ⚠" : ""}`);
 }
 const flagged = rows.filter((r) => r.warnings?.length);
 if (flagged.length) {
   console.log(`\n⚠ ${flagged.length} clip(s) worth a look:`);
   for (const r of flagged) for (const w of r.warnings) console.log(`   ${r.file}: ${w}`);
 } else {
-  console.log("\n✓ Every clip settles quickly, has no hard jumps, and ends at rest.");
+  console.log("\n✓ Every clip settles quickly, reaches its final picture in time, has no hard jumps, and ends at rest.");
 }
-console.log(`\n  Guide: settles ≤ ${LIMITS.settleSeconds}s · peak ≤ ${LIMITS.peak} · hold ≤ ${LIMITS.holdBusy} · ending ≤ ${LIMITS.endingAtRest} (play-once)\n`);
+if (packNotes.length) {
+  console.log(`\nAcross the pack:`);
+  for (const n of packNotes) console.log(`   · ${n}`);
+}
+if (errors.length) {
+  console.log(`\n✗ ${errors.length} clip(s) flash over a large area. Fix before Sunday:`);
+  for (const e of errors) console.log(`   ${e}`);
+}
+console.log(`\n  Guide: settles ≤ ${LIMITS.settleSeconds}s · at rest ≤ ${LIMITS.restSeconds}s · peak ≤ ${LIMITS.peak} · hold ≤ ${LIMITS.holdBusy} · ending ≤ ${LIMITS.endingAtRest} (play-once) · flashes ≤ ${LIMITS.flashesPerSecond}/s\n`);
+if (errors.length) process.exit(1);
