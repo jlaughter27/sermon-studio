@@ -138,7 +138,7 @@ Enforced automatically by `npm run deck:lint` against `studio-memory/taste.json`
 - `src/templates/` — `NarrativeMicroFilm.tsx` (multi-shot cinematic micro-film engine, demo in `decks/psalm23-microfilm-sample.json`) & `ImpactStoryFilm.tsx` (Vision Sunday / Annual Impact film engine, demo in `decks/vision-impact-sample.json`)
 - `src/themes/` — Swappable series theme packs (`advent-2026`, `cinema-hebrews`, `editorial-swiss`, `glass-aurora`, `botanical-woodcut`, `illuminated-codex`)
 - `src/complex/` — 10 complex 30-second (`900f`) WebGL2 & procedural storytelling showcase pieces (`X01`–`X10`)
-- `src/samples/` — 15 core samples (`S01`–`S15`) + 3 photorealistic 2.5D plate demos (`P01`–`P03`)
+- `src/samples/` — 25 core samples (`S01`–`S25`, all registered in `src/Root.tsx`; rendered clips in `samples/showcase/`) + 3 photorealistic 2.5D plate demos (`P01`–`P03`)
 - `local-events/` & `public/local/` — **Gitignored** private workspace for church-specific events, member photos & purchased art packs
 - `src/kits/paper-ink/` — shareable series kit (`kit-title`, `kit-statement`, `kit-scripture`, `kit-quote`, `kit-question`, `kit-contrast`, `kit-points`, `kit-blank`); paper drawn in code, OFL typefaces, four colourways
 - `scripts/lib/manuscript.mjs`, `scripts/manuscript-reader.mjs`, `scripts/fit-check.mjs`, `scripts/qa-motion.mjs`, `scripts/screen-test.mjs`, `scripts/lib/verify.mjs` — manuscript reader, measured fit check, motion check, screen test pattern, clip verification

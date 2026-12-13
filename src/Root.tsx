@@ -63,6 +63,20 @@ import {
   S15_ModernQRNextStep,
 } from "./samples/StudioSamplesB";
 import {
+  S16_WaterCausticsBaptism,
+  S17_CathedralRoseStainedGlass,
+  S18_BlueprintChronicleTimeline,
+  S19_GreekWordStudyLexicon,
+  S20_KintsugiGoldVeins,
+} from "./samples/StudioSamplesC";
+import {
+  S21_CelestialAstrolabePsalms,
+  S22_LiquidMarbleSermonSeries,
+  S23_SplitParadoxKinetic,
+  S24_TopographicMountainAscent,
+  S25_SundayCountdownBroadcast,
+} from "./samples/StudioSamplesD";
+import {
   X01_AdventFourSundaysJourney,
   X02_RaymarchedSacredCross,
   X03_LivingConstellationPromise,
@@ -219,6 +233,16 @@ export const STUDIO_SAMPLES: { id: string; comp: React.FC }[] = [
   { id: "S13-Editorial-Photo-Story", comp: S13_EditorialPhotoStory },
   { id: "S14-Reflective-Prayer-Atmosphere", comp: S14_ReflectivePrayerAtmosphere },
   { id: "S15-Modern-QR-Next-Step", comp: S15_ModernQRNextStep },
+  { id: "S16-Water-Caustics-Baptism", comp: S16_WaterCausticsBaptism },
+  { id: "S17-Cathedral-Rose-StainedGlass", comp: S17_CathedralRoseStainedGlass },
+  { id: "S18-Blueprint-Chronicle-Timeline", comp: S18_BlueprintChronicleTimeline },
+  { id: "S19-Greek-Word-Study-Lexicon", comp: S19_GreekWordStudyLexicon },
+  { id: "S20-Kintsugi-Gold-Veins", comp: S20_KintsugiGoldVeins },
+  { id: "S21-Celestial-Astrolabe-Psalms", comp: S21_CelestialAstrolabePsalms },
+  { id: "S22-Liquid-Marble-SermonSeries", comp: S22_LiquidMarbleSermonSeries },
+  { id: "S23-Split-Paradox-Kinetic", comp: S23_SplitParadoxKinetic },
+  { id: "S24-Topographic-Mountain-Ascent", comp: S24_TopographicMountainAscent },
+  { id: "S25-Sunday-Countdown-Broadcast", comp: S25_SundayCountdownBroadcast },
 ];
 
 const WallSlideComp: React.FC<SlideSpec> = (props) => (
