@@ -250,5 +250,75 @@
     "license": "unknown",
     "redistributable": "unknown",
     "note": "origin not recorded; confirm whether original, generated or stock before publishing"
+  },
+  {
+    "path": "public/textures/cc0/paper-white.jpg",
+    "source": "ambientCG Paper001 (https://ambientcg.com/a/Paper001)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "White paper, fine fibre. Colour map only, resized to 2048 px."
+  },
+  {
+    "path": "public/textures/cc0/paper-kraft-ribbed.jpg",
+    "source": "ambientCG Paper004 (https://ambientcg.com/a/Paper004)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "Kraft paper with fine ribs. Colour map only, resized to 2048 px."
+  },
+  {
+    "path": "public/textures/cc0/paper-brown.jpg",
+    "source": "ambientCG Paper006 (https://ambientcg.com/a/Paper006)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "Brown wrapping paper. Colour map only, resized to 2048 px."
+  },
+  {
+    "path": "public/textures/cc0/plaster-light.jpg",
+    "source": "ambientCG Plaster001 (https://ambientcg.com/a/Plaster001)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "Light, smooth plaster. Colour map only, resized to 2048 px."
+  },
+  {
+    "path": "public/textures/cc0/plaster-aged.jpg",
+    "source": "ambientCG Plaster007 (https://ambientcg.com/a/Plaster007)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "Aged, stained plaster wall. Colour map only, resized to 2048 px."
+  },
+  {
+    "path": "public/textures/cc0/concrete-smooth.jpg",
+    "source": "ambientCG Concrete034 (https://ambientcg.com/a/Concrete034)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "Smooth grey concrete. Colour map only, resized to 2048 px."
+  },
+  {
+    "path": "public/textures/cc0/linen-rust.jpg",
+    "source": "ambientCG Fabric085 (https://ambientcg.com/a/Fabric085)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "Rust-coloured woven linen. Colour map only, resized to 2048 px."
+  },
+  {
+    "path": "public/textures/cc0/marble-grey.jpg",
+    "source": "ambientCG Marble012 (https://ambientcg.com/a/Marble012)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "Grey veined marble. Colour map only, resized to 2048 px."
+  },
+  {
+    "path": "public/textures/cc0/travertine.jpg",
+    "source": "ambientCG Travertine009 (https://ambientcg.com/a/Travertine009)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "Cream travertine stone. Colour map only, resized to 2048 px."
+  },
+  {
+    "path": "public/textures/cc0/stone-wall-moss.jpg",
+    "source": "ambientCG Rock064 (https://ambientcg.com/a/Rock064)",
+    "license": "CC0 1.0 (public domain)",
+    "redistributable": true,
+    "note": "Stone wall with moss in the joints. Colour map only, resized to 2048 px."
   }
 ]

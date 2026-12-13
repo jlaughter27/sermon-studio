@@ -42,7 +42,7 @@ Ten-second clips of every one, with a line on what each shows, are in [`samples/
 2. Download this folder (`git clone`, or the green **Code** button and **Download ZIP**).
 3. Open the folder in Claude Code and say: **"Set this up for our church."**
 
-The assistant checks what is installed, asks about your church, your screen and how slides are run on Sunday, then makes a test pattern for you to put on the real screen. After that, each week is: give it the manuscript and say **"Build this week's slides."** It shows you the words, then a short design plan (the main picture, how it changes through the sermon, one line per slide), and builds when you approve. Say **"just the plain version this week"** when time is short. Once the slides are approved, it offers the rest of the week (social graphics, a small-group guide, a devotional, sermon notes with blanks) and makes only what you pick, with every scripture quotation copied word for word from your manuscript.
+The assistant checks what is installed, asks about your church, your screen and how slides are run on Sunday, then makes a test pattern for you to put on the real screen. After that, each week is: give it the manuscript and say **"Build this week's slides."** It shows you the words, then a short design plan (the main picture, how it changes through the sermon, one line per slide), and builds when you approve. Say **"just the plain version this week"** when time is short. Starting a new series? Say **"Plan the series"** and it designs one idea for every week before week one. After a Sunday, tell it what landed and what missed; it remembers. Once the slides are approved, it offers the rest of the week (social graphics, a small-group guide, a devotional, sermon notes with blanks) and makes only what you pick, with every scripture quotation copied word for word from your manuscript.
 
 Plain-language guide for people: [docs/INSTALL-FOR-PASTORS.md](docs/INSTALL-FOR-PASTORS.md).
 
@@ -65,11 +65,14 @@ The commands you will use most:
 | `npm run scene:new -- --all` | starts one custom scene per slide, with the words, sizes and motion rules built in |
 | `npm run deck:fit` | checks every word is on screen and large enough, and makes a contact sheet |
 | `npm run export:sunday` | renders and checks every clip, writes the cue sheet |
-| `npm run qa:motion` | when each clip comes to rest, flashing (WCAG), big jumps between slides, slides that look alike |
+| `npm run qa:read` | reads the words back off every finished slide, to catch covered, clipped or faint words (Mac) |
+| `npm run qa:motion` | when each clip comes to rest, flashing (WCAG), big jumps between slides, slides that look alike or share one layout |
 | `npm run critique:packet -- <deck>` | frame strips, measurements and a review sheet for a fresh critic |
 | `npm run pitch:frames -- <deck> --slide=<id>` | two or three versions of one slide side by side, to choose by eye |
 | `npm run week:new` · `week:check` · `week:pdf` · `week:social` | the rest of the week: small-group guide, devotional, notes with blanks, social graphics, recap email |
 | `npm run forge:preview -- <effect>` · `forge:render` | seamless background loops rendered in Blender (optional, free) |
+| `npm run retro:show` · `retro:add` | what this church loved and never wants again, read before every build |
+| `npm run image:make` · `image:cutout` · `image:depth` · `image:upscale` | pictures made on this computer, free (optional, Apple Silicon) |
 
 ## Try it in a few minutes
 

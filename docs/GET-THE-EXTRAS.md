@@ -47,7 +47,9 @@ It searches the unzipped folders for the exact file names above and copies them 
 
 ## 3. Textures, photos and video
 
-The original files were the original church's own photographs, stock files, or AI-generated clips, so they cannot be copied. Replace each one with a free stock file, the church's own photo or footage, or something you make. `npm run extras:check` prints what each should look like.
+**Already included:** ten free CC0 textures from ambientCG in `public/textures/cc0/`: white, kraft and brown paper; light and aged plaster; concrete; rust linen; grey marble; travertine; and a mossy stone wall. They are public domain and need nothing further.
+
+The files below were the original church's own photographs, stock files, or AI-generated clips, so they cannot be copied. Replace each one with a free stock file, the church's own photo or footage, or something you make. `npm run extras:check` prints what each should look like.
 
 | File | What it should be | Used by | Where to look |
 |---|---|---|---|
@@ -91,7 +93,7 @@ npm run ingest:depth
 
 ## 5. Blender plates (optional, free)
 
-`forge/blender/` has six scripts that render 30-second seamless atmosphere plates entirely from code (sunbeams and dust, silk folds, candlelit stone, nebula, cathedral rays, a glass brain); they need no outside files. Blender is free and open source: https://www.blender.org/download/ (on a Mac you can also use `brew install --cask blender`; ask first). Then follow `forge/README.md`: verify the GPU, then bake.
+`forge/blender/` renders 30-second seamless background loops entirely from code; they need no outside files. `npm run forge:list` shows the loop effects (window light, embers, water light) and the older plate scripts. Blender is free and open source: https://www.blender.org/download/ (on a Mac you can also use `brew install --cask blender`; ask first). Then follow `forge/README.md`: verify the GPU, then bake.
 
 The scripts are set up for Apple Silicon Macs (Cycles on Metal). On Windows or Linux with an NVIDIA card, change `prefs.compute_device_type = "METAL"` (and the `dev.type == "METAL"` check below it) to `"OPTIX"` or `"CUDA"` in each script. A bake takes from several minutes to an hour per plate.
 
@@ -109,9 +111,30 @@ Install only what this church will use, and ask first.
 | Remotion's agent skills | expert guidance for writing animation code | `npx remotion skills add` |
 | Blender | the plate bake (section 5) | blender.org |
 | Python 3 with `onnxruntime` | better depth maps (section 4) | `pip install onnxruntime` |
-| `uv` (runs `mlx-whisper`) | captions for vertical reels (`npm run reel:transcribe`), Apple Silicon only | https://docs.astral.sh/uv/ |
+| `uv` (runs `mlx-whisper` and the local image tools) | captions for vertical reels (`npm run reel:transcribe`), section 7B; Apple Silicon only | https://docs.astral.sh/uv/ |
 | Python 3 with `faster-whisper` | timing a micro-film to a voiceover (`npm run film:score`) | `pip install faster-whisper` |
 | A Google AI Studio key in `.env.local` | AI-generated plates and character sheets (`gen:plate`, `char:forge`); **paid per image**, off by default | aistudio.google.com |
+
+## 7B. Local image tools (optional, free, Apple Silicon Mac)
+
+These make pictures on the church's own computer: no account, no per-image cost, nothing sent anywhere. Ask before installing, and say the sizes.
+
+| Tool | Adds | Install | Size |
+|---|---|---|---|
+| mflux (MIT) | `npm run image:make`: pictures from a description, with FLUX.2 klein 4B or Z-Image Turbo (both Apache-2.0) | `uv tool install mflux` (needs `uv`, below); the model downloads on the first `image:make` | 16 GB for FLUX.2 klein (the default, about 26 s a picture); Z-Image Turbo is optional and larger, 33 GB (about 85 s a picture) |
+| Depth Anything V2 Small (Apache-2.0) | `npm run image:depth`: depth maps for 2.5D plates (also used by `npm run ingest:depth`) | the command below | 99 MB |
+| Real-ESRGAN (BSD-3-Clause) | `npm run image:upscale`: sharper, larger copies | the commands below | 52 MB |
+| macOS Vision (built in) | `npm run image:cutout` and `npm run qa:read` | nothing to install | — |
+
+```bash
+mkdir -p ~/.cache/sermon-studio && curl -L -o ~/.cache/sermon-studio/depth_anything_v2_vits.onnx https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx
+```
+
+```bash
+mkdir -p ~/.local/share/sermon-studio && cd ~/.local/share/sermon-studio && curl -L -o realesrgan.zip https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-macos.zip && unzip -o realesrgan.zip -d realesrgan && chmod +x realesrgan/realesrgan-ncnn-vulkan && rm realesrgan.zip
+```
+
+On Windows or Linux, `image:make` and `image:cutout` are not available. Real-ESRGAN has builds for both on the same release page; put the program in the same folder.
 
 ## 8. Check the result
 

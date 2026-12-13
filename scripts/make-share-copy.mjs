@@ -42,6 +42,8 @@ const SKIP_EXACT = new Map([
   ["share.private.json", "private replacement list"],
   ["skills-lock.json", "third-party skills lock"],
   ["studio-memory/audit-history.jsonl", "audit history (reset)"],
+  ["studio-memory/retro-log.jsonl", "this church's Sunday retros"],
+  ["studio-memory/taste.history.jsonl", "this church's taste history"],
 ]);
 const SKIP_PREFIX = [
   ["local-events/", "private folder"],
@@ -50,12 +52,14 @@ const SKIP_PREFIX = [
   ["out/", "rendered output"],
   [".agents/", "third-party skills"],
   ["docs/AUDIT-", "internal audit notes"],
+  ["studio-memory/retro-frames/", "this church's kept slides"],
+  ["manuscripts/series/", "this church's series plans"],
 ];
 /** Only the bundled sample ships from these folders; everything else in them is this church's own work. */
 const SAMPLE_ONLY_FOLDERS = [
   // The Advent "No More Dividing Walls" deck ships as the worked example of a custom set (docs/examples/).
   { prefix: "src/decks/", keep: /^src\/decks\/(sample-|advent-week2-peace-walls\.deck\.ts$)/, reason: "this church's sermon deck" },
-  { prefix: "manuscripts/", keep: /^manuscripts\/(README\.md|DESIGN-BRIEF-TEMPLATE\.md|sample-)/, reason: "this church's manuscript or plan" },
+  { prefix: "manuscripts/", keep: /^manuscripts\/(README\.md|DESIGN-BRIEF-TEMPLATE\.md|SERIES-BIBLE-TEMPLATE\.md|week-templates\/|sample-)/, reason: "this church's manuscript or plan" },
 ];
 /**
  * Optional, never shared: `share.private.json` in the studio folder lists wording that is specific
@@ -227,6 +231,13 @@ const ledgerPath = path.join(OUT, "studio-memory/concept-ledger.json");
 if (fs.existsSync(ledgerPath)) {
   const ledger = readJson(ledgerPath);
   write("studio-memory/concept-ledger.json", `${JSON.stringify({ ...ledger, lockedSeriesTheme: null, activeBespokeScenes: [] }, null, 2)}\n`);
+}
+const tastePath = path.join(OUT, "studio-memory/taste.json");
+if (fs.existsSync(tastePath)) {
+  // Rules this church's pastor set after Sundays are theirs; a new church starts without them.
+  const taste = readJson(tastePath);
+  const ownRule = (c) => c.check === "pastorRule" || c.check === "manualDebrief";
+  write("studio-memory/taste.json", `${JSON.stringify({ ...taste, hardConstraints: (taste.hardConstraints ?? []).filter((c) => !ownRule(c)), candidateConstraints: [] }, null, 2)}\n`);
 }
 if (fs.existsSync(path.join(OUT, "public/plates/inbox")) === false) write("public/plates/inbox/.gitkeep", "");
 

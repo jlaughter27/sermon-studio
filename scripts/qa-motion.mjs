@@ -20,7 +20,7 @@
  *   flashes   WCAG 2.3.1 general flashes (more than 3 in any second fails; on a wall that fills
  *             the room, any region counts). Red flashes need colour and are not checked here.
  *   cuts      brightness jumps from one clip's last frame to the next clip's first frame
- *   sameness  consecutive held pictures that look almost the same
+ *   sameness  consecutive held pictures that look almost the same, and groups of slides that share one layout
  *
  * Flash failures are errors (exit 1). Everything else is advice for the designer, not an export failure. Numbers are mean change per frame
  * on a 0–255 scale, measured on a small greyscale copy of the clip.
@@ -28,7 +28,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { STUDIO_ROOT, loadChurchConfig } from "./lib/runtime.mjs";
-import { flashesPerSecond, frameLuminance, meanAbsDiff, motionProfile, probeClip, resolvePlayback } from "./lib/verify.mjs";
+import { flashesPerSecond, frameLuminance, layoutSignature, layoutSimilarity, meanAbsDiff, motionProfile, probeClip, resolvePlayback } from "./lib/verify.mjs";
 
 const LIMITS = {
   /** Change per frame below which the picture counts as settled. */
@@ -49,6 +49,10 @@ const LIMITS = {
   holdBusy: 0.6,
   /** WCAG 2.3.1: no more than three flashes in any one second. */
   flashesPerSecond: 3,
+  /** Held pictures at least this alike in layout (0–1) count as sharing one layout. */
+  sameLayout: 0.86,
+  /** A group this big sharing one layout is worth a note. */
+  sameLayoutGroup: 4,
   /** Share of the frame that may flash before it is a failure rather than a warning. */
   flashAreaFail: 0.25,
   /** Change in mean relative luminance across a cut that is worth a look (house rule). */
@@ -89,7 +93,8 @@ for (const file of clips) {
   const full = path.join(folder, file);
   const info = probeClip(full);
   const fps = info?.fps || 30;
-  const { series, restSpeed, restWindow, first, last, cellLuminance } = await motionProfile(full, 240, fps);
+  const { series, restSpeed, restWindow, first, last, cellLuminance, width, height } = await motionProfile(full, 240, fps);
+  const layout = last ? layoutSignature(last.data, width, height) : null;
   const flashes = flashesPerSecond(cellLuminance, fps);
   const flashingCells = flashes.filter((n) => n > LIMITS.flashesPerSecond).length;
   const flashArea = flashes.length ? flashingCells / flashes.length : 0;
@@ -132,7 +137,22 @@ for (const file of clips) {
     if (flashError) errors.push(`${file}: ${message}`);
     else warnings.push(message);
   }
-  rows.push({ file, first, last, flashes: maxFlashes, flashArea, flashError, frames: series.length + 1, settles: settleFrame / fps, atRest: restFrame / fps, peak, peakAt: peakFrame / fps, hold, ending, warnings });
+  rows.push({ file, first, last, layout, flashes: maxFlashes, flashArea, flashError, frames: series.length + 1, settles: settleFrame / fps, atRest: restFrame / fps, peak, peakAt: peakFrame / fps, hold, ending, warnings });
+}
+
+/** Indexes of the largest group whose members are all at least `threshold` alike (greedy; packs are small). */
+function largestSameLayoutGroup(layouts, threshold) {
+  const n = layouts.length;
+  const alike = (i, j) => layouts[i] && layouts[j] && layoutSimilarity(layouts[i], layouts[j]) >= threshold;
+  let best = [];
+  for (let seed = 0; seed < n; seed++) {
+    const group = [seed];
+    const candidates = [...Array(n).keys()].filter((j) => j !== seed && alike(seed, j));
+    candidates.sort((a, b) => layoutSimilarity(layouts[seed], layouts[b]) - layoutSimilarity(layouts[seed], layouts[a]));
+    for (const j of candidates) if (group.every((g) => alike(g, j))) group.push(j);
+    if (group.length > best.length) best = group;
+  }
+  return best.sort((a, b) => a - b);
 }
 
 // ── Across the pack: cuts between clips, and consecutive pictures that look alike ──
@@ -161,9 +181,18 @@ if (heldDiffs.length >= 3) {
     if (d.diff < Math.max(5, median * 0.4)) packNotes.push(`${ok[d.i - 1].file.slice(0, 2)} and ${ok[d.i].file.slice(0, 2)}: the held pictures look almost the same (difference ${d.diff.toFixed(1)}; this pack's median is ${median.toFixed(1)}) — deliberate continuity, or a layout repeated?`);
   }
 }
+// Layout variety: the largest group of slides whose held pictures all share one layout.
+const sameLayout = largestSameLayoutGroup(ok.map((r) => r.layout), LIMITS.sameLayout);
+if (sameLayout.length >= LIMITS.sameLayoutGroup) {
+  const names = sameLayout.map((i) => ok[i].file.slice(0, 2));
+  packNotes.push(
+    `${names.slice(0, -1).join(", ")} and ${names.at(-1)} share one layout (the words and shapes sit in nearly the same places). A set usually reads better with more variety in scale and placement: deliberate, or a habit?`
+  );
+}
 for (const r of ok) {
   delete r.first;
   delete r.last;
+  delete r.layout;
 }
 
 if (asJson) {

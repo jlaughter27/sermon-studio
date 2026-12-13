@@ -53,9 +53,10 @@ Read the whole manuscript, start to finish, before thinking about any one slide.
 
 1. **Map the sermon.** Write out its movements: the opening, the problem, how the tension builds (often the numbered points), **the turn** (where the gospel breaks in), the application, and the landing. Note where the central passage is read.
 2. **Gather raw material.** List every concrete thing the sermon touches: objects, places, actions, stories, the images inside the scripture itself (walls, water, bread, seed, road, light, door, stone, table…). The best governing image is usually already in the text, waiting.
-3. **Pitch three directions.** Write three genuinely different governing images. For each: one paragraph on why it is true to this sermon, and the three moments it would create (how it begins, what happens at the turn, how it lands). Push past the first, obvious idea at least once.
-4. **Choose the one with the richest arc.** The strongest image can *change*: it can be built, broken, filled, emptied, lit, grown, opened, joined. An image that only sits there gives you twenty backgrounds. An image that changes gives you a story.
-5. **If this week is part of a series, keep the series look** (palette, materials, type) from last week's `src/bespoke/<last week>/theme.tsx` and `lockedSeriesTheme` in `studio-memory/concept-ledger.json`. The governing image is new each week. A callback to last week's image is a gift, when it fits.
+3. **Read what this church has said after earlier Sundays:** `npm run retro:show`. Standing rules are rules, "things to avoid" are strong advice, and kept slides are the bar to clear. If last week has no retro, ask the pastor two quick questions first (`sunday-retro`).
+4. **Pitch three directions.** Write three genuinely different governing images. For each: one paragraph on why it is true to this sermon, and the three moments it would create (how it begins, what happens at the turn, how it lands). Push past the first, obvious idea at least once.
+5. **Choose the one with the richest arc.** The strongest image can *change*: it can be built, broken, filled, emptied, lit, grown, opened, joined. An image that only sits there gives you twenty backgrounds. An image that changes gives you a story.
+6. **If this week is part of a series, keep the series look** (palette, materials, type) from the series bible (`manuscripts/series/<series>.md`, made with `series-planner`) and the shared series theme, or last week's `src/bespoke/<last week>/theme.tsx`, and `lockedSeriesTheme` in `studio-memory/concept-ledger.json`. Start from the bible's planned image for this week; the manuscript may overrule it. The governing image is new each week. A callback to last week's image is a gift, when it fits.
 
 ### 3. Write the design brief
 
@@ -135,10 +136,14 @@ npm run export:sunday
 ```
 
 ```bash
+npm run qa:read
+```
+
+```bash
 npm run qa:motion
 ```
 
-The motion check reports when each clip's words are readable ("settles") and when the whole picture reaches its final state ("at rest", guide: about 3 seconds). It fails flashing that breaks the WCAG three-flashes rule (fix it before Sunday: it can trigger seizures), and notes large brightness jumps between slides and slides that look alike. Only hand over a pack the export says is fully verified. Tell the pastor the folder, the number of clips, how the booth plays them, and, in two sentences, the story the set tells. After a big change to motion, compare the settled last frames with the previous render, so nothing quietly disappeared.
+The read-back check reads every slide's words off its finished frame (macOS text recognition) and lists slides where approved words did not read: a word covered, clipped, too faint or lost in texture. Ornate faces can read poorly even when people read them easily, so look before changing anything. The motion check reports when each clip's words are readable ("settles") and when the whole picture reaches its final state ("at rest", guide: about 3 seconds). It fails flashing that breaks the WCAG three-flashes rule (fix it before Sunday: it can trigger seizures), and notes large brightness jumps between slides and slides that look alike. Only hand over a pack the export says is fully verified. Tell the pastor the folder, the number of clips, how the booth plays them, and, in two sentences, the story the set tells. After a big change to motion, compare the settled last frames with the previous render, so nothing quietly disappeared.
 
 ### 7. Offer the rest of the week
 

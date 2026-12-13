@@ -171,7 +171,7 @@ In short:
 npm run deck:from-manuscript -- "path/to/sermon.pdf" --series="Advent" --title="No More Dividing Walls" --custom --plan-only
 ```
 
-2. **Dream before you design.** Read the whole manuscript. Map its movements (the points, the turn, the landing), gather the concrete images it touches, pitch three different governing images, and choose the one that can change the most as the sermon moves. Take creative liberties: invent pictures the manuscript never describes, when they are true to each slide's meaning. If the message belongs to a series, keep last week's look (`src/bespoke/<last week>/theme.tsx`).
+2. **Dream before you design.** Run `npm run retro:show` first (what this church has loved and never wants again; if last Sunday has no retro, ask two quick questions with the `sunday-retro` skill). If a series bible exists (`manuscripts/series/`), start from its plan for this week. Read the whole manuscript. Map its movements (the points, the turn, the landing), gather the concrete images it touches, pitch three different governing images, and choose the one that can change the most as the sermon moves. Take creative liberties: invent pictures the manuscript never describes, when they are true to each slide's meaning. If the message belongs to a series, keep last week's look (`src/bespoke/<last week>/theme.tsx`).
 3. **Write the design brief** from `manuscripts/DESIGN-BRIEF-TEMPLATE.md`: the series look, how the image changes slide by slide, and one block per slide (role, visual idea from its own words, layout, what the motion means, what carries over). List any added accent lines for approval. **Show it to the preacher** and adjust until they are excited about it.
 4. **Build:**
 
@@ -194,6 +194,10 @@ Every slide shows a plain version of its words until its scene is designed, so t
    ```
 
    Fill in the drafts in `manuscripts/<name>.week/`, then `npm run week:check` (every scripture quotation must match the manuscript word for word), `npm run week:pdf`, and `npm run week:social -- --slides=<id>,<id>` for phone-sized graphics. These work on the selected deck.
+
+### A new series
+
+Before week one of a new series, use the `series-planner` skill: one governing world for every week, the series look and motion style, and a series bible in `manuscripts/series/` that every weekly build starts from.
 
 ## 6B. The quick plain version (short weeks)
 
@@ -240,13 +244,17 @@ The export first runs the deck check (`npm run deck:lint`: leftover `(slide)` ma
 
 To look before spending the render time, `npm run export:sunday -- --stills-only` makes only the contact sheet. That is a preview, not a pack: it makes no clips and no cue sheet. **If it ends with a ✗, do not hand the pack over** — read the reason, fix it, export again.
 
-**Step 4 — Check the motion (optional, half a minute)**
+**Step 4 — Check the finished pictures (optional, about a minute)**
+
+```bash
+npm run qa:read
+```
 
 ```bash
 npm run qa:motion
 ```
 
-It reports how quickly each slide settles and whether anything jumps. Warnings here are advice for improving a design, not a reason to stop.
+`qa:read` reads each slide's words back off the finished frame (on a Mac). It lists any slide where approved words did not read: covered, clipped, too faint, or lost in texture. Ornate script faces can read poorly even when people read them easily. `qa:motion` reports how quickly each slide settles, whether anything flashes or jumps, and slides that look alike. A flash failure must be fixed. Everything else is advice for improving a design, not a reason to stop.
 
 **Step 5 — Hand over**
 

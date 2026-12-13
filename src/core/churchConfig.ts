@@ -33,6 +33,8 @@ export interface ChurchConfig {
   city: string;
   campusLabel: string;
   defaultTranslation: string;
+  /** The church has read Crossway's note on AI and ESV text and chosen to go ahead; week:check stops repeating it. */
+  esvAiAcknowledged?: boolean;
   qrUrl: string;
   screenPreset:
     | "ultrawide-1900x700"

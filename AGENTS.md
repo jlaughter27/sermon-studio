@@ -6,8 +6,9 @@ This folder turns a sermon manuscript into a custom set of animated slide clips 
 2. If the church has not been set up, follow `docs/START-HERE.md` from the top: install check, gathering the extras (`docs/GET-THE-EXTRAS.md`: Fontshare typefaces, textures, video, plates, optional Blender), questions to ask the church, test pattern on the real screen, the sample message.
 3. Every week, follow `.claude/skills/custom-sermon-build/SKILL.md`, after studying `docs/examples/ADVENT-PEACE-WALKTHROUGH.md`.
 4. For bigger instruments (depth plates, symbol morphs, micro-films, characters, 3D, Blender loops, pitch frames, new series looks) see `.claude/skills/studio-toolbox/SKILL.md`. For motion with meaning, `.claude/skills/motion-direction/SKILL.md`. For an independent review, `npm run critique:packet` and `.claude/skills/frame-critic/SKILL.md`.
-5. After the slides are approved, offer the rest of the week (social graphics, small-group guide, devotional, notes, recap email) with `.claude/skills/sermon-week-kit/SKILL.md`.
-6. The full working rules are in `CLAUDE.md`. Read it before changing or creating any deck or scene. It applies to every assistant, not only Claude.
+5. A new series: plan every week first with `.claude/skills/series-planner/SKILL.md`. After each Sunday: `.claude/skills/sunday-retro/SKILL.md` (and read `npm run retro:show` before every build).
+6. After the slides are approved, offer the rest of the week (social graphics, small-group guide, devotional, notes, recap email) with `.claude/skills/sermon-week-kit/SKILL.md`.
+7. The full working rules are in `CLAUDE.md`. Read it before changing or creating any deck or scene. It applies to every assistant, not only Claude.
 
 Rules that are never broken:
 

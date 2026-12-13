@@ -49,7 +49,7 @@ Replace every `{{…}}` placeholder. The format is plain Markdown plus four stud
 - **Questions:** open, not yes/no. The observation questions point at the text; the interpretation questions point at a line of the sermon; the application questions end in one concrete step for this week.
 - **Kids:** the big idea and memory verse are verbatim. Keep language concrete for the age band, and follow the church's kids-ministry rules. Ask if you do not know them.
 - **Credit lines:** every printed piece that quotes a copyrighted translation carries that publisher's current credit line, copied from its permissions page. KJV is public domain in the US.
-- **ESV:** Crossway's permissions page says ESV text may not be "used, accessed, or processed by any artificial intelligence (AI) system". Point this out to the church before making ESV handouts with AI, and let them decide.
+- **ESV:** Crossway's permissions page says ESV text may not be "used, accessed, or processed by any artificial intelligence (AI) system". Point this out once and let the church decide. If they choose to go ahead, set `"esvAiAcknowledged": true` in `church.config.json` and do not raise it again.
 
 ## 4. Check, print, look
 

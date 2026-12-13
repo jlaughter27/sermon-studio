@@ -43,6 +43,37 @@ The booth cuts from one clip to the next by hand, so the "transition" is really 
 
 `npm run qa:motion` lists brightness jumps across cuts and consecutive slides that look alike. Treat both as questions ("Is this deliberate?"), not errors.
 
+## Craft from the wider motion world
+
+Adapted for a play-once wall from two public guides: the LottieFiles motion-design skill (MIT) and HeyGen's HyperFrames motion doctrine (Apache-2.0).
+
+1. **Words stay readable while they move.** Words slide, fade or wipe on. They never rotate, scale or blur in motion, and a count-up never passes its final number.
+2. **Cause and effect share a frame.** A reaction starts on the exact frame its cause lands. Big things react a little later and more slowly than small ones. A big strike may get a small wind-up first.
+3. **A pause inside the clip.** Leave 0.3–0.75 s of stillness between an action and its result (the stone lands, a beat, then the crack runs). The result lands harder.
+4. **One main direction for the set.** Ordinary moves all go one way, and a change of direction always means something:
+   - up: rising, a conclusion;
+   - pushing in: going deeper;
+   - pulling back: something bigger arriving.
+
+   Consecutive slides never reverse direction without a visible cause.
+5. **Keep the direction across a cut, zoom included.** If one clip's last move pushed in, the next clip's first move keeps pushing in. Never follow a pull-back with something growing from small.
+6. **Paths carry meaning.**
+   - From below reads as arriving or rising; from above as authority or descent; left to right as forward.
+   - Long moves follow a gentle arc, unless the thing is mechanical.
+7. **Distances on a big wall.**
+   - Routine moves travel at most about 15% of the width.
+   - Anything crossing more than a third of the wall needs a change of speed or direction along the way.
+   - Durations run a little longer (about 1.2×) than they would on a small screen.
+8. **Comfort on a huge, bright screen.**
+   - No full-frame zooms, fast whole-scene pans, large spinning shapes or sudden reversals.
+   - On dark grounds, make moves 10–20% smaller; bright shapes moving on dark hit harder.
+9. **Stagger only what happens in sequence.** Things that belong together arrive together. Keep one staggered run under about 0.5 s, with no more than a third of the elements moving at once.
+10. **Focus by dimming, not by moving.** While the main element acts, let the rest sit at about 40–60% brightness, without giving it its own motion.
+11. **A motion style for each series.** Use one signature easing, three durations, one entrance pattern and two or three kinds of cut, repeated all series. Test it by asking whether it will still feel right on the tenth Sunday.
+12. **Whole frames, fixed seeds.** Set holds and steps in whole frames, not seconds. Any hand-made irregularity comes from a fixed seed. Any change to a clip's first or last second means running `npm run qa:motion` again.
+
+Not taken from those guides, on purpose: always-moving ambience, cutting mid-motion, voice-over timing, glitch or colour-split transitions (a flash risk), UI micro-interactions, and playful overshoot on words.
+
 ## Meaningful verbs
 
 Pick the verb from the words on the slide, then find the motion:
@@ -62,5 +93,5 @@ If you cannot name the verb a scene's motion performs, the motion is decoration.
 ## Checking it
 
 - Watch the clip at full speed, then scrub it slowly in the Studio (`npm run studio`).
-- Look at the critique strips (`npm run critique:packet`): first frame, 1 s, 2 s, held.
+- Look at the critique strips (`npm run critique:packet`): first frame, 1 s, 2 s, 3 s, held.
 - Read the numbers: settles (words readable) by about 1.6 s, at rest by about 3.2 s, no jumps over 14, ending still.

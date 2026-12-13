@@ -188,8 +188,31 @@ export async function motionProfile(file, width = 240, fps = 30) {
   const restSpeed = [];
   for (let i = 0; i + restWindow < frames.length; i++) restSpeed.push(maxRegionDiff(frames[i].data, frames[i + restWindow].data, w, h));
   const cellLuminance = frames.map((f) => gridLuminance(f.data, w, h));
-  return { series, restSpeed, restWindow, first: frames[0], last, cellLuminance, grid: FLASH_GRID };
+  return { series, restSpeed, restWindow, first: frames[0], last, cellLuminance, grid: FLASH_GRID, width: w, height: h };
 }
+
+/**
+ * Where the picture's detail sits: the share of edge strength (words, lines, shapes) in each cell
+ * of a 6 × 3 grid. Two held frames with nearly the same signature share a layout, even when their
+ * colours and words differ.
+ */
+export function layoutSignature(data, w, h, cols = 6, rows = 3) {
+  const cells = new Float64Array(cols * rows);
+  for (let y = 1; y < h - 1; y++) {
+    const row = Math.min(rows - 1, Math.floor((y * rows) / h));
+    for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      const edge = Math.abs(data[i + 1] - data[i - 1]) + Math.abs(data[i + w] - data[i - w]);
+      if (edge < 24) continue; // ignore texture, grain and gentle gradients
+      cells[row * cols + Math.min(cols - 1, Math.floor((x * cols) / w))] += edge;
+    }
+  }
+  const total = cells.reduce((a, b) => a + b, 0) || 1;
+  return Array.from(cells, (v) => v / total);
+}
+
+/** 0–1: how much two layout signatures overlap (1 = the same layout). */
+export const layoutSimilarity = (a, b) => a.reduce((sum, v, i) => sum + Math.min(v, b[i]), 0);
 
 /** Grid for the at-rest measure: a cell is about 1/12 of the width and 1/4 of the height. */
 export const REST_GRID = { cols: 12, rows: 4 };

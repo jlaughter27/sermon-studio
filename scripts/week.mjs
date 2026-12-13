@@ -132,8 +132,8 @@ if (command === "check") {
     for (const p of problems) console.log(`    ✗ ${p}`);
     for (const n of notes) console.log(`    ! ${n}`);
   }
-  if (usesEsv) {
-    console.log(`\n! ESV: Crossway's permissions page says ESV text may not be "used, accessed, or processed by any artificial intelligence (AI) system". Ask the church to confirm with Crossway before AI-made ESV handouts are printed.`);
+  if (usesEsv && !loadChurchConfig().esvAiAcknowledged) {
+    console.log(`\n! ESV: Crossway's permissions page says ESV text may not be "used, accessed, or processed by any artificial intelligence (AI) system". Let the church decide; if they choose to go ahead, add "esvAiAcknowledged": true to church.config.json and this note stops.`);
   }
   console.log(errors ? `\n✗ ${errors} problem(s) to fix before printing.\n` : `\n✓ Ready to print:  npm run week:pdf\n`);
   process.exit(errors ? 1 : 0);
