@@ -829,7 +829,7 @@ export const S25_SundayCountdownBroadcast: React.FC = () => {
                 color: "#f4d898",
               }}
             >
-              WELCOME HOME · SAMPLE CAMPUS
+              WELCOME HOME · SUNDAY GATHERING
             </span>
           </div>
         </MaskedLine>

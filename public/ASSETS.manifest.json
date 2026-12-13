@@ -99,17 +99,17 @@
   },
   {
     "path": "public/media/advent-cream.jpg",
-    "source": "Purchased church-media pack",
-    "license": "Purchased-pack licence (vendor and terms not recorded here)",
+    "source": "Church's own Advent artwork (not purchased; confirmed by the owner 2026-12-13)",
+    "license": "Owner's own work (no licence file recorded)",
     "redistributable": false,
-    "note": "paid third-party artwork; keep out of any public copy"
+    "note": "not purchased; still left out of shared copies because it is this church's series artwork"
   },
   {
     "path": "public/media/advent-orange.jpg",
-    "source": "Purchased church-media pack",
-    "license": "Purchased-pack licence (vendor and terms not recorded here)",
+    "source": "Church's own Advent artwork (not purchased; confirmed by the owner 2026-12-13)",
+    "license": "Owner's own work (no licence file recorded)",
     "redistributable": false,
-    "note": "paid third-party artwork; keep out of any public copy"
+    "note": "not purchased; still left out of shared copies because it is this church's series artwork"
   },
   {
     "path": "public/media/cleft-of-rock.mp4",

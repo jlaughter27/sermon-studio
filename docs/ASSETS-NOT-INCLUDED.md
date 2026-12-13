@@ -31,8 +31,8 @@ These come from Fontshare (fontshare.com). The licence lets you use them free; i
 
 | File the code looks for | What it was | Used by |
 | --- | --- | --- |
-| `public/media/advent-cream.jpg` | Purchased church-media pack | `src/complex/ComplexA.tsx`, `src/complex/ComplexB.tsx`, `src/core/AdventBackdrop.tsx`, `src/core/Materials.tsx`, `src/library/motifs/biblical-map/index.tsx`, `src/samples/StudioSamplesA.tsx`, `src/samples/StudioSamplesB.tsx`, `src/themes/index.tsx` |
-| `public/media/advent-orange.jpg` | Purchased church-media pack | `src/core/AdventBackdrop.tsx`, `src/core/Materials.tsx` |
+| `public/media/advent-cream.jpg` | Church's own Advent artwork (not purchased; confirmed by the owner 2026-12-13) | `src/complex/ComplexA.tsx`, `src/complex/ComplexB.tsx`, `src/core/AdventBackdrop.tsx`, `src/core/Materials.tsx`, `src/library/motifs/biblical-map/index.tsx`, `src/samples/StudioSamplesA.tsx`, `src/samples/StudioSamplesB.tsx`, `src/themes/index.tsx` |
+| `public/media/advent-orange.jpg` | Church's own Advent artwork (not purchased; confirmed by the owner 2026-12-13) | `src/core/AdventBackdrop.tsx`, `src/core/Materials.tsx` |
 | `public/media/cleft-of-rock.mp4` | AI-generated video (Google) | `src/samples/StudioSamplesA.tsx`, `src/themes/index.tsx` |
 | `public/media/hand-light.jpg` | unknown | `src/layouts/ScriptureAndStoryLayouts.tsx`, `src/samples/StudioSamplesB.tsx` |
 | `public/media/pexels-flame.mp4` | Pexels | `src/layouts/ScriptureAndStoryLayouts.tsx`, `src/samples/StudioSamplesB.tsx` |
@@ -54,7 +54,7 @@ These come from Fontshare (fontshare.com). The licence lets you use them free; i
 
 ## Private artwork (`public/local/`)
 
-These scenes were built around artwork the original church bought or made. Supply your own image or audio at the same path, or change the path in the scene.
+These scenes were built around the original church's own series artwork. Supply your own image or audio at the same path, or change the path in the scene.
 
 | File the code looks for | Used by |
 | --- | --- |

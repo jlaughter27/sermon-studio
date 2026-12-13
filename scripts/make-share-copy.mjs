@@ -263,7 +263,7 @@ const notIncluded = [
   "",
   "## Private artwork (`public/local/`)",
   "",
-  "These scenes were built around artwork the original church bought or made. Supply your own image or audio at the same path, or change the path in the scene.",
+  "These scenes were built around the original church's own series artwork. Supply your own image or audio at the same path, or change the path in the scene.",
   "",
   row(["File the code looks for", "Used by"]),
   row(["---", "---"]),

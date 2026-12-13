@@ -28,7 +28,13 @@ Three promises it keeps:
 
 ![A hand-built scene: the dividing walls part](samples/custom-scene-walls.gif)
 
-Short clips of all of these are in [`samples/`](samples/).
+**25 more ideas.** A showcase of other scenes the engine has made: Greek word studies, timelines, stained glass, water, marble, countdowns and more.
+
+![Six of the showcase scenes in motion](samples/showcase-montage.gif)
+
+![All 25 showcase scenes](samples/showcase-gallery.jpg)
+
+Ten-second clips of every one, with a line on what each shows, are in [`samples/`](samples/README.md).
 
 ## Getting started
 

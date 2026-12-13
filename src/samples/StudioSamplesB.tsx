@@ -245,7 +245,7 @@ export const S13_EditorialPhotoStory: React.FC = () => {
                 color: "rgba(240, 228, 208, 0.78)",
               }}
             >
-              Real stories of grace, endurance, and new life in our Sample family.
+              Real stories of grace, endurance, and new life in our church family.
             </div>
           </MaskedLine>
         </div>
@@ -402,7 +402,7 @@ export const S15_ModernQRNextStep: React.FC = () => {
                   color: "#f4d284",
                 }}
               >
-                NEXT STEP · SAMPLE
+                NEXT STEP · THIS WEEK
               </span>
             </div>
           </MaskedLine>
