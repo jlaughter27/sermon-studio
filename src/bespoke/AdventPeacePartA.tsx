@@ -1,5 +1,6 @@
 import React from "react";
 import { Img, interpolate, spring, staticFile, useVideoConfig } from "remotion";
+import { staticFileMayExist } from "../core/staticFiles";
 import { useHoldMode } from "../core/choreography";
 import { TAU, clamp01, easeOutCubic, easeOutExpo, pr, useTimeline } from "../core/constants";
 import { DrawPath } from "../core/Materials";
@@ -45,10 +46,18 @@ export const PEACE01_SeriesPeace: React.FC<{ showGuides?: boolean }> = ({ showGu
           maskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%)",
         }}
       >
-        <Img
-          src={staticFile("local/advent-hope/peace-title-1.jpg")}
-          style={{ width: "100%", height: "100%" }}
-        />
+        {staticFileMayExist("local/advent-hope/peace-title-1.jpg") ? (
+          <Img
+            src={staticFile("local/advent-hope/peace-title-1.jpg")}
+            style={{ width: "100%", height: "100%" }}
+          />
+        ) : (
+          // A shared copy has no series key art: set the title in the series type instead.
+          <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: ADVENT_HOPE.CREAM }}>
+            <div style={{ fontFamily: DISPLAY, fontSize: h * 0.3, lineHeight: 1, letterSpacing: "-0.01em" }}>PEACE</div>
+            <div style={{ fontFamily: ADVENT_HOPE.FONTS.SCRIPT, fontSize: h * 0.11, color: ADVENT_HOPE.GOLD, marginTop: h * 0.01 }}>on earth</div>
+          </div>
+        )}
       </div>
       {showGuides && <SafeBox showGuides>{null}</SafeBox>}
     </AdventHopeBG>

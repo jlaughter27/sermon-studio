@@ -16,6 +16,7 @@ import sharp from "sharp";
 import { bundle } from "@remotion/bundler";
 import { getCompositions, openBrowser, renderStill } from "@remotion/renderer";
 import { createBrowserLogFilter } from "./lib/browser-log.mjs";
+import { firstMissingWord, wordsOnSlide } from "./lib/scenes.mjs";
 import { STUDIO_ROOT, getActiveDeckInfo } from "./lib/active-deck.mjs";
 
 const FIT_REPORT_PREFIX = "FITREPORT ";
@@ -70,7 +71,7 @@ export async function runFitCheck({ quiet = false } = {}) {
           },
         });
         const list = [...blocks.values()];
-        slides.push({ id, blocks: list, belowMin: list.some((b) => b.belowMin), still });
+        slides.push({ id, blocks: list, belowMin: list.some((b) => b.belowMin), still, slide: comp.props ?? {} });
       } catch (err) {
         slides.push({ id, blocks: [], belowMin: false, error: String(err?.message ?? err).split("\n")[0] });
       }
@@ -109,6 +110,7 @@ async function buildSheet(slides, file) {
 export function printFitReport(report) {
   const rel = (p) => path.relative(STUDIO_ROOT, p);
   let bad = 0;
+  let unmeasured = 0;
   console.log(`\nText size check — ${report.deckId}`);
   console.log("  slide".padEnd(44) + "main text           tightest piece                      result");
   for (const s of report.slides) {
@@ -117,9 +119,28 @@ export function printFitReport(report) {
       console.log(`  ${s.id.padEnd(42)}${"".padEnd(26)}✗ ${s.error}`);
       continue;
     }
+    const layout = String(s.slide?.layout ?? "");
+    const checksWords = layout.startsWith("kit-") || layout === "bespoke-scene";
     if (s.blocks.length === 0) {
-      console.log(`  ${s.id.padEnd(42)}${"—".padEnd(16)}${"—".padEnd(10)}(no measured text)`);
+      if (layout === "bespoke-scene" && wordsOnSlide(s.slide).length > 0) {
+        unmeasured++;
+        console.log(`  ${s.id.padEnd(42)}${"—".padEnd(20)}${"".padEnd(36)}! not measured: draw this scene's text with FitBlock so its words and size can be checked`);
+      } else {
+        console.log(`  ${s.id.padEnd(42)}${"—".padEnd(16)}${"—".padEnd(10)}(no measured text)`);
+      }
       continue;
+    }
+    // Every word from the slide plan must be on screen, in order (design accents may sit between).
+    if (checksWords) {
+      const shown = s.blocks.map((b) => b.full ?? b.text);
+      const missing = wordsOnSlide(s.slide)
+        .map((piece) => ({ piece, gap: firstMissingWord(piece.text, shown) }))
+        .find((m) => m.gap);
+      if (missing) {
+        bad++;
+        console.log(`  ${s.id.padEnd(42)}✗ WORDS DIFFER — ${missing.piece.field} “${missing.piece.text.slice(0, 50)}${missing.piece.text.length > 50 ? "…" : ""}”: “${missing.gap.word}” (word ${missing.gap.index + 1} of ${missing.gap.of}) is not on screen in that order`);
+        continue;
+      }
     }
     // The block closest to (or furthest below) its own minimum decides the slide. The block that
     // covers the most of the screen (words × size) is the main text: the passage, the statement.
@@ -134,7 +155,8 @@ export function printFitReport(report) {
   }
   console.log("\n  “Main text” is the passage or statement. “Tightest piece” is whichever text is closest to its own minimum, often a small label; labels are allowed smaller than scripture.");
   if (report.sheet) console.log(`\n  Every slide at a glance: ${rel(report.sheet)}`);
-  console.log(bad ? `\n✗ ${bad} slide(s) need their text split or shortened.` : "\n✓ All text is at or above the minimum size for this screen.");
+  console.log(bad ? `\n✗ ${bad} slide(s) need attention: text too small, or words that differ from the slide plan.` : "\n✓ All measured text is at or above the minimum size, and every word from the plan is on screen.");
+  if (unmeasured) console.log(`! ${unmeasured} custom slide(s) draw their text without FitBlock, so nothing checked their words or size. New scenes must use FitBlock (see .claude/skills/custom-sermon-build).`);
   return bad;
 }
 

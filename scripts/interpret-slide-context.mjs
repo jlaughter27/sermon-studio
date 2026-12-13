@@ -2,6 +2,11 @@
 /**
  * Sermon Studio — Context-to-Bespoke Design Interpreter & Scaffolder
  *
+ * Use it as an originality check: it flags ideas that repeat earlier builds (studio-memory/concept-ledger.json).
+ * Its suggested metaphors come from a fixed keyword list, so do not use them as the design. The design
+ * comes from reading the whole manuscript (see .claude/skills/custom-sermon-build). To start scenes for a
+ * custom deck, use `npm run scene:new`.
+ *
  * Commands:
  *   npm run studio:interpret                                         # Interpret & audit active deck slides
  *   npm run studio:interpret -- --text="Luke 2:14..." --ref="Luke 2" # Interpret a single slide's context

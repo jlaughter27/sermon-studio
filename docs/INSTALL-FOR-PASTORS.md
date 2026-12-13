@@ -1,6 +1,6 @@
 # Sermon Studio — getting started (for pastors and media teams)
 
-Sermon Studio turns your sermon manuscript into animated slide clips made for **your** screen — one MP4 per slide, numbered in order, with a printable cue sheet for whoever runs slides.
+Sermon Studio designs a custom set of animated slides for each sermon, made for **your** screen — one MP4 per slide, numbered in order, with a printable cue sheet for whoever runs slides. It is not a template pack: each week the assistant reads your manuscript, finds the picture your sermon keeps returning to, and designs every slide around it.
 
 You do not need to know how to code. You work with an AI assistant (Claude Code) that runs the steps and asks you questions.
 
@@ -28,8 +28,13 @@ The full list of questions and steps is in [START-HERE.md](START-HERE.md).
 
 1. In your manuscript, end each line that belongs on the screen with `(slide)` — or make it bold. Paste scripture with its reference at the end of the passage.
 2. Give Claude the manuscript and say: **"Build this week's slides."**
-3. Claude shows you every slide. Tell it what to change.
-4. When you approve, it exports the clips and checks every file. The booth gets one folder: `out/sunday-pack/<message-name>/`.
+3. Claude shows you **the words** for every slide. Tell it what to change.
+4. Then it shows you **a short design plan**: the main picture it found in your sermon, how that picture changes from slide to slide, and one line per slide. Any short phrases it wants to add (like "From Bethlehem to Calvary") are listed for you to keep or strike.
+5. When you approve, it builds the set, checks every slide (every word there, nothing too small), exports the clips and checks every file. The booth gets one folder: `out/sunday-pack/<message-name>/`.
+
+Short on time? Say **"just the plain version this week"** and you get clean, readable slides in a few minutes instead.
+
+To see what a custom set looks like, watch the clips in `samples/` and read `docs/examples/ADVENT-PEACE-WALKTHROUGH.md`.
 
 Three promises the studio keeps:
 

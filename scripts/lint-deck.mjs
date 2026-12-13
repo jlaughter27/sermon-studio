@@ -18,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { STUDIO_ROOT, getActiveDeckInfo, parseDeckAst, resolveDeckFileArg } from "./lib/active-deck.mjs";
+import { registeredSceneIds } from "./lib/scenes.mjs";
 
 const SCRIPTURE_LAYOUTS = new Set([
   "scripture-phrase-spotlight",
@@ -140,6 +141,24 @@ if (fs.existsSync(churchCfgPath) && fs.existsSync(constPath)) {
   }
 }
 
+// Custom builds: slides whose scene is not designed yet show the plain kit version of their words.
+// That is allowed (a short week), but it should never be a surprise on Sunday.
+const customSceneIds = registeredSceneIds(STUDIO_ROOT);
+{
+  const registered = customSceneIds;
+  const notYet = [];
+  slides.forEach((s, i) => {
+    if (String(s.layout ?? "") !== "bespoke-scene") return;
+    const sceneId = String(s.bespokeSceneId ?? s.id ?? "");
+    if (registered.has(sceneId)) return;
+    if (s.kitLayout) notYet.push(`#${i + 1} ${sceneId}`);
+    else errors.push(`[custom-scene] Slide #${i + 1} (${s.id}) uses scene "${sceneId}", which is not registered in src/bespoke/. Build it with  npm run scene:new -- --slide=${sceneId}`);
+  });
+  if (notYet.length > 0) {
+    warnings.push(`[not-designed-yet] ${notYet.length} custom slide(s) still show the plain kit version: ${notYet.join(", ")}. Build them with  npm run scene:new -- --all  (or keep them plain on purpose).`);
+  }
+}
+
 // 2–6. Per-slide & cross-slide constraint validation
 let tier4Count = 0;
 const layouts = [];
@@ -246,9 +265,20 @@ for (let i = 0; i < slides.length; i++) {
   }
 
   // [reference-only-originality] verify bespoke-scene registration & anti-clone originality against concept-ledger.json
-  if (layout === "bespoke-scene") {
+  if (layout === "bespoke-scene" && s.kitLayout) {
+    // Custom build: registration is checked above ([not-designed-yet]); the design notes live in the
+    // design brief and in each scene file's header (the deck is rebuilt from the plan).
     const sceneId = String(s.bespokeSceneId ?? s.id ?? "");
-    if (!sceneId || !bespokeRegistryText.includes(`"${sceneId}"`)) {
+    const sceneFile = path.join(STUDIO_ROOT, "src/bespoke", String(deck.deckId ?? ""), `${sceneId}.tsx`);
+    if (fs.existsSync(sceneFile)) {
+      const header = fs.readFileSync(sceneFile, "utf8").split("*/")[0];
+      if (/TODO/.test(header)) {
+        warnings.push(`[design-notes] ${label}: the design notes at the top of src/bespoke/${deck.deckId}/${sceneId}.tsx still say TODO. Fill them in from the design brief.`);
+      }
+    }
+  } else if (layout === "bespoke-scene") {
+    const sceneId = String(s.bespokeSceneId ?? s.id ?? "");
+    if (!sceneId || !(bespokeRegistryText.includes(`"${sceneId}"`) || customSceneIds.has(sceneId))) {
       errors.push(
         `[reference-only-originality] ${label} uses bespoke-scene "${sceneId}" which is not registered in src/bespoke/registry.ts`
       );

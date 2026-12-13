@@ -7,6 +7,10 @@
  *
  *   --title="The End of the Story"   --series=Advent   --kicker="Advent · Week One"   --script=Hope
  *   --translation=ESV                Bible translation label (default: church.config.json)
+ *   --custom                         custom build: every slide gets its own designed scene (the main way
+ *                                    to use the studio; see .claude/skills/custom-sermon-build). Until a
+ *                                    slide's scene exists it shows the plain kit version of the same words.
+ *   --kit                            plain kit slides only (quick weeks). The plan remembers the choice.
  *   --look=ember|midnight|forest|plum   colourway of the Paper & Ink kit
  *   --slug=advent-hope               file name for the deck and plan
  *   --select                         make it the active deck and run the measured text-size check
@@ -25,6 +29,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { STUDIO_ROOT, loadChurchConfig } from "./lib/runtime.mjs";
 import { formatPlan, itemsFromParagraphs, parsePlan, readManuscriptFile, slidesFromItems, wordBudgets } from "./lib/manuscript.mjs";
+import { registeredSceneIds, sceneIdFor } from "./lib/scenes.mjs";
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -105,6 +110,13 @@ const lookName = (flag("look") ?? meta.look ?? "").toLowerCase().split("/").pop(
 const look = LOOKS.includes(lookName) ? lookName : (config.series?.variant ?? null);
 if (lookName && !LOOKS.includes(lookName)) notes.push(`Unknown look “${lookName}”. Choose one of: ${LOOKS.join(", ")}.`);
 if (look) meta.look = `paper-ink / ${look}`;
+// Custom build (each slide its own scene) or plain kit. The plan's "# Build:" line remembers it.
+const planSaidCustom = /^custom/i.test(String(meta.build ?? ""));
+const custom = has("custom") || (!has("kit") && planSaidCustom);
+if (custom) meta.build = "custom";
+else delete meta.build;
+if (source.kind === "plan" && has("custom") && !planSaidCustom)
+  notes.push('This plan does not say "# Build: custom" yet, and plans you give the reader are never rewritten. Add that line to its header (or keep passing --custom) so rebuilds stay custom.');
 
 if (items.length === 0) fail("No slides were found in this file.", 2);
 
@@ -171,7 +183,12 @@ const writeDeck = (built) => {
     defaultTheme: flag("theme") ?? "advent-2026",
     defaultMotion: "editorial",
     durationFrames: Math.round((config.proPresenter?.loopHoldSeconds || 10) * config.screen.fps),
-    slides: built.map(({ slide }) => (look ? { ...slide, kitVariant: look } : slide)),
+    slides: built.map(({ slide }) => {
+      const withLook = look ? { ...slide, kitVariant: look } : slide;
+      // A custom slide names its scene by slide number (stable when the words change) and keeps
+      // its kit layout to show until that scene is designed.
+      return custom ? { ...withLook, layout: "bespoke-scene", kitLayout: slide.layout, bespokeSceneId: sceneIdFor(slide.id) } : withLook;
+    }),
   };
   const ts = `import { DeckSpecSchema, type DeckSpec } from "../core/schema";
 
@@ -268,5 +285,15 @@ if (unresolved.length) {
   console.log(`\n✗ ${unresolved.length} slide(s) still have text that is too small to read. Split or shorten them in the plan and rebuild:`);
   for (const u of unresolved) console.log(`    ${u.id}${u.error ? ` — ${u.error}` : ""}`);
   process.exit(3);
+}
+if (custom) {
+  const registered = registeredSceneIds(STUDIO_ROOT);
+  const ids = built.map(({ slide }) => sceneIdFor(slide.id));
+  const designed = ids.filter((id) => registered.has(id));
+  console.log(`\nCustom build: ${designed.length} of ${ids.length} slides have their own designed scene${designed.length < ids.length ? "; the rest show the plain kit version until their scene is built" : ""}.`);
+  if (designed.length < ids.length) {
+    console.log(`Next: write the design brief (manuscripts/${slug}.design.md, see .claude/skills/custom-sermon-build), then  npm run scene:new -- --all\n`);
+    process.exit(0);
+  }
 }
 console.log(has("select") ? "\nNext: look at the contact sheet above, then  npm run export:sunday\n" : `\nNext: npm run deck:from-manuscript -- ${rel(planShown)} --select\n`);

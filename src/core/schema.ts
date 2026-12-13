@@ -174,6 +174,8 @@ export const SlideSpecSchema = z.object({
   designContext: SlideDesignContextSchema.optional(),
   bespokeSceneId: z.string().optional(),
   bespokeProps: z.record(z.string(), MotifPropValueSchema).optional(),
+  // Custom builds: the plain kit layout this slide shows until its bespoke scene is designed and registered
+  kitLayout: z.string().regex(/^kit-/).optional(),
   // Series-kit colourway (e.g. "ember", "midnight", "forest", "plum"); falls back to church.config.json `series.variant`
   kitVariant: z.string().optional(),
   // ProPresenter Intro->Hold seamless loop toggle + QA toggle

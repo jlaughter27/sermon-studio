@@ -1,9 +1,11 @@
 ---
 name: sunday-deck
-description: Weekly job — turn this week's sermon manuscript into verified slide clips for the booth. Use when the pastor shares a manuscript, says "slides for Sunday", "build this week's deck", or asks to change wording, order or splits on an existing deck.
+description: The quick plain version of this week's slides (Paper & Ink template kit), for a short week, a guest speaker, or when the pastor asks for "just the plain version". For the usual weekly build, use custom-sermon-build instead. Also covers changing wording, order or splits on an existing plain deck.
 ---
 
-# Build this week's slides
+# The quick plain version of this week's slides
+
+The studio's main weekly job is a custom set (`custom-sermon-build`). Use this skill only when the person asks for the plain version, or there is no time for a custom set. Say which one you are building.
 
 The procedure with every command is `docs/START-HERE.md` section 6. Keep the seven rules in section 5 — above all: scripture and the preacher's wording are never changed, shortened or looked up.
 

@@ -48,7 +48,8 @@ const SKIP_PREFIX = [
 ];
 /** Only the bundled sample ships from these folders; everything else in them is this church's own work. */
 const SAMPLE_ONLY_FOLDERS = [
-  { prefix: "src/decks/", keep: /^src\/decks\/sample-/, reason: "this church's sermon deck" },
+  // The Advent "No More Dividing Walls" deck ships as the worked example of a custom set (docs/examples/).
+  { prefix: "src/decks/", keep: /^src\/decks\/(sample-|advent-week2-peace-walls\.deck\.ts$)/, reason: "this church's sermon deck" },
   { prefix: "manuscripts/", keep: /^manuscripts\/(README\.md|sample-)/, reason: "this church's manuscript or plan" },
 ];
 /**

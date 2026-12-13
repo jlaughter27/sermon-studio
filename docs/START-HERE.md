@@ -2,7 +2,7 @@
 
 This page is written for **the AI assistant (Claude Code) working with a pastor or media volunteer**, and is plain enough for the pastor to read too. Follow it top to bottom the first time. After that, the weekly job is the last section.
 
-What the studio does: it turns a sermon manuscript into animated slide clips (MP4 files) sized for the church's own screen, one clip per slide, numbered in order, with a printable cue sheet for the booth.
+What the studio does: it turns a sermon manuscript into a **custom set** of animated slide clips (MP4 files) sized for the church's own screen: one clip per slide, numbered in order, with a printable cue sheet for the booth. Each week's set is designed for that message, with one visual idea carried through every slide (see `docs/examples/ADVENT-PEACE-WALKTHROUGH.md`). A plain template version exists for short weeks.
 
 ---
 
@@ -147,10 +147,42 @@ Then tell the person, in a few lines: the screen size and safe area that were sa
 5. **Only hand over a pack the export said was fully verified.** If the export ends with a failure, the pack is not ready.
 6. **Private things stay private:** `local-events/`, `public/local/`, member names, photos. Do not copy them anywhere or put them in a search.
 7. **Nothing that costs money, and no new installs, without a clear yes in the chat.**
+8. **Every week is a custom set** (section 6) unless the person asks for the plain version (section 6B).
 
 ---
 
-## 6. Every week: manuscript → slides
+## 6. Every week: a custom set for the message
+
+This is the main job. The full procedure, with the craft notes, is `.claude/skills/custom-sermon-build/SKILL.md`. Before the first build, read the worked example `docs/examples/ADVENT-PEACE-WALKTHROUGH.md` and watch `samples/clips/custom-*.mp4`.
+
+In short:
+
+1. **Words first.** Build the slide plan, show it, fix it until the preacher says the words are right:
+
+```bash
+npm run deck:from-manuscript -- "path/to/sermon.pdf" --series="Advent" --title="No More Dividing Walls" --custom --plan-only
+```
+
+2. **Read the whole manuscript as a designer.** Find the governing image (the one picture the sermon keeps returning to), the turn, and the landing. If the message belongs to a series, keep last week's look (`src/bespoke/<last week>/theme.tsx`).
+3. **Write the design brief** from `manuscripts/DESIGN-BRIEF-TEMPLATE.md`: the series look, how the image changes slide by slide, and one block per slide (role, visual idea from its own words, layout, what the motion means, what carries over). List any added accent lines for approval. **Show it to the preacher** and adjust until they are excited about it.
+4. **Build:**
+
+```bash
+npm run deck:from-manuscript -- manuscripts/<name>.plan.md --select
+```
+
+```bash
+npm run scene:new -- --all
+```
+
+Every slide shows a plain version of its words until its scene is designed, so the deck always renders. Set the series look in `src/bespoke/<name>/theme.tsx`, then design each scene: first all slides roughly, then motion and detail.
+
+5. **Check:** `npm run deck:fit` must show ✓ for every slide (every approved word on screen, nothing too small, nothing "not measured"). `npm run deck:lint` lists any slide still showing the plain version. Look at the contact sheet in order, and have a fresh agent critique it (readability, whether each picture says something about its own words, whether the idea travels).
+6. **Export and hand over** exactly as in section 6B, steps 3–5.
+
+## 6B. The quick plain version (short weeks)
+
+Clean, readable template slides in a few minutes. Use it when the person asks for it, for a guest speaker, or when there is no time for a custom set. Build without `--custom` (a plan that says `# Build: custom` switches back with `--kit`).
 
 **Step 1 — Read the manuscript and build the slides**
 

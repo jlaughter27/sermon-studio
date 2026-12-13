@@ -1,15 +1,18 @@
 # Sermon Studio — instructions for AI coding assistants
 
-This folder turns a sermon manuscript into animated slide clips for a church's screen.
+This folder turns a sermon manuscript into a custom set of animated slide clips for a church's screen. **Its purpose is context-born design:** each week, read the whole sermon, find the one picture it keeps returning to, and design every slide as its own scene that carries that picture through the message. Plain template slides are only the fallback for a short week.
 
 1. Run `npm run doctor`. It says whether the folder is ready and what the next step is.
-2. If the church has not been set up, follow `docs/START-HERE.md` from the top: install check, questions to ask the church, test pattern on the real screen, the sample message, then the weekly steps.
-3. The full working rules are in `CLAUDE.md`. Read it before changing or creating any deck or scene. It applies to every assistant, not only Claude.
+2. If the church has not been set up, follow `docs/START-HERE.md` from the top: install check, questions to ask the church, test pattern on the real screen, the sample message.
+3. Every week, follow `.claude/skills/custom-sermon-build/SKILL.md`, after studying `docs/examples/ADVENT-PEACE-WALKTHROUGH.md`.
+4. The full working rules are in `CLAUDE.md`. Read it before changing or creating any deck or scene. It applies to every assistant, not only Claude.
 
 Rules that are never broken:
 
 - Scripture is shown word for word as it is in the manuscript. Never shorten it, never fetch it from the internet. Split long passages across slides.
 - Keep the preacher's wording. Only spacing and curly quotation marks may change without asking.
 - Never work around the text-size check. If text does not fit, split it.
+- Custom scenes take their words from the slide plan (props) and draw them with `FitBlock`, so `npm run deck:fit` can confirm every word.
+- Added accent lines are proposed in the design brief and approved by the preacher; they never replace the preacher's sentences.
 - Nothing that costs money, and no new installs, without a clear yes from the person.
 - `local-events/` and `public/local/` are private. Do not copy them anywhere.

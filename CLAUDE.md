@@ -6,9 +6,11 @@ Read `church.config.json`, `studio-memory/taste.json`, and `studio-memory/concep
 
 > **First time in this folder?** Run `npm run doctor`. If it says the church has not been set up (or `church.config.json` still shows the placeholder church), stop and follow `docs/START-HERE.md` from the top before making anything: install check, church and screen interview, test pattern on the real screen, then the sample message.
 >
-> **Weekly Sunday slides:** `docs/START-HERE.md` section 6 and the skills in `.claude/skills/` (`setup-church`, `sunday-deck`). The weekly path is:
-> `npm run deck:from-manuscript -- "<manuscript>" --select` → person approves `manuscripts/<name>.plan.md` → `npm run deck:lint` → `npm run export:sunday` → `npm run qa:motion`.
-> It builds slides from the shared **Paper & Ink kit** (`src/kits/paper-ink/`, layouts `kit-*`), fits all text by measurement (`src/core/FitText.tsx`), and **refuses to render text below the screen's minimum size** — split the text, never bypass the check. The older tag-only generator is still available as `npm run deck:from-manuscript:legacy`.
+> **Weekly Sunday slides — a custom set for the message (the main job).** Follow `.claude/skills/custom-sermon-build/SKILL.md`; study `docs/examples/ADVENT-PEACE-WALKTHROUGH.md` first. Read the whole manuscript, find its governing image, write a design brief (`manuscripts/DESIGN-BRIEF-TEMPLATE.md`), get the preacher's approval, then design every slide as its own scene:
+> `npm run deck:from-manuscript -- "<manuscript>" --custom --plan-only` → preacher approves the words → design brief approved → `npm run deck:from-manuscript -- manuscripts/<name>.plan.md --select` → `npm run scene:new -- --all` → design each scene → `npm run deck:fit` (every slide ✓) → `npm run export:sunday` → `npm run qa:motion`.
+> Custom scenes take their words from the plan (props) and draw all readable text with `FitBlock` (`src/core/FitText.tsx`), which **refuses text below the screen's minimum size** and lets `deck:fit` confirm every approved word is on screen — split the text, never bypass the check.
+>
+> **Short week:** the plain **Paper & Ink kit** (`src/kits/paper-ink/`, layouts `kit-*`, skill `sunday-deck`): the same command without `--custom`. It is a fallback, not the goal.
 >
 > **Motion:** use the motion library (`src/core/motion.ts`) instead of hand-tuned `spring({...})` numbers — see section 2A. Remotion's official skills, when installed (`npx remotion skills add` — optional, ask first), live in `.agents/skills/` and are linked into `.claude/skills/`; read `remotion-markup` before writing animation code.
 
@@ -65,6 +67,8 @@ Enforced automatically by `npm run deck:lint` against `studio-memory/taste.json`
 ---
 
 ## 3. Fast Sunday Sermon Workflow (End-to-End)
+The main weekly path is the custom build above (skill `custom-sermon-build`). The steps below are the plain-kit and tooling reference.
+
 1. **Generate a deck from a pastor's manuscript** (PDF or text with `(slide)` marks or bold lines; writes an editable slide plan to `manuscripts/` and measures every text block):
    ```bash
    npm run deck:from-manuscript -- "path/to/sermon.pdf" --series="Series" --title="Message title" --select

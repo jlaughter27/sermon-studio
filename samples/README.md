@@ -16,9 +16,9 @@ Made from the sample message in `manuscripts/sample-psalm-23.md`, on a 1920 × 1
 
 Each clip plays once and holds its last picture, which is how most presentation programs are set. Scripture in the sample is the King James Version (public domain).
 
-## Hand-built scenes
+## A custom set (the main way to use the studio)
 
-Scenes designed for one church's Advent message on a 1900 × 700 LED wall, using the same engine and motion library. They show what is possible when an assistant designs a scene for a specific moment; they are not templates.
+Scenes designed for one church's Advent message on a 1900 × 700 LED wall, using the same engine and motion library. Each slide is its own scene, and one idea (walls) runs through the whole message. How it was thought through: `docs/examples/ADVENT-PEACE-WALKTHROUGH.md`.
 
 | File | What it shows |
 |---|---|
@@ -26,7 +26,7 @@ Scenes designed for one church's Advent message on a 1900 × 700 LED wall, using
 | `custom-scene-walls.gif` | the closing slide: two walls part |
 | `clips/custom-1-wall-breach.mp4` … `custom-4-walls-part.mp4` | the first six seconds of four scenes |
 
-These scenes use that church's own background artwork and typefaces, which are not included in this folder (see `docs/ASSETS-NOT-INCLUDED.md`), so they are here to look at rather than to re-render. The scripture on them is quoted from the NIV and ESV as preached.
+These scenes use that church's own paper photographs, which are not included in this folder (see `docs/ASSETS-NOT-INCLUDED.md`), so in a shared copy the paper shows as a flat colour. You can still open the whole set in the Studio: `npm run deck:select -- advent-week2-peace-walls`. The scripture on them is quoted from the NIV and ESV as preached.
 
 ## Showcase: 25 more ideas
 

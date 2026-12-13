@@ -296,9 +296,15 @@ export const LAYOUT_REGISTRY: Record<LayoutId, React.FC<LayoutProps>> = {
   "greek-hebrew-word-study": GreekHebrewWordStudyLayout,
   "book-chapter-overview": BookChapterOverviewLayout,
   "photorealistic-cinema-plate": PhotorealisticCinemaPlateLayout,
-  "bespoke-scene": ({ slide }) => {
+  "bespoke-scene": ({ slide, theme }) => {
     const sceneId = slide.bespokeSceneId ?? slide.id;
     const BespokeComp = BESPOKE_SCENE_REGISTRY[sceneId];
+    if (!BespokeComp && slide.kitLayout) {
+      // Not designed yet: show the plain kit version of the same words, so the deck always renders
+      // while scenes are being built. `npm run deck:lint` lists the slides still in this state.
+      const Fallback = LAYOUT_REGISTRY[slide.kitLayout as LayoutId];
+      if (Fallback) return <Fallback slide={{ ...slide, layout: slide.kitLayout as LayoutId }} theme={theme} />;
+    }
     if (!BespokeComp) {
       throw new Error(
         `Unknown bespokeSceneId "${sceneId}" in slide "${slide.id}". Registered bespoke scenes: ${Object.keys(BESPOKE_SCENE_REGISTRY).join(", ")}`
@@ -311,6 +317,7 @@ export const LAYOUT_REGISTRY: Record<LayoutId, React.FC<LayoutProps>> = {
         {...(slide.body ? { body: slide.body, scripture: slide.body } : {})}
         {...(slide.reference ? { reference: slide.reference } : {})}
         showGuides={slide.showGuides}
+        slide={slide}
         {...(slide.bespokeProps ?? {})}
       />
     );

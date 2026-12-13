@@ -43,6 +43,6 @@ Ask the person to play two or three clips from `out/sunday-pack/sample-psalm-23/
 
 ## 6. Finish
 
-Run `npm run doctor` again; it should end with "Ready". Tell the person, in a few lines: the screen size and safe area that were saved, the minimum text size, how the booth plays clips, and that the weekly step is "give me this week's manuscript". Then offer to run a first deck with the `sunday-deck` skill.
+Run `npm run doctor` again; it should end with "Ready". Tell the person, in a few lines: the screen size and safe area that were saved, the minimum text size, how the booth plays clips, and that the weekly step is "give me this week's manuscript". Then offer to build their first custom set with the `custom-sermon-build` skill, and show them the Advent example (`docs/examples/ADVENT-PEACE-WALKTHROUGH.md`, `samples/clips/custom-*.mp4`) so they know what to expect.
 
 Never copy the church's name, address, or anything from `local-events/` or `public/local/` into a web search or any outside service.

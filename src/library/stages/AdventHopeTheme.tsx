@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, spring, staticFile, useVideoConfig } from "remotion";
+import { staticFileMayExist } from "../../core/staticFiles";
 import { loadFont as loadDisplay } from "@remotion/google-fonts/Gloock";
 import { loadFont as loadBody } from "@remotion/google-fonts/CormorantGaramond";
 import { loadFont as loadScript } from "@remotion/google-fonts/MrsSaintDelafield";
@@ -153,7 +154,8 @@ export const AdventHopeBG: React.FC<{
         overflow: "hidden",
       }}
     >
-      <Img
+      {/* The paper photo is this church's own artwork; a shared copy shows the plain paper colour. */}
+      {staticFileMayExist(tex) && <Img
         src={staticFile(tex)}
         style={{
           position: "absolute",
@@ -163,7 +165,7 @@ export const AdventHopeBG: React.FC<{
           height: Math.round(height * 2.12),
           objectFit: "cover",
         }}
-      />
+      />}
 
       {lyrics && (
         <div
@@ -440,6 +442,7 @@ export const TornRagSheet: React.FC<{
         filter={`url(#${shId})`}
       />
       <g clipPath={`url(#${clipId})`}>
+{staticFileMayExist(tex) && (
         <image
           href={staticFile(tex)}
           x={-40}
@@ -448,6 +451,7 @@ export const TornRagSheet: React.FC<{
           height={Math.round(height * 2.12)}
           preserveAspectRatio="xMidYMid slice"
         />
+        )}
       </g>
       {tornEdges.map((edge, ei) => (
         <path

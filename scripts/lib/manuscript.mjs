@@ -668,7 +668,7 @@ export function itemsFromParagraphs(inputParagraphs, options = {}) {
 const PLAN_TAG = /^\[(TITLE|STATEMENT|SCRIPTURE|QUOTE|QUESTION|CONTRAST|POINTS|BLANK|BREATHE)\b([^\]]*)\]\s*$/;
 export const isPlanText = (raw) => raw.split("\n").some((l) => PLAN_TAG.test(l.trim()));
 
-const HEADER_KEYS = ["series", "title", "kicker", "script", "translation", "look"];
+const HEADER_KEYS = ["series", "title", "kicker", "script", "translation", "look", "build"];
 
 export function formatPlan({ meta, items, notes = [] }, rebuildCommand) {
   const out = [];

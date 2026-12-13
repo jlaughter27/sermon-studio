@@ -268,7 +268,7 @@ export const FitBlock: React.FC<{
       // eslint-disable-next-line no-console
       console.log(
         FIT_REPORT_PREFIX +
-          JSON.stringify({ label: label ?? "", size: fit.fontSize, min: minSize, max: Math.round(maxSize), lines: fit.lines.length, belowMin: fit.belowMin || !plain.trim(), empty: !plain.trim(), words: plain.split(/\s+/).filter(Boolean).length, text: plain.slice(0, 60) })
+          JSON.stringify({ label: label ?? "", size: fit.fontSize, min: minSize, max: Math.round(maxSize), lines: fit.lines.length, belowMin: fit.belowMin || !plain.trim(), empty: !plain.trim(), words: plain.split(/\s+/).filter(Boolean).length, text: plain.slice(0, 60), full: plain })
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

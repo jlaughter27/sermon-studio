@@ -1,32 +1,32 @@
 # Sermon Studio
 
-Sermon Studio turns a sermon manuscript into animated slide clips made for **your** screen: one MP4 per slide, numbered in order, with a printable cue sheet for whoever runs slides on Sunday.
+Sermon Studio designs a custom set of animated slides for each sermon, made for **your** screen: one MP4 per slide, numbered in order, with a printable cue sheet for whoever runs slides on Sunday.
 
-You do not need to know how to code. You work with an AI coding assistant (Claude Code is what this was built with) that runs the steps and asks you questions about your church and your screen.
-
-![Sample slides animating](samples/kit-motion.gif)
+It is not a template pack. Each week your AI assistant reads the whole manuscript, finds the one picture the sermon keeps returning to, and designs every slide as its own scene, so the set carries that idea from the first slide to the last. You do not need to know how to code. You work with an AI coding assistant (Claude Code is what this was built with) that asks you questions, shows you its plan, and builds when you say yes.
 
 ## What it makes
 
-**Every week: manuscript to slides.** Mark the lines that belong on screen with `(slide)` or bold, paste scripture with its reference, and the studio builds the deck. This is the sample message that ships in this folder, exactly as it comes out:
+**A custom set for each message.** This is one church's Advent sermon, "No More Dividing Walls". The sermon names the walls between us and God and between each other. So the slides build a wall one course at a time as each wall is named, tear it open at "But now in Christ Jesus…", and clear it away by the closing line. Along the way the manger's shadow becomes a cross, and the city's gates stand open.
 
-![Every slide of the sample message](samples/kit-sample-message.jpg)
+![A custom scene: the dividing walls part](samples/custom-scene-walls.gif)
 
-Three promises it keeps:
+![Twelve slides from the Advent "No More Dividing Walls" set](samples/custom-scenes-advent-peace.jpg)
+
+How that set was thought through, slide by slide: [docs/examples/ADVENT-PEACE-WALKTHROUGH.md](docs/examples/ADVENT-PEACE-WALKTHROUGH.md).
+
+Three promises every set keeps:
 
 - **Scripture is shown word for word** as it is in your manuscript. It is never shortened and never looked up for you. A long passage is split across slides.
-- **Your wording is kept.**
-- **Nothing unreadable goes on screen.** Text is measured against your screen and your room. If it would be too small, the studio stops and asks for the text to be split.
+- **Your wording is kept.** You approve the words, and then the design, before anything is built. Any short added lines are listed for your approval.
+- **Nothing unreadable goes on screen.** Text is measured against your screen and your room, and the studio checks that every word you approved is actually on each slide.
 
-**Four colour looks**, changeable every series (forest, ember, midnight, plum):
+**A quick plain version for a short week.** The same manuscript can become clean, readable slides in a few minutes, in one of four colour looks. This is the sample message that ships in this folder:
 
-![The same slides in four looks](samples/kit-four-looks.jpg)
+![Every slide of the sample message, plain version](samples/kit-sample-message.jpg)
 
-**Hand-built scenes for special series.** The same engine can carry scenes designed for one message. These are from one church's Advent series:
+![The same plain slides in four looks](samples/kit-four-looks.jpg)
 
-![Hand-built scenes from an Advent series](samples/custom-scenes-advent-peace.jpg)
-
-![A hand-built scene: the dividing walls part](samples/custom-scene-walls.gif)
+![Plain slides animating](samples/kit-motion.gif)
 
 **25 more ideas.** A showcase of other scenes the engine has made: Greek word studies, timelines, stained glass, water, marble, countdowns and more.
 
@@ -42,13 +42,15 @@ Ten-second clips of every one, with a line on what each shows, are in [`samples/
 2. Download this folder (`git clone`, or the green **Code** button and **Download ZIP**).
 3. Open the folder in Claude Code and say: **"Set this up for our church."**
 
-The assistant checks what is installed, asks about your church, your screen and how slides are run on Sunday, then makes a test pattern for you to put on the real screen. After that, each week is: give it the manuscript and say **"Build this week's slides."**
+The assistant checks what is installed, asks about your church, your screen and how slides are run on Sunday, then makes a test pattern for you to put on the real screen. After that, each week is: give it the manuscript and say **"Build this week's slides."** It shows you the words, then a short design plan (the main picture, how it changes through the sermon, one line per slide), and builds when you approve. Say **"just the plain version this week"** when time is short.
 
 Plain-language guide for people: [docs/INSTALL-FOR-PASTORS.md](docs/INSTALL-FOR-PASTORS.md).
 
 ## For the AI assistant
 
-Start with [docs/START-HERE.md](docs/START-HERE.md) and follow it from the top. It covers the install check, the questions to ask the church, the screen test, the sample message and the weekly steps. `CLAUDE.md` holds the rules for working in this folder.
+Start with [docs/START-HERE.md](docs/START-HERE.md) and follow it from the top: install check, the questions to ask the church, the screen test. `CLAUDE.md` holds the rules for working in this folder.
+
+**Every week, build a custom set.** Follow `.claude/skills/custom-sermon-build/SKILL.md` and study [the worked example](docs/examples/ADVENT-PEACE-WALKTHROUGH.md) first. The plain kit (`.claude/skills/sunday-deck/`) is the fallback for short weeks, not the goal.
 
 The commands you will use most:
 
@@ -58,12 +60,14 @@ The commands you will use most:
 | `npm run doctor` | says whether this folder is ready and what the next step is |
 | `npm run setup:church -- --name=… --width=… --height=…` | saves the church's answers |
 | `npm run screen:test` | makes the test pattern for the real screen |
-| `npm run deck:from-manuscript -- "<file>" --select` | manuscript to slide plan to deck, with a text-size check |
+| `npm run deck:from-manuscript -- "<file>" --custom --plan-only` | the exact words for every slide, for the preacher to approve |
+| `npm run scene:new -- --all` | starts one custom scene per slide, with the words, sizes and motion rules built in |
+| `npm run deck:fit` | checks every word is on screen and large enough, and makes a contact sheet |
 | `npm run export:sunday` | renders and checks every clip, writes the cue sheet |
 
 ## Try it in a few minutes
 
-The sample message is already selected, so a fresh copy can render straight away:
+The plain version of the sample message is already selected, so a fresh copy can render straight away:
 
 ```bash
 npm install
@@ -77,11 +81,11 @@ npm run doctor
 npm run export:sunday
 ```
 
-The clips land in `out/sunday-pack/sample-psalm-23/`. The first render downloads a small copy of Chrome that the renderer uses; that happens once.
+The clips land in `out/sunday-pack/sample-psalm-23/`. The first render downloads a small copy of Chrome that the renderer uses; that happens once. To see a custom set, open the Advent example in the Studio (`npm run deck:select -- advent-week2-peace-walls`, then `npm run studio`).
 
 ## What is not in this folder
 
-- **Licensed typefaces, photos, video and textures.** The weekly slides do not need any of them. Some of the hand-built showcase scenes do; [docs/ASSETS-NOT-INCLUDED.md](docs/ASSETS-NOT-INCLUDED.md) lists each file and where it goes.
+- **Some typefaces, photos, video and textures.** New custom sets and the plain version do not need any of them. Some of the existing showcase scenes do, and the Advent example shows its paper as a flat colour without them; [docs/ASSETS-NOT-INCLUDED.md](docs/ASSETS-NOT-INCLUDED.md) lists each file and where it goes.
 - **A church's settings.** `church.config.json` starts as a placeholder until setup is done.
 
 ## Good to know
@@ -95,5 +99,6 @@ The clips land in `out/sunday-pack/sample-psalm-23/`. The first render downloads
 ## More
 
 - [docs/START-HERE.md](docs/START-HERE.md): setup and weekly steps
+- [docs/examples/ADVENT-PEACE-WALKTHROUGH.md](docs/examples/ADVENT-PEACE-WALKTHROUGH.md): a custom set, slide by slide
 - [manuscripts/README.md](manuscripts/README.md): how to mark a manuscript, and the slide plan format
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): what is inside, for people changing the studio itself

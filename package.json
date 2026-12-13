@@ -17,6 +17,7 @@
     "deck:from-manuscript": "node scripts/manuscript-reader.mjs",
     "deck:from-manuscript:legacy": "node scripts/manuscript-to-deck.mjs",
     "deck:fit": "node scripts/fit-check.mjs",
+    "scene:new": "node scripts/new-scene.mjs",
     "screen:test": "node scripts/screen-test.mjs",
     "qa:motion": "node scripts/qa-motion.mjs",
     "deck:lint": "node scripts/lint-deck.mjs",
