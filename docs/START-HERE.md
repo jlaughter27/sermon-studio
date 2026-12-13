@@ -220,6 +220,7 @@ The folder also holds `SUNDAY-QA-SHEET.jpg` (every slide at a glance), `thumbs/`
 | `QR SLIDE HAS NO WEB ADDRESS` | a QR slide has no link | set `--qr=` in setup, or `qrUrl` on that slide |
 | Export ends with "FAILED" clips | those clips are not in the pack | read the reason beside each one; export again after fixing |
 | A clip looks frozen or pops when it repeats | the booth is looping a play-once clip (or the other way round) | re-check question 9 and set `--playback` to match |
+| `npm install` prints "npm warn install-scripts …" | newer versions of npm skip packages' own install steps unless approved | nothing, if `npm run doctor` and a render work (they did in testing on a Mac). If a render later says a program inside a package is missing, run `npm rebuild` and try again |
 | `KIT TYPEFACES DID NOT LOAD` | the studio's packages are missing or incomplete | run `npm install`, then render again |
 | A render stops with `Timeout … Fetching … font` | no internet (older themes fetch typefaces from Google Fonts at start-up) | connect and render again |
 | "Note: licensed typeface and artwork files … are not in this folder" | expected in a shared copy | nothing; Sunday slides do not use them |
