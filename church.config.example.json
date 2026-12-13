@@ -1,0 +1,37 @@
+{
+  "churchName": "Grace Community Church",
+  "city": "Your City, ST",
+  "campusLabel": "MAIN CAMPUS",
+  "defaultTranslation": "ESV",
+  "qrUrl": "https://yourchurch.org/connect",
+  "screenPreset": "hd-16x9",
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "safeHorizontalPct": 0.08,
+    "safeVerticalPct": 0.08
+  },
+  "extraScreens": [
+    {
+      "id": "led-wall-3x1",
+      "label": "Optional 3:1 Ultra-Wide LED Wall (1536×512)",
+      "width": 1536,
+      "height": 512,
+      "fps": 30,
+      "safeHorizontalPct": 0.22,
+      "safeVerticalPct": 0.1
+    }
+  ],
+  "studioMode": "sunday",
+  "proPresenter": {
+    "defaultExportMode": "baked-h264",
+    "loopHoldSeconds": 10,
+    "playbackBehavior": "play-once-hold-last-frame",
+    "useHoldLoops": false
+  },
+  "series": {
+    "kit": "paper-ink",
+    "variant": "ember"
+  }
+}

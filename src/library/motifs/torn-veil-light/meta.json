@@ -1,0 +1,32 @@
+{
+  "id": "motif:torn-veil-light",
+  "tier": "motif",
+  "complexityTier": 3,
+  "title": "Torn Veil & Sanctuary Light",
+  "description": "WebGL2 woven temple damask fabric parting under tension as warm golden volumetric light pours through the rift.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": [
+    "awe",
+    "grace",
+    "redemption",
+    "access"
+  ],
+  "metaphors": [
+    "torn-veil",
+    "good-friday",
+    "cross",
+    "sanctuary",
+    "access"
+  ],
+  "bestFor": [
+    "theological-metaphor",
+    "climax"
+  ],
+  "pulpitSafety": {
+    "motionRisk": "medium",
+    "centerClear": true,
+    "maxLuminance": 0.34
+  },
+  "previewImage": "out/qa/w2/W2-01-Torn-Veil-Light_f180.png"
+}

@@ -1,0 +1,235 @@
+# Start here — setting up Sermon Studio for a new church
+
+This page is written for **the AI assistant (Claude Code) working with a pastor or media volunteer**, and is plain enough for the pastor to read too. Follow it top to bottom the first time. After that, the weekly job is the last section.
+
+What the studio does: it turns a sermon manuscript into animated slide clips (MP4 files) sized for the church's own screen, one clip per slide, numbered in order, with a printable cue sheet for the booth.
+
+---
+
+## 1. What has to be installed
+
+Check each one; install only what is missing, and tell the person what you are installing and why before you do it.
+
+| Needed | Why | Check | Get it |
+|---|---|---|---|
+| **Node.js 20 or newer** | runs the studio | `node --version` | nodejs.org (the "LTS" download) |
+| **Git** | to download and update the studio | `git --version` | git-scm.com (Mac: it offers to install itself) |
+| **Claude Code** | the assistant that runs the steps | already running if you are reading this | claude.com/claude-code |
+| **The studio's own packages** | Remotion (the renderer) and the rest | a `node_modules` folder exists | `npm install` inside the studio folder |
+| A program that plays video slides | ProPresenter, or anything that plays MP4 | ask | — |
+
+Optional:
+
+| Optional | What it adds | Get it |
+|---|---|---|
+| **poppler** | reads PDF manuscripts directly, including which lines are **bold** and which are coloured | Mac: `brew install poppler` · Windows: use a text copy of the manuscript instead |
+
+Things to know before the first render:
+
+- The first render downloads a small copy of Chrome that Remotion uses to draw the slides. That is expected and happens once.
+- **The computer needs internet when it renders.** The built-in "Paper & Ink" look carries its own typefaces (installed by `npm install`), but the studio's older hand-built themes fetch theirs from Google Fonts as the renderer starts, even for slides that do not use them. Without a connection a render stops after about 40 seconds with a "Fetching … font" timeout.
+- Nothing here needs a paid account or an API key. Do not add one, and never run anything that costs money without the person saying yes in the chat.
+- Remotion (the renderer) has its own licence. Churches and other non-profits can use it free; read https://remotion.dev/license if the organisation is anything else.
+
+First-time commands, from inside the studio folder:
+
+```bash
+npm install
+```
+
+```bash
+npm run doctor
+```
+
+`doctor` checks the programs, the packages, the church settings and the internet connection, and ends with one line saying what to do next. Lines marked ✗ must be fixed. A line marked → is the next setup step. In a fresh copy it will say the church has not been set up yet: that is expected, carry on with section 2.
+
+Two notes it may print that are **not** problems:
+
+- "licensed typefaces, photos and videos … are not in this copy" — the hand-built showcase scenes were made with files that may not be passed on. Sunday slides do not use them. `docs/ASSETS-NOT-INCLUDED.md` lists them.
+- "poppler is not installed" — only needed to read PDF manuscripts directly.
+
+Optional, ask first: Remotion publishes its own skills for assistants (`npx remotion skills add`). They help when designing new animated scenes. They are not needed for weekly slides.
+
+---
+
+## 2. Interview the church (ask, don't guess)
+
+Ask these in plain words, a few at a time. The answers about the church, the screen, the booth and the look are saved by one command (section 3). The others (who runs slides, how the sermon is written) shape how you work with this person; save them as short notes with the same command so nobody has to ask again. If the person does not know an answer, say how to find it; do not make one up.
+
+**About the church**
+1. What is the church's name, and its city and state? If it meets in more than one place, what is this campus called? (Most churches: no campus name.)
+2. Which Bible translation do you preach from? (This is only the label shown under each passage — "ESV", "NIV", "CSB"… The studio never looks verses up; the words come from the manuscript.)
+3. Is there one web address you send people to (connect card, giving, prayer)? Only needed if a slide will ever show a QR code. If there is none, that is fine: it is saved as "none".
+
+**About the main screen** — the one the congregation reads
+4. What is it: an LED wall, a projector, or TVs?
+5. What picture size does the presentation computer send to it, in pixels? (ProPresenter: *Screens → Configure Screens* shows it, for example 1920 × 1080. An LED wall often has an unusual size such as 1900 × 700 — the installer's paperwork or the wall's processor shows it.)
+6. Is any part of the screen hidden or hard to see — behind the band, a pulpit, side sections that wrap around, a strip the camera crops? Roughly how much on each side, and top and bottom?
+7. About how wide is the lit screen in feet, and how far is the back row from it? (This sets how big text has to be. A tape measure or pacing it off is fine.)
+
+**About how slides are run**
+8. Which program plays the slides on Sunday?
+9. When a video slide reaches its end, what happens: does it **stop on the last picture**, **loop**, or do you cue an intro clip and then a looping clip? (ProPresenter: the media's *Playback behaviour* — "Stop", "Loop", or "Loop for a count".) If unsure, choose "stops on the last picture"; it is the most common and the safest.
+10. Who runs slides, and how do files get to that computer (USB stick, shared folder, same computer)?
+
+**About the manuscript**
+11. How do you write your sermon — Word, Pages, Google Docs, something else — and can you save it as a PDF?
+12. How do you show which lines belong on the screen? The studio understands two ways: typing `(slide)` at the end of the line, or making the line **bold**. Scripture is recognised by its reference at the end of the passage ("John 3:16–17", "Re 22:20–21").
+
+**About the look**
+13. Which colour family suits this series: **ember** (warm red-orange), **midnight** (deep blue), **forest** (green), or **plum**? It can change every series.
+14. Are there other screens that need their own version (a lobby TV, the livestream)? If not, say so in the command (`--no-extra-screens`). If so, note the size of each; each one is added to the `extraScreens` list in `church.config.json` (the shape is shown in `church.config.example.json`), and then `npm run export:sunday -- --screen=<its id>` renders the deck for it.
+
+---
+
+## 3. Save the answers
+
+One command, with only the answers you have:
+
+```bash
+npm run setup:church -- --name="Grace Church" --city="Tulsa, OK" --width=1920 --height=1080 --safe-h=0.08 --safe-v=0.08 --translation=NIV --playback=play-once-hold-last-frame --screen-width-ft=16 --back-row-ft=70 --look=midnight --qr=none --no-extra-screens --screen-type=projector --program="ProPresenter 7" --notes="One volunteer runs slides from the same computer. Sermon is written in Word, saved as PDF, slide lines marked (slide)."
+```
+
+- `--safe-h` and `--safe-v` are the share of the picture to keep clear on each side and on top/bottom (0.08 = 8%). A normal projector or TV: 0.08 and 0.08. A wide LED wall whose ends wrap or sit behind people: often 0.20–0.25 on the sides.
+- `--playback` is one of `play-once-hold-last-frame`, `loop`, `intro-then-loop` (question 9).
+- `--qr=https://…` saves the web address; `--qr=none` saves that there is none. `--campus="North Campus"` or `--campus=none`.
+- `--no-extra-screens` removes the example second screen. Use it unless the church really has one.
+- `--screen-type`, `--program` and `--notes` are kept as notes for whoever works here next (questions 4, 8, 10, 11, 12). They do not change how slides are drawn.
+- Running it again with one flag changes just that one thing. Everything else is kept. It prints everything that is now saved; read that back to the person.
+- There is also a question-by-question version, `npm run setup:church` with no flags, that a person can run in a terminal. It covers the church, the screen size, the safe area and playback, but not the look or the smallest text size, so the flags above are the complete way.
+
+---
+
+## 4. Test on the real screen (do not skip)
+
+```bash
+npm run screen:test
+```
+
+This makes `out/screen-test/SCREEN-TEST.mp4` and a `.png`. Ask the person to put the clip on the real screen and tell you three things:
+
+1. **Can you see the gold frame and all four corner marks?** If an edge is missing, the picture size in question 5 is wrong, or the screen is cropping. Fix the size before anything else.
+2. **Does the dashed box cover the part of the screen everyone can see?** If words inside the box would be hidden, raise `--safe-h` / `--safe-v`. If the box is much smaller than it needs to be, lower them.
+3. **From the back row, which is the smallest line you can read easily?** Each line of sample text is labelled with its size in pixels (for example 45px, 58px, 71px; the sizes depend on the screen). The label in yellow, also shown as "now …px" at the bottom, is the size the studio is using at the moment. Save the size printed beside the smallest line that reads easily:
+
+```bash
+npm run setup:church -- --min-scripture=58
+```
+
+That number is the floor for scripture and other body text. Small labels (a reference under a passage, a kicker above a title) are allowed to be about two-thirds of it.
+
+Run the test again after any change.
+
+### Then make the sample message for this screen
+
+A short sample message ships with the studio (`manuscripts/sample-psalm-23.md` is the marked manuscript, `manuscripts/sample-psalm-23.plan.md` the slide plan made from it). Build it for the screen you just set up and export it. A plan carries its own look on its `# Look:` line (the sample says forest), so add `--look=` to see it in the look this church chose:
+
+```bash
+npm run deck:from-manuscript -- manuscripts/sample-psalm-23.plan.md --look=midnight --select
+```
+
+```bash
+npm run export:sunday
+```
+
+Ask the person to play two or three clips from `out/sunday-pack/sample-psalm-23/` on the real screen, in the program they use on Sunday. This is the real test of everything above: the words sit inside the visible area, the scripture is readable from the back, and the clip ends the way the booth expects (holds its last picture, or loops). When that looks right, setup is finished. Run `npm run doctor` once more; it should end with "Ready".
+
+Then tell the person, in a few lines: the screen size and safe area that were saved, the smallest text size, how the booth should play clips, and that from now on the weekly step is "here is this week's manuscript".
+
+---
+
+## 5. Rules the assistant keeps, every week
+
+1. **Scripture is shown word for word, exactly as it is in the manuscript.** Never shorten it, never "fix" it, never fetch it from the internet. A long passage is split across slides; it is never trimmed.
+2. **The preacher's wording is kept.** The only changes allowed are spacing and curly quotation marks. Anything else is the preacher's call — ask.
+3. **Everything readable stays inside the safe area**, and nothing goes on screen below the minimum size. The studio refuses to render a slide that breaks this; do not work around it — split the text.
+4. **The person approves the slide plan before export.** Show them the list of slides and the contact sheet.
+5. **Only hand over a pack the export said was fully verified.** If the export ends with a failure, the pack is not ready.
+6. **Private things stay private:** `local-events/`, `public/local/`, member names, photos. Do not copy them anywhere or put them in a search.
+7. **Nothing that costs money, and no new installs, without a clear yes in the chat.**
+
+---
+
+## 6. Every week: manuscript → slides
+
+**Step 1 — Read the manuscript and build the slides**
+
+```bash
+npm run deck:from-manuscript -- "path/to/sermon.pdf" --series="Advent" --title="The End of the Story" --select
+```
+
+The manuscript can be anywhere on the computer; give its path. It reads `.pdf` (needs poppler), `.txt` and `.md`, and `.docx` on a Mac. Always pass `--title` (and `--series` if there is one): they become the title slide and the name used for the files, `<series>-<title>` in lower case with dashes ("John" + "Light in the Dark" gives `john-light-in-the-dark`). The command prints the exact paths.
+
+It prints every slide in order, measures every piece of text on the real canvas, and writes:
+
+- `manuscripts/<name>.plan.md` — the words on every slide, in plain text
+- `out/qa/<name>/fit-sheet.jpg` — a picture of every slide
+
+Scripture is labelled with the church's translation. If this message quotes a different one, add `--translation=KJV` here, or change the `# Translation:` line in the plan afterwards.
+
+In the size table, "main text" is the passage or statement on each slide, and "tightest piece" is whichever text is closest to its own minimum (often a small label).
+
+Read the "PLEASE CHECK" notes it prints. They list anything it changed or was unsure about.
+
+If it says it cannot tell which lines go on screen, the manuscript has no `(slide)` marks and no bold. Either ask the preacher to mark it, or read the manuscript yourself, agree the on-screen lines with the preacher, and write the plan file by hand (the format is described at the top of any plan file and in `manuscripts/README.md`).
+
+**Step 2 — Show the preacher and fix the plan**
+
+Show the slide list and the contact sheet. To change anything — wording, order, which slides are split or merged, a highlighted word — edit `manuscripts/<name>.plan.md`, then rebuild from the plan:
+
+```bash
+npm run deck:from-manuscript -- manuscripts/<name>.plan.md --select
+```
+
+Rebuilding from a plan never rewrites the plan: it is the person's file. Running the command on the manuscript again writes a fresh plan and keeps the edited one beside it as `<name>.plan.previous-….md`.
+
+**Step 3 — Export**
+
+```bash
+npm run export:sunday
+```
+
+The export first runs the deck check (`npm run deck:lint`: leftover `(slide)` marks, placeholder text, sample copy; it prints one "Taste & Pacing" line and a ✓ when the deck passes) and stops if it fails. Then it writes numbered clips, a cue sheet and a contact sheet to `out/sunday-pack/<name>/` and checks every finished file (length, size, clean playback).
+
+To look before spending the render time, `npm run export:sunday -- --stills-only` makes only the contact sheet. That is a preview, not a pack: it makes no clips and no cue sheet. **If it ends with a ✗, do not hand the pack over** — read the reason, fix it, export again.
+
+**Step 4 — Check the motion (optional, half a minute)**
+
+```bash
+npm run qa:motion
+```
+
+It reports how quickly each slide settles and whether anything jumps. Warnings here are advice for improving a design, not a reason to stop.
+
+**Step 5 — Hand over**
+
+Give the booth the numbered clips and `SUNDAY-CUE-SHEET.html` from `out/sunday-pack/<name>/` (copying the whole folder is fine). The cue sheet lists every clip in order with a picture and tells the operator how to play it (hold the last frame, or loop).
+
+The folder also holds `SUNDAY-QA-SHEET.jpg` (every slide at a glance), `thumbs/` (the pictures the cue sheet uses) and `.render-cache.json` (lets the next export skip slides that did not change). If there is a `_stale/` folder, it holds clips from earlier runs that are no longer in the deck. Do not play those.
+
+---
+
+## 7. When something goes wrong
+
+| What you see | What it means | What to do |
+|---|---|---|
+| `TEXT DOES NOT FIT on "…"` | that slide's words cannot be shown at a readable size | split it into two slides in the plan (or ask the preacher to shorten it) and rebuild |
+| "I can't tell which lines belong on the screen" | no `(slide)` marks and no bold in the manuscript | mark the lines, or write the plan by hand |
+| "PARAGRAPH BREAKS WERE GUESSED" | the text had no blank lines between paragraphs | compare every slide against the manuscript; a PDF or a text file with blank lines avoids this |
+| "Restored letters the PDF copy dropped" | copying from a PDF lost letter pairs like "fi" | confirm each repaired word is right |
+| `QR SLIDE HAS NO WEB ADDRESS` | a QR slide has no link | set `--qr=` in setup, or `qrUrl` on that slide |
+| Export ends with "FAILED" clips | those clips are not in the pack | read the reason beside each one; export again after fixing |
+| A clip looks frozen or pops when it repeats | the booth is looping a play-once clip (or the other way round) | re-check question 9 and set `--playback` to match |
+| `KIT TYPEFACES DID NOT LOAD` | the studio's packages are missing or incomplete | run `npm install`, then render again |
+| A render stops with `Timeout … Fetching … font` | no internet (older themes fetch typefaces from Google Fonts at start-up) | connect and render again |
+| "Note: licensed typeface and artwork files … are not in this folder" | expected in a shared copy | nothing; Sunday slides do not use them |
+| A hand-built showcase scene stops with "could not load" and a file under `public/` | that scene needs artwork that is not in this copy | add your own file at that path (`docs/ASSETS-NOT-INCLUDED.md`), or use a different scene |
+| The plan was rebuilt from the manuscript and the edits seem gone | the edited plan was kept beside the new one as `<name>.plan.previous-….md` | copy the lines you want back into `<name>.plan.md` (or replace it with the previous file), then rebuild from the plan |
+| Need last week's deck again | every deck stays in `src/decks/` | `npm run deck:select -- <name>`, then export |
+| Scripture shows the wrong translation label | the label comes from the plan's `# Translation:` line | change that line (or end one tag with it: `[SCRIPTURE John 3:16 KJV]`) and rebuild |
+| `SLIDE HAS NO TEXT` | a slide in the plan has a tag with nothing under it | add the words or delete that block |
+| `TOO MANY POINTS` | a hand-written points slide has more than four | split the list (the plan does this for you) |
+| "…already exists and was not made by this command" | the name would replace a hand-built deck | pick another `--slug=`, or add `--overwrite` if you mean it |
+| "Deck check found problems … Nothing was exported" | the export runs `deck:lint` first and it failed | fix the ✗ lines it lists |
+
+More detail for people changing the studio itself is in `CLAUDE.md` and `docs/ARCHITECTURE.md`.

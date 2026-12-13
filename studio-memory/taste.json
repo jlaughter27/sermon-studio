@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10",
+  "philosophy": "Hard constraints guard LED-wall legibility and pulpit clarity ONLY. Never restrict creative exploration in the series/<slug>/scenes/ Wildcard Lane.",
+  "hardConstraints": [
+    {
+      "id": "safe-box-23-10",
+      "rule": "All text and functional graphics (QR codes) stay strictly inside x ∈ [437, 1463], y ∈ [70, 630] (Sample 1900x700 LED wall).",
+      "check": "safeBox"
+    },
+    {
+      "id": "no-script-verse-numbers",
+      "rule": "Never render Bible chapter/verse numbers in thin cursive script. Always use small-caps serif or mono in the reference slot.",
+      "check": "referenceNotScript"
+    },
+    {
+      "id": "anti-halation-white",
+      "rule": "On dark LED backgrounds, use warm off-white (#f3efe6 - #faf8f4) instead of pure #ffffff to prevent diode bloom halation.",
+      "check": "antiHalation"
+    },
+    {
+      "id": "no-adjacent-clone-layouts",
+      "rule": "Never repeat the exact same non-scripture layout on consecutive slides.",
+      "check": "noAdjacentClone"
+    },
+    {
+      "id": "tier4-hero-cap",
+      "rule": "Cap Tier-4 bespoke 3D/cosmic hero centerpieces at max 2 per 35-minute sermon so they retain emotional weight (70/20/10 pacing).",
+      "check": "maxTwoTier4"
+    },
+    {
+      "id": "verbatim-esv",
+      "rule": "Never abbreviate or drop words from ESV scripture passages; split long passages cleanly on sentence boundaries.",
+      "check": "verbatimEsv"
+    },
+    {
+      "id": "deterministic-motion",
+      "rule": "Never use Math.random() or R3F useFrame(delta); drive every pixel strictly from useCurrentFrame() and seeded PRNG.",
+      "check": "deterministic"
+    },
+    {
+      "id": "no-fullframe-blur",
+      "rule": "Never apply heavy CSS filter: blur(>=16px) or full-frame feGaussianBlur in core/layouts/templates; use radial gradients or WebGL2 Vogel DoF.",
+      "check": "noFullFrameBlur"
+    },
+    {
+      "id": "valid-media-assets",
+      "rule": "Every mediaSrc and depthSrc referenced by a slide must exist inside public/ before rendering.",
+      "check": "validMediaAssets"
+    },
+    {
+      "id": "reference-only-originality",
+      "rule": "Previous builds (Anthology, Complex X01-X10, Samples S01-S15, Stock Motifs) are strictly for reference unless allowReferenceReuse is true. Bespoke slides must interpret each slide's specific context into a unique visualMetaphor and non-repeating spatialTopology.",
+      "check": "referenceOnlyOriginality"
+    }
+  ],
+  "softPreferences": [
+    {
+      "id": "wings-for-ornaments",
+      "rule": "Keep sparkles, flourishes, and dense bokeh concentrated in the outer 23% wings; keep center 54% text zone calm.",
+      "weight": 0.95
+    },
+    {
+      "id": "prayer-breathing-room",
+      "rule": "Give prayer and reflection slides generous negative space and <= 20 words.",
+      "weight": 0.9
+    },
+    {
+      "id": "pulpit-motion-budget",
+      "rule": "Finish expressive multi-beat choreography within 0-3.2s, settling into a calm near-still living hold with zero fade-to-blank blink.",
+      "weight": 1
+    }
+  ],
+  "layoutAffinity": {
+    "series-hero-foil": {
+      "score": 0.96,
+      "notes": "Gleaming 24k foil + Tegaki calligraphy + razor hairlines.",
+      "sampleCount": 1
+    },
+    "photorealistic-cinema-plate": {
+      "score": 0.97,
+      "notes": "Flagship 2.5D photorealistic cinema plate engine (bethlehem-lantern, cave-dawn, scholar-desk) with wing-framed photography, live candlelight/WebGL2 god rays, floating dust, and Tegaki calligraphy.",
+      "sampleCount": 3
+    },
+    "cinema-anamorphic": {
+      "score": 0.95,
+      "notes": "High weight, canyon/volumetric rays, A24 poise.",
+      "sampleCount": 1
+    },
+    "torn-paper-contrast": {
+      "score": 0.94,
+      "notes": "Photographic 220-pt deckle edge + 180deg motion blur.",
+      "sampleCount": 1
+    },
+    "woodcut-botanical-quote": {
+      "score": 0.94,
+      "notes": "Museum letterpress feel with clean 50% open center.",
+      "sampleCount": 1
+    },
+    "glass-aurora-pull-quote": {
+      "score": 0.92,
+      "notes": "Flowing WebGL2 aurora behind frosted specular glass.",
+      "sampleCount": 1
+    },
+    "four-point-grid": {
+      "score": 0.85,
+      "notes": "Works great on dark Swiss slate when <= 12 words/card.",
+      "sampleCount": 1
+    },
+    "architectural-blueprint": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 2)"
+    },
+    "biblical-map": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 2)"
+    },
+    "constellation-promise": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 3)"
+    },
+    "cosmic-spark": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 4)"
+    },
+    "foundry-word-whisper": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 1)"
+    },
+    "living-vine-branches": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 3)"
+    },
+    "neural-pathways": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 4)"
+    },
+    "soundwave-voice": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 3)"
+    },
+    "stained-glass-refraction": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 3)"
+    },
+    "torn-veil-light": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 3)"
+    },
+    "vision-charts": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 2)"
+    },
+    "water-caustics-anchor": {
+      "score": 0.88,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (motif, Tier 3)"
+    },
+    "animated-map-journey": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "announcement-split": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "blank-ambient-plate": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 0)"
+    },
+    "book-chapter-overview": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "broadcast-qr-response": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "candlelight-reflection": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "countdown-bumper": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "documentary-photo-story": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "editorial-statement": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 1)"
+    },
+    "emblem-wreath-hero": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "greek-hebrew-word-study": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "illuminated-manuscript": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "kinetic-big-stat": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "motif-hero": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "pack-art-frame": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "scripture-phrase-spotlight": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 1)"
+    },
+    "sermon-notes-summary": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "single-verse-anchor": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 1)"
+    },
+    "split-reference-compare": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "three-point-monolith": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    },
+    "timeline-promise-bridge": {
+      "score": 0.84,
+      "sampleCount": 0,
+      "notes": "Seeded baseline (layout, Tier 2)"
+    }
+  },
+  "candidateConstraints": []
+}

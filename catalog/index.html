@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Sermon Studio Ultimate — Visual Library & Font Pairing Sandbox</title>
+<style>
+  @font-face { font-family: 'BoskaVar'; src: url('../public/fonts/Boska-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'BoskaVar'; src: url('../public/fonts/Boska-VariableItalic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'CabinetGroteskVar'; src: url('../public/fonts/CabinetGrotesk-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'ClashDisplayVar'; src: url('../public/fonts/ClashDisplay-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'ErodeVar'; src: url('../public/fonts/Erode-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'ErodeVar'; src: url('../public/fonts/Erode-VariableItalic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'GambettaVar'; src: url('../public/fonts/Gambetta-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'GambettaVar'; src: url('../public/fonts/Gambetta-VariableItalic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'SatoshiVar'; src: url('../public/fonts/Satoshi-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'SatoshiVar'; src: url('../public/fonts/Satoshi-VariableItalic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'SwitzerVar'; src: url('../public/fonts/Switzer-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'SwitzerVar'; src: url('../public/fonts/Switzer-VariableItalic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'ZodiakVar'; src: url('../public/fonts/Zodiak-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'ZodiakVar'; src: url('../public/fonts/Zodiak-VariableItalic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: 'SatoshiVar', -apple-system, BlinkMacSystemFont, sans-serif; background: #0b0d12; color: #f5f1e8; padding: 28px 40px; font-synthesis: none; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; border-bottom: 1px solid #262a34; padding-bottom: 14px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -0.5px; }
+  .meta { color: #a8a298; font-size: 13px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+  .bar { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; align-items: center; }
+  input[type="text"], input:not([type]), button { background: #161922; border: 1px solid #2c3140; color: #f5f1e8; padding: 8px 14px; border-radius: 8px; font-size: 13px; }
+  input:not([type]), input[type="text"] { min-width: 280px; }
+  button { cursor: pointer; }
+  button.active { background: #ecc978; color: #12100d; border-color: #ecc978; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .card { background: #141720; border: 1px solid #252a36; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { width: 100%; aspect-ratio: 19 / 7; background: #090b10; object-fit: cover; display: block; border-bottom: 1px solid #252a36; }
+  .thumb-empty { width: 100%; aspect-ratio: 19 / 7; background: linear-gradient(135deg, #171b26, #0e1017); display: flex; align-items: center; justify-content: center; color: #6e7484; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid #252a36; }
+  .body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .title { font-weight: 600; font-size: 15px; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 99px; background: rgba(236,201,120,0.16); color: #ecc978; text-transform: uppercase; letter-spacing: 1px; }
+  .winner { background: rgba(94, 234, 160, 0.16); color: #6ee7b7; }
+  .desc { font-size: 12.5px; color: #b7b2a8; line-height: 1.45; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11px; color: #9aa2b2; background: #1d212d; padding: 2px 7px; border-radius: 6px; }
+  code { font-size: 11px; color: #858d9f; }
+  .sandbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; }
+  .font-card { background: #131620; border: 1px solid #262b38; border-radius: 14px; padding: 24px 26px; }
+  .font-card.light { background: #f6efe2; color: #241b13; border-color: #d9cbb3; }
+  .font-preview-h { font-size: 46px; line-height: 1.08; margin: 10px 0 8px; }
+  .font-preview-b { font-size: 19px; line-height: 1.45; opacity: 0.84; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sermon Studio Ultimate · Visual Catalog</h1>
+  <div class="meta">52 assets · 3 proven winners · serve via <code>npm run catalog:serve</code></div>
+</header>
+<div class="tabs">
+  <button class="active" id="tab-library">Visual Library</button>
+  <button id="tab-fonts">Live Font Pairing Sandbox</button>
+</div>
+
+<section id="view-library">
+  <div class="bar">
+    <input id="q" placeholder="Search metaphors, emotions, layouts (e.g. neural, veil, map)..." />
+    <button class="active" data-tier="all">All</button>
+    <button data-tier="motif">Hero Motifs</button>
+    <button data-tier="layout">Layouts</button>
+    <button data-tier="winner">Proven Winners</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="view-fonts" class="hidden">
+  <div class="bar">
+    <input id="sample-h" value="The End of the Story" placeholder="Type headline..." />
+    <input id="sample-b" value="Be transformed by the renewal of your mind." placeholder="Type body..." />
+    <label>Weight <input id="sample-w" type="range" min="300" max="800" value="500" /></label>
+    <button id="toggle-italic">Italic: OFF</button>
+    <button id="toggle-light">Ground: Dark</button>
+  </div>
+  <div class="sandbox-grid" id="font-grid"></div>
+</section>
+
+<script>
+const ITEMS = [{"id":"motif:architectural-blueprint","tier":"motif","complexityTier":2,"title":"Architectural Blueprint CAD","description":"Technical cobalt blueprint grid with seeded RoughJS wing elevation sketches and @remotion/paths self-drawing cornerstone specs.","entry":"index.tsx","status":"proven","emotions":["structural","vision","clarity","grounded"],"metaphors":["firm-foundation","cornerstone","nehemiah","building","vision"],"bestFor":["teaching","vision-sunday","series-opener"],"pulpitSafety":{"motionRisk":"low","centerClear":true,"maxLuminance":0.25},"previewImage":"out/qa/w2/W2-04-Architectural-Blueprint_f180.png","entryPath":"src/library/motifs/architectural-blueprint/index.tsx","verifiedOnDisk":true},{"id":"motif:biblical-map","tier":"motif","complexityTier":2,"title":"D3-Geo Historical Biblical Map","description":"Cartographically accurate Eastern Mediterranean map powered by d3-geo + world-atlas with animated route draw-on and city pins.","entry":"index.tsx","status":"proven","emotions":["historical","grounded","mission","journey"],"metaphors":["journey","mission","geography","pauls-journeys","exodus"],"bestFor":["historical-context","story"],"pulpitSafety":{"motionRisk":"low","centerClear":true,"maxLuminance":0.65},"previewImage":"out/qa/u0/U03-Biblical-Map-Mediterranean_f180.png","entryPath":"src/library/motifs/biblical-map/index.tsx","verifiedOnDisk":true},{"id":"motif:constellation-promise","tier":"motif","complexityTier":3,"title":"Constellation Covenant Promise","description":"680-star cathedral night sky with golden SVG constellation polylines connecting across the outer 437px wings.","entry":"index.tsx","status":"proven","emotions":["wonder","promise","faith","covenant"],"metaphors":["count-the-stars","abraham","covenant","promise","cosmos"],"bestFor":["theological-metaphor","scripture"],"pulpitSafety":{"motionRisk":"low","centerClear":true,"maxLuminance":0.22},"previewImage":"out/qa/w2/W2-06-Constellation-Promise_f180.png","entryPath":"src/library/motifs/constellation-promise/index.tsx","verifiedOnDisk":true},{"id":"motif:cosmic-spark","tier":"motif","complexityTier":4,"title":"Cosmic Spark → Universe","description":"WebGL2 GLSL volumetric spiral nebula + shockwave + 900 analytical spiral stars unfolding from a single genesis spark.","entry":"index.tsx","status":"proven","emotions":["awe","majesty","creation","hope"],"metaphors":["spark-to-universe","creation","let-there-be-light","cosmos"],"bestFor":["climax","theological-metaphor","series-opener"],"pulpitSafety":{"motionRisk":"medium","centerClear":true,"maxLuminance":0.28},"previewImage":"out/qa/u0/U01-Cosmic-Spark-To-Universe_f180.png","entryPath":"src/library/motifs/cosmic-spark/index.tsx","verifiedOnDisk":true},{"id":"motif:foundry-word-whisper","tier":"motif","complexityTier":1,"title":"Foundry Subtle Word Motion","description":"Restrained A24-style Boska + Newsreader typography combining KerningSettle, BaselineGlide, zero-reflow EmphasisBloom, RoughJS underline, and LuminanceWave.","entry":"index.tsx","status":"proven","emotions":["reverent","stillness","clarity","editorial"],"metaphors":["stillness","whisper","presence","prayer"],"bestFor":["thesis","prayer-reflection","verbatim-scripture"],"pulpitSafety":{"motionRisk":"low","centerClear":true,"maxLuminance":0.16},"previewImage":"out/qa/u0/U04-Foundry-Subtle-Word-Motion_f180.png","entryPath":"src/library/motifs/foundry-word-whisper/index.tsx","verifiedOnDisk":true},{"id":"motif:living-vine-branches","tier":"motif","complexityTier":3,"title":"Living Vine & Branches","description":"Procedural seeded recursive botanical vines growing cleanly in the 437px wings via @remotion/paths with golden sap luminescence.","entry":"index.tsx","status":"proven","emotions":["growth","organic","abiding","fruitfulness"],"metaphors":["vine-and-branches","abide","discipleship","growth","john-15"],"bestFor":["theological-metaphor","teaching"],"pulpitSafety":{"motionRisk":"low","centerClear":true,"maxLuminance":0.22},"previewImage":"out/qa/w2/W2-03-Living-Vine-Branches_f180.png","entryPath":"src/library/motifs/living-vine-branches/index.tsx","verifiedOnDisk":true},{"id":"motif:neural-pathways","tier":"motif","complexityTier":4,"title":"3D Firing Neural Pathways Brain","description":"Dimensional 3D cortical hemisphere with 220 synapses, curved branching axons, and cascading golden action-potential signal pulses.","entry":"index.tsx","status":"proven","emotions":["transformation","renewal","awe","clarity"],"metaphors":["renewing-your-mind","neural-pathways","transformation","peace-of-mind"],"bestFor":["theological-metaphor","climax"],"pulpitSafety":{"motionRisk":"medium","centerClear":true,"maxLuminance":0.26},"previewImage":"out/qa/u0/U02-Neural-Pathways-Brain_f180.png","entryPath":"src/library/motifs/neural-pathways/index.tsx","verifiedOnDisk":true},{"id":"motif:soundwave-voice","tier":"motif","complexityTier":3,"title":"Soundwave Voice (Audio-Reactive Waveform)","entry":"index.tsx","status":"proven","emotions":["voice","creation","testimony","acoustic","scripture"],"bestFor":["voice of God","spoken word creation","congregational testimony clips","scripture reading highlights"],"pulpitSafety":{"motionRisk":"low","centerClear":true,"audioReactive":true},"previewImage":"out/qa/w3/W3-01-Soundwave-Voice_f180.png","entryPath":"src/library/motifs/soundwave-voice/index.tsx","verifiedOnDisk":true},{"id":"motif:stained-glass-refraction","tier":"motif","complexityTier":3,"title":"Stained Glass Cathedral Refraction","description":"Strictly periodic WebGL2 ruby/amber/cobalt/gold cathedral prism beams drifting across dark limestone.","entry":"index.tsx","status":"proven","emotions":["liturgical","reverent","beauty","worship"],"metaphors":["light-of-the-world","sanctuary","christmas","easter","glory"],"bestFor":["worship-plate","liturgy","climax"],"pulpitSafety":{"motionRisk":"low","centerClear":true,"maxLuminance":0.26},"previewImage":"out/qa/w2/W2-05-Stained-Glass-Refraction_f180.png","entryPath":"src/library/motifs/stained-glass-refraction/index.tsx","verifiedOnDisk":true},{"id":"motif:torn-veil-light","tier":"motif","complexityTier":3,"title":"Torn Veil & Sanctuary Light","description":"WebGL2 woven temple damask fabric parting under tension as warm golden volumetric light pours through the rift.","entry":"index.tsx","status":"proven","emotions":["awe","grace","redemption","access"],"metaphors":["torn-veil","good-friday","cross","sanctuary","access"],"bestFor":["theological-metaphor","climax"],"pulpitSafety":{"motionRisk":"medium","centerClear":true,"maxLuminance":0.34},"previewImage":"out/qa/w2/W2-01-Torn-Veil-Light_f180.png","entryPath":"src/library/motifs/torn-veil-light/index.tsx","verifiedOnDisk":true},{"id":"motif:vision-charts","tier":"motif","complexityTier":2,"title":"Vision Sunday Charts (Deterministic D3 SVG)","entry":"index.tsx","status":"proven","emotions":["vision","gratitude","growth","stewardship","milestone"],"bestFor":["Vision Sunday","annual ministry impact","building fund progress","church milestones and baptisms"],"pulpitSafety":{"motionRisk":"low","centerClear":true,"minStrokePx":4,"minLabelPx":24},"previewImage":"out/qa/w3/W3-02-Vision-Charts_f180.png","entryPath":"src/library/motifs/vision-charts/index.tsx","verifiedOnDisk":true},{"id":"motif:water-caustics-anchor","tier":"motif","complexityTier":3,"title":"Water Caustics & Anchor","description":"Strictly periodic WebGL2 Voronoi underwater caustics with RGB dispersion + refracted anchor wing emblem.","entry":"index.tsx","status":"proven","emotions":["steadfast","peace","depth","hope"],"metaphors":["anchor","storms","baptism","living-water","refuge"],"bestFor":["theological-metaphor","worship-plate"],"pulpitSafety":{"motionRisk":"low","centerClear":true,"maxLuminance":0.28},"previewImage":"out/qa/w2/W2-02-Water-Caustics-Anchor_f180.png","entryPath":"src/library/motifs/water-caustics-anchor/index.tsx","verifiedOnDisk":true},{"id":"primitive:baseline-glide","tier":"primitive","complexityTier":1,"title":"Baseline Glide","description":"Masked descender-safe vertical baseline reveal.","entryPath":"src/library/primitives/WordMotion.tsx","verifiedOnDisk":true,"status":"proven","emotions":["subtle","foundry","reverent"]},{"id":"primitive:emphasis-bloom","tier":"primitive","complexityTier":1,"title":"Emphasis Bloom","description":"Zero-reflow variable GRAD/wght bloom + color warmth.","entryPath":"src/library/primitives/WordMotion.tsx","verifiedOnDisk":true,"status":"proven","emotions":["subtle","foundry","reverent"]},{"id":"primitive:kerning-settle","tier":"primitive","complexityTier":1,"title":"Kerning Settle","description":"A24 optical tracking settle without reflow.","entryPath":"src/library/primitives/WordMotion.tsx","verifiedOnDisk":true,"status":"proven","emotions":["subtle","foundry","reverent"]},{"id":"primitive:luminance-wave","tier":"primitive","complexityTier":1,"title":"Luminance Wave","description":"Word-by-word reading cadence illumination.","entryPath":"src/library/primitives/WordMotion.tsx","verifiedOnDisk":true,"status":"proven","emotions":["subtle","foundry","reverent"]},{"id":"primitive:rough-annotation","tier":"primitive","complexityTier":1,"title":"RoughJS Annotation","description":"Deterministic hand-drawn underline/circle/brackets.","entryPath":"src/library/primitives/WordMotion.tsx","verifiedOnDisk":true,"status":"proven","emotions":["subtle","foundry","reverent"]},{"id":"theme:advent-2026","tier":"theme","complexityTier":1,"title":"Advent 2026","entryPath":"src/themes/index.tsx","verifiedOnDisk":true,"status":"proven","emotions":["series-identity","cohesive"],"bestFor":["advent-2026"]},{"id":"theme:botanical-woodcut","tier":"theme","complexityTier":1,"title":"Botanical Woodcut","entryPath":"src/themes/index.tsx","verifiedOnDisk":true,"status":"proven","emotions":["series-identity","cohesive"],"bestFor":["botanical-woodcut"]},{"id":"theme:cinema-hebrews","tier":"theme","complexityTier":1,"title":"Cinema Hebrews","entryPath":"src/themes/index.tsx","verifiedOnDisk":true,"status":"proven","emotions":["series-identity","cohesive"],"bestFor":["cinema-hebrews"]},{"id":"theme:editorial-swiss","tier":"theme","complexityTier":1,"title":"Editorial Swiss","entryPath":"src/themes/index.tsx","verifiedOnDisk":true,"status":"proven","emotions":["series-identity","cohesive"],"bestFor":["editorial-swiss"]},{"id":"theme:glass-aurora","tier":"theme","complexityTier":1,"title":"Glass Aurora","entryPath":"src/themes/index.tsx","verifiedOnDisk":true,"status":"proven","emotions":["series-identity","cohesive"],"bestFor":["glass-aurora"]},{"id":"theme:illuminated-codex","tier":"theme","complexityTier":1,"title":"Illuminated Codex","entryPath":"src/themes/index.tsx","verifiedOnDisk":true,"status":"proven","emotions":["series-identity","cohesive"],"bestFor":["illuminated-codex"]},{"id":"layout:animated-map-journey","tier":"layout","complexityTier":2,"title":"Animated Map Journey","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["animated-map-journey"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:announcement-split","tier":"layout","complexityTier":2,"title":"Announcement Split","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["announcement-split"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:bespoke-scene","tier":"layout","complexityTier":2,"title":"Bespoke Scene","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["bespoke-scene"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:blank-ambient-plate","tier":"layout","complexityTier":0,"title":"Blank Ambient Plate","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["blank-ambient-plate"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:book-chapter-overview","tier":"layout","complexityTier":2,"title":"Book Chapter Overview","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["book-chapter-overview"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:broadcast-qr-response","tier":"layout","complexityTier":2,"title":"Broadcast Qr Response","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["broadcast-qr-response"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:candlelight-reflection","tier":"layout","complexityTier":2,"title":"Candlelight Reflection","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["candlelight-reflection"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:cinema-anamorphic","tier":"layout","complexityTier":2,"title":"Cinema Anamorphic","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["cinema-anamorphic"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:countdown-bumper","tier":"layout","complexityTier":2,"title":"Countdown Bumper","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["countdown-bumper"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:documentary-photo-story","tier":"layout","complexityTier":2,"title":"Documentary Photo Story","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["documentary-photo-story"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:editorial-statement","tier":"layout","complexityTier":1,"title":"Editorial Statement","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["editorial-statement"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:emblem-wreath-hero","tier":"layout","complexityTier":2,"title":"Emblem Wreath Hero","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["emblem-wreath-hero"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:four-point-grid","tier":"layout","complexityTier":2,"title":"Four Point Grid","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["four-point-grid"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:glass-aurora-pull-quote","tier":"layout","complexityTier":2,"title":"Glass Aurora Pull Quote","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["glass-aurora-pull-quote"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:greek-hebrew-word-study","tier":"layout","complexityTier":2,"title":"Greek Hebrew Word Study","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["greek-hebrew-word-study"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:illuminated-manuscript","tier":"layout","complexityTier":1,"title":"Illuminated Manuscript","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["illuminated-manuscript"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:kinetic-big-stat","tier":"layout","complexityTier":2,"title":"Kinetic Big Stat","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["kinetic-big-stat"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:motif-hero","tier":"layout","complexityTier":3,"title":"Motif Hero","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["motif-hero"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:pack-art-frame","tier":"layout","complexityTier":2,"title":"Pack Art Frame","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["pack-art-frame"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:photorealistic-cinema-plate","tier":"layout","complexityTier":2,"title":"Photorealistic Cinema Plate","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["photorealistic-cinema-plate"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:scripture-phrase-spotlight","tier":"layout","complexityTier":1,"title":"Scripture Phrase Spotlight","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["scripture-phrase-spotlight"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:series-hero-foil","tier":"layout","complexityTier":2,"title":"Series Hero Foil","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["series-hero-foil"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:sermon-notes-summary","tier":"layout","complexityTier":2,"title":"Sermon Notes Summary","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["sermon-notes-summary"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:single-verse-anchor","tier":"layout","complexityTier":1,"title":"Single Verse Anchor","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["single-verse-anchor"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:split-reference-compare","tier":"layout","complexityTier":1,"title":"Split Reference Compare","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["split-reference-compare"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:three-point-monolith","tier":"layout","complexityTier":2,"title":"Three Point Monolith","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["three-point-monolith"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:timeline-promise-bridge","tier":"layout","complexityTier":2,"title":"Timeline Promise Bridge","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["timeline-promise-bridge"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:torn-paper-contrast","tier":"layout","complexityTier":2,"title":"Torn Paper Contrast","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["torn-paper-contrast"],"pulpitSafety":{"motionRisk":"low","centerClear":true}},{"id":"layout:woodcut-botanical-quote","tier":"layout","complexityTier":2,"title":"Woodcut Botanical Quote","entryPath":"src/layouts/DeckRenderer.tsx","verifiedOnDisk":true,"status":"proven","emotions":["editorial","clear"],"bestFor":["woodcut-botanical-quote"],"pulpitSafety":{"motionRisk":"low","centerClear":true}}];
+const WINNERS = [{"id":"S01-Advent-Hero-Foil","path":"out/qa/S01-Advent-Hero-Foil.png","tier":2,"mood":["editorial","warm","festive"],"dna":"Optically kerned display wordmark + Tegaki gold calligraphy + wing-only sparkles + letterpress paper pass."},{"id":"S07-Cinema-Anamorphic-Title","path":"out/qa/S07-Cinema-Anamorphic-Title.png","tier":3,"mood":["cinematic","monumental","awe"],"dna":"Deep bronze canyon plate + WebGL2 volumetric god rays + horizontal anamorphic gold flare + 24k beaten foil."},{"id":"S12-Woodcut-Botanical-Statement","path":"out/qa/S12-Woodcut-Botanical-Statement.png","tier":2,"mood":["refined","organic","editorial"],"dna":"Fine-art olive/wheat wing engravings framing pristine 50% open cotton rag center + terracotta accent."}];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let tier = "all";
+const grid = document.getElementById("grid");
+const qEl = document.getElementById("q");
+
+function renderLibrary() {
+  const q = qEl.value.toLowerCase().trim();
+  if (tier === "winner") {
+    grid.innerHTML = WINNERS.map(w => `
+      <div class="card">
+        <img class="thumb" src="../${esc(w.path)}" />
+        <div class="body">
+          <div class="top"><span class="title">${esc(w.id)}</span><span class="badge winner">Proven Winner</span></div>
+          <div class="desc">${esc(w.dna || "")}</div>
+          <div class="tags">${(w.mood||[]).map(m => `<span class="tag">${esc(m)}</span>`).join("")}</div>
+        </div>
+      </div>`).join("");
+    return;
+  }
+  const list = ITEMS.filter(it => {
+    if (tier !== "all" && it.tier !== tier) return false;
+    if (!q) return true;
+    return JSON.stringify(it).toLowerCase().includes(q);
+  });
+  grid.innerHTML = list.map(it => `
+    <div class="card">
+      ${it.previewImage ? `<img class="thumb" src="../${esc(it.previewImage)}" />` : `<div class="thumb-empty">${esc(it.tier)} · Tier ${esc(it.complexityTier ?? 2)}</div>`}
+      <div class="body">
+        <div class="top"><span class="title">${esc(it.title)}</span><span class="badge">${esc(it.tier)} · T${esc(it.complexityTier ?? 2)}</span></div>
+        ${it.description ? `<div class="desc">${esc(it.description)}</div>` : ""}
+        <div class="tags">${[...(it.emotions||[]), ...(it.metaphors||[])].slice(0,6).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <code>${esc(it.entryPath)}</code>
+      </div>
+    </div>`).join("");
+}
+
+const PAIRINGS = [
+  { name: "Cinematic Editorial (A24)", h: "BoskaVar", b: "SwitzerVar", note: "High-contrast drama ≥78px" },
+  { name: "Architectural Modern (80ft LED)", h: "ZodiakVar", b: "SatoshiVar", note: "Sturdy wedge serifs resist LED bloom" },
+  { name: "Literary Pastoral", h: "ErodeVar", b: "SatoshiVar", note: "Warm humanist storytelling" },
+  { name: "Classic Book & Commentary", h: "GambettaVar", b: "SwitzerVar", note: "Refined scripture & study series" },
+  { name: "Bold Series Opener", h: "ClashDisplayVar", b: "SatoshiVar", note: "Modern high-energy opener" },
+  { name: "Expressive Youth / Culture", h: "CabinetGroteskVar", b: "SwitzerVar", note: "Contemporary character sans (upright only)" },
+];
+let italicOn = false;
+let lightOn = false;
+const fontGrid = document.getElementById("font-grid");
+function renderFonts() {
+  const h = document.getElementById("sample-h").value;
+  const b = document.getElementById("sample-b").value;
+  const w = document.getElementById("sample-w").value;
+  fontGrid.innerHTML = PAIRINGS.map(p => `
+    <div class="font-card ${lightOn ? "light" : ""}">
+      <div class="top"><span class="title">${esc(p.name)}</span><span class="badge">${esc(p.h.replace("Var",""))} + ${esc(p.b.replace("Var",""))}</span></div>
+      <div class="font-preview-h" style="font-family:'${esc(p.h)}',Georgia,serif;font-weight:${esc(w)};font-style:${italicOn && p.h !== 'CabinetGroteskVar' ? 'italic' : 'normal'}">${esc(h)}</div>
+      <div class="font-preview-b" style="font-family:'${esc(p.b)}',sans-serif;font-weight:400">${esc(b)}</div>
+      <div class="desc" style="margin-top:10px">${esc(p.note)}</div>
+    </div>`).join("");
+}
+
+document.getElementById("tab-library").onclick = (e) => {
+  e.target.classList.add("active"); document.getElementById("tab-fonts").classList.remove("active");
+  document.getElementById("view-library").classList.remove("hidden"); document.getElementById("view-fonts").classList.add("hidden");
+};
+document.getElementById("tab-fonts").onclick = (e) => {
+  e.target.classList.add("active"); document.getElementById("tab-library").classList.remove("active");
+  document.getElementById("view-fonts").classList.remove("hidden"); document.getElementById("view-library").classList.add("hidden");
+  renderFonts();
+};
+document.querySelectorAll("button[data-tier]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("button[data-tier]").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); tier = b.dataset.tier; renderLibrary();
+});
+qEl.oninput = renderLibrary;
+document.getElementById("sample-h").oninput = renderFonts;
+document.getElementById("sample-b").oninput = renderFonts;
+document.getElementById("sample-w").oninput = renderFonts;
+document.getElementById("toggle-italic").onclick = (e) => { italicOn = !italicOn; e.target.textContent = "Italic: " + (italicOn ? "ON" : "OFF"); renderFonts(); };
+document.getElementById("toggle-light").onclick = (e) => { lightOn = !lightOn; e.target.textContent = "Ground: " + (lightOn ? "Light" : "Dark"); renderFonts(); };
+renderLibrary();
+</script>
+</body>
+</html>

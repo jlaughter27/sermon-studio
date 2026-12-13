@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "id": "S01-Advent-Hero-Foil",
+      "path": "out/qa/S01-Advent-Hero-Foil.png",
+      "tier": 2,
+      "mood": ["editorial", "warm", "festive"],
+      "dna": "Optically kerned display wordmark + Tegaki gold calligraphy + wing-only sparkles + letterpress paper pass."
+    },
+    {
+      "id": "S07-Cinema-Anamorphic-Title",
+      "path": "out/qa/S07-Cinema-Anamorphic-Title.png",
+      "tier": 3,
+      "mood": ["cinematic", "monumental", "awe"],
+      "dna": "Deep bronze canyon plate + WebGL2 volumetric god rays + horizontal anamorphic gold flare + 24k beaten foil."
+    },
+    {
+      "id": "S12-Woodcut-Botanical-Statement",
+      "path": "out/qa/S12-Woodcut-Botanical-Statement.png",
+      "tier": 2,
+      "mood": ["refined", "organic", "editorial"],
+      "dna": "Fine-art olive/wheat wing engravings framing pristine 50% open cotton rag center + terracotta accent."
+    }
+  ]
+}

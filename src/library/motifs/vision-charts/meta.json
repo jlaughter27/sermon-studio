@@ -1,0 +1,28 @@
+{
+  "id": "motif:vision-charts",
+  "tier": "motif",
+  "complexityTier": 2,
+  "title": "Vision Sunday Charts (Deterministic D3 SVG)",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": [
+    "vision",
+    "gratitude",
+    "growth",
+    "stewardship",
+    "milestone"
+  ],
+  "bestFor": [
+    "Vision Sunday",
+    "annual ministry impact",
+    "building fund progress",
+    "church milestones and baptisms"
+  ],
+  "pulpitSafety": {
+    "motionRisk": "low",
+    "centerClear": true,
+    "minStrokePx": 4,
+    "minLabelPx": 24
+  },
+  "previewImage": "out/qa/w3/W3-02-Vision-Charts_f180.png"
+}

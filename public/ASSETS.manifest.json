@@ -1,0 +1,254 @@
+[
+  {
+    "path": "public/fonts/Boska-Variable.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Boska-VariableItalic.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/CabinetGrotesk-Variable.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/ClashDisplay-Variable.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Erode-Variable.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Erode-VariableItalic.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Gambetta-Variable.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Gambetta-VariableItalic.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Satoshi-Variable.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Satoshi-VariableItalic.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Switzer-Variable.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Switzer-VariableItalic.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Zodiak-Variable.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/fonts/Zodiak-VariableItalic.woff2",
+    "source": "Fontshare (Indian Type Foundry)",
+    "license": "ITF Free Font License",
+    "redistributable": false,
+    "note": "each user must download their own copy from fontshare.com"
+  },
+  {
+    "path": "public/media/advent-cream.jpg",
+    "source": "Purchased church-media pack",
+    "license": "Purchased-pack licence (vendor and terms not recorded here)",
+    "redistributable": false,
+    "note": "paid third-party artwork; keep out of any public copy"
+  },
+  {
+    "path": "public/media/advent-orange.jpg",
+    "source": "Purchased church-media pack",
+    "license": "Purchased-pack licence (vendor and terms not recorded here)",
+    "redistributable": false,
+    "note": "paid third-party artwork; keep out of any public copy"
+  },
+  {
+    "path": "public/media/cleft-of-rock.mp4",
+    "source": "AI-generated video (Google)",
+    "license": "Generator terms not confirmed",
+    "redistributable": "unknown",
+    "note": "confirm which Google tool and plan produced it and what its terms allow before redistributing"
+  },
+  {
+    "path": "public/media/hand-light.jpg",
+    "source": "unknown",
+    "license": "unknown",
+    "redistributable": "unknown",
+    "note": "origin not recorded; do not publish until provenance is established"
+  },
+  {
+    "path": "public/media/pexels-flame.mp4",
+    "source": "Pexels",
+    "license": "Pexels License",
+    "redistributable": false,
+    "note": "not for standalone redistribution; download your own copy from pexels.com (original Pexels page and author not recorded here)"
+  },
+  {
+    "path": "public/media/pexels-parchment.jpg",
+    "source": "Pexels",
+    "license": "Pexels License",
+    "redistributable": false,
+    "note": "not for standalone redistribution; download your own copy from pexels.com (original Pexels page and author not recorded here)"
+  },
+  {
+    "path": "public/media/sinai.mp4",
+    "source": "unknown",
+    "license": "unknown",
+    "redistributable": "unknown",
+    "note": "origin not recorded; do not publish until provenance is established"
+  },
+  {
+    "path": "public/media/storm-sinai.mp4",
+    "source": "AI-generated video (Google)",
+    "license": "Generator terms not confirmed",
+    "redistributable": "unknown",
+    "note": "confirm which Google tool and plan produced it and what its terms allow before redistributing"
+  },
+  {
+    "path": "public/media/story-qr.png",
+    "source": "Church-specific QR code",
+    "license": "n/a (church-specific)",
+    "redistributable": false,
+    "note": "specific to one church; every church must supply its own"
+  },
+  {
+    "path": "public/media/wr-ruins.jpg",
+    "source": "unknown",
+    "license": "unknown",
+    "redistributable": "unknown",
+    "note": "origin not recorded; do not publish until provenance is established"
+  },
+  {
+    "path": "public/plates/bethlehem-lantern.depth.png",
+    "source": "AI-generated plate (per project docs); depth map companion of bethlehem-lantern.jpg",
+    "license": "Generator terms not confirmed",
+    "redistributable": "unknown",
+    "note": "confirm generator terms"
+  },
+  {
+    "path": "public/plates/bethlehem-lantern.jpg",
+    "source": "AI-generated plate (per project docs)",
+    "license": "Generator terms not confirmed",
+    "redistributable": "unknown",
+    "note": "confirm generator terms"
+  },
+  {
+    "path": "public/plates/cave-dawn.depth.png",
+    "source": "AI-generated plate (per project docs); depth map companion of cave-dawn.jpg",
+    "license": "Generator terms not confirmed",
+    "redistributable": "unknown",
+    "note": "confirm generator terms"
+  },
+  {
+    "path": "public/plates/cave-dawn.jpg",
+    "source": "AI-generated plate (per project docs)",
+    "license": "Generator terms not confirmed",
+    "redistributable": "unknown",
+    "note": "confirm generator terms"
+  },
+  {
+    "path": "public/plates/inbox/.gitkeep",
+    "source": "Project placeholder",
+    "license": "n/a (empty file)",
+    "redistributable": true,
+    "note": "0-byte placeholder that keeps the inbox folder in git; nothing to license"
+  },
+  {
+    "path": "public/plates/plates.manifest.json",
+    "source": "Project metadata written by scripts/ingest-plates.mjs",
+    "license": "Project licence (none declared: no root LICENSE file yet)",
+    "redistributable": "unknown",
+    "note": "project-authored index of plate dimensions and luma, no third-party content; clear it once the project has a LICENSE"
+  },
+  {
+    "path": "public/plates/scholar-desk.depth.png",
+    "source": "AI-generated plate (per project docs); depth map companion of scholar-desk.jpg",
+    "license": "Generator terms not confirmed",
+    "redistributable": "unknown",
+    "note": "confirm generator terms"
+  },
+  {
+    "path": "public/plates/scholar-desk.jpg",
+    "source": "AI-generated plate (per project docs)",
+    "license": "Generator terms not confirmed",
+    "redistributable": "unknown",
+    "note": "confirm generator terms"
+  },
+  {
+    "path": "public/textures/botanical-wings.jpg",
+    "source": "unknown",
+    "license": "unknown",
+    "redistributable": "unknown",
+    "note": "origin not recorded; confirm whether original, generated or stock before publishing"
+  },
+  {
+    "path": "public/textures/copper-foil.jpg",
+    "source": "unknown",
+    "license": "unknown",
+    "redistributable": "unknown",
+    "note": "origin not recorded; confirm whether original, generated or stock before publishing"
+  },
+  {
+    "path": "public/textures/gold-foil.jpg",
+    "source": "unknown",
+    "license": "unknown",
+    "redistributable": "unknown",
+    "note": "origin not recorded; confirm whether original, generated or stock before publishing"
+  },
+  {
+    "path": "public/textures/silver-foil.jpg",
+    "source": "unknown",
+    "license": "unknown",
+    "redistributable": "unknown",
+    "note": "origin not recorded; confirm whether original, generated or stock before publishing"
+  }
+]

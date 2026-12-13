@@ -1,0 +1,14 @@
+{
+  "id": "motif:neural-pathways",
+  "tier": "motif",
+  "complexityTier": 4,
+  "title": "3D Firing Neural Pathways Brain",
+  "description": "Dimensional 3D cortical hemisphere with 220 synapses, curved branching axons, and cascading golden action-potential signal pulses.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": ["transformation", "renewal", "awe", "clarity"],
+  "metaphors": ["renewing-your-mind", "neural-pathways", "transformation", "peace-of-mind"],
+  "bestFor": ["theological-metaphor", "climax"],
+  "pulpitSafety": { "motionRisk": "medium", "centerClear": true, "maxLuminance": 0.26 },
+  "previewImage": "out/qa/u0/U02-Neural-Pathways-Brain_f180.png"
+}

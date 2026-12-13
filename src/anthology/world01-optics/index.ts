@@ -1,0 +1,96 @@
+import { FPS, SAMPLE_FRAMES, WALL_H, WALL_W } from "../../core/constants";
+import { type AnthologyDesignSpec } from "../types";
+import {
+  Opt01KintsugiStoneware,
+  Opt02HorebMirageEmber,
+  Opt03EmptyTombEclipseDawn,
+} from "./OpticsA";
+import {
+  Opt04PelagicPartingWalls,
+  Opt05RefinersMirrorSilver,
+  Opt06CauchyRaindropCovenant,
+} from "./OpticsB";
+
+export {
+  Opt01KintsugiStoneware,
+  Opt02HorebMirageEmber,
+  Opt03EmptyTombEclipseDawn,
+  Opt04PelagicPartingWalls,
+  Opt05RefinersMirrorSilver,
+  Opt06CauchyRaindropCovenant,
+};
+
+export const WORLD01_OPTICS_DESIGNS: AnthologyDesignSpec[] = [
+  {
+    id: "OPT-01-Kintsugi-Stoneware",
+    world: "W01",
+    number: 1,
+    title: "Kintsugi Molten-Gold Fracture Mending",
+    component: Opt01KintsugiStoneware,
+    width: WALL_W,
+    height: WALL_H,
+    durationInFrames: SAMPLE_FRAMES,
+    fps: FPS,
+    defaultProps: { showGuides: false },
+  },
+  {
+    id: "OPT-02-Horeb-Mirage-Ember",
+    world: "W01",
+    number: 2,
+    title: "High-Key Sinai Heat-Shimmer Mirage & Unconsumed Embers",
+    component: Opt02HorebMirageEmber,
+    width: WALL_W,
+    height: WALL_H,
+    durationInFrames: SAMPLE_FRAMES,
+    fps: FPS,
+    defaultProps: { showGuides: false },
+  },
+  {
+    id: "OPT-03-Empty-Tomb-Eclipse-Dawn",
+    world: "W01",
+    number: 3,
+    title: "Raymarched SDF Rolling-Stone Eclipse to Resurrection Dawn",
+    component: Opt03EmptyTombEclipseDawn,
+    width: WALL_W,
+    height: WALL_H,
+    durationInFrames: SAMPLE_FRAMES,
+    fps: FPS,
+    defaultProps: { showGuides: false },
+  },
+  {
+    id: "OPT-04-Pelagic-Parting-Walls",
+    world: "W01",
+    number: 4,
+    title: "Parting Red Sea Vertical Water Ridges in Outer Wings",
+    component: Opt04PelagicPartingWalls,
+    width: WALL_W,
+    height: WALL_H,
+    durationInFrames: SAMPLE_FRAMES,
+    fps: FPS,
+    defaultProps: { showGuides: false },
+  },
+  {
+    id: "OPT-05-Refiners-Mirror-Silver",
+    world: "W01",
+    number: 5,
+    title: "Refiner's Crucible Liquid Mirror-Silver Purification",
+    component: Opt05RefinersMirrorSilver,
+    width: WALL_W,
+    height: WALL_H,
+    durationInFrames: SAMPLE_FRAMES,
+    fps: FPS,
+    defaultProps: { showGuides: false },
+  },
+  {
+    id: "OPT-06-Cauchy-Raindrop-Covenant",
+    world: "W01",
+    number: 6,
+    title: "Macro Raindrop Sphere & Cauchy 7-Wavelength Spectral Dispersion",
+    component: Opt06CauchyRaindropCovenant,
+    width: WALL_W,
+    height: WALL_H,
+    durationInFrames: SAMPLE_FRAMES,
+    fps: FPS,
+    defaultProps: { showGuides: false },
+  },
+];

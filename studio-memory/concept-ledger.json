@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-13",
+  "defaultPolicy": "reference-only",
+  "lockedSeriesTheme": null,
+  "directive": "All previous builds listed under referenceBuilds exist STRICTLY as technical/craft reference unless the user explicitly asks to reuse one by name or sets designContext.allowReferenceReuse = true. Every new slide or variation request must read the specific slide's semantic, theological, and emotional context and invent a fresh visual metaphor, spatial topology, and kinetic mechanism.",
+  "referenceBuilds": [
+    {
+      "id": "OPT-01 / X04-Kintsugi",
+      "policy": "reference-only",
+      "tokens": [
+        "kintsugi",
+        "voronoi-cracks",
+        "molten-gold-cracks",
+        "fractured-ceramic",
+        "broken-pottery-gold"
+      ],
+      "summary": "Voronoi ceramic cracks filled with molten gold (Anthology OPT-01 & Complex X04)."
+    },
+    {
+      "id": "DIM-08-Solomonic-Armillary-Rings",
+      "policy": "reference-only",
+      "tokens": [
+        "armillary",
+        "astrolabe",
+        "concentric-brass-rings",
+        "gyroscope-rings",
+        "orrery-torus"
+      ],
+      "summary": "3D rotating concentric brass armillary/astrolabe torus rings (Anthology DIM-08)."
+    },
+    {
+      "id": "W2-01-Torn-Veil-Light",
+      "policy": "reference-only",
+      "tokens": [
+        "parting-veil",
+        "parting-curtains",
+        "temple-curtain-rift",
+        "pleated-curtain-wings"
+      ],
+      "summary": "Parting temple curtain/veil revealing central volumetric light rift (Motif W2-01)."
+    },
+    {
+      "id": "TAC-32 / KidsDioramaStage",
+      "policy": "reference-only",
+      "tokens": [
+        "cut-paper-shadowbox",
+        "paper-theater-diorama",
+        "shepherd-lamb-hill-silhouette"
+      ],
+      "summary": "Layered cut-paper shadowbox diorama with storybook puppet silhouettes (TAC-32 & KidsDioramaStage)."
+    },
+    {
+      "id": "MAP-28 / S08-DropCap-Manuscript",
+      "policy": "reference-only",
+      "tokens": [
+        "topographic-pilgrim-map",
+        "illuminated-drop-cap-scroll",
+        "sinai-contour-route"
+      ],
+      "summary": "Topographic contour route map & medieval illuminated drop-cap scroll (MAP-28, U03, S08, X10)."
+    },
+    {
+      "id": "DAT-41-Chladni-Cymatics",
+      "policy": "reference-only",
+      "tokens": [
+        "chladni-plate",
+        "cymatics-sand",
+        "nodal-sand-rings"
+      ],
+      "summary": "Circular vibrating Chladni sand-resonance plate (Anthology DAT-41)."
+    },
+    {
+      "id": "KIN-37-Solari-Departure",
+      "policy": "reference-only",
+      "tokens": [
+        "solari-board",
+        "split-flap-airport",
+        "mechanical-flip-tiles"
+      ],
+      "summary": "Mechanical split-flap Solari departure board (Anthology KIN-37)."
+    },
+    {
+      "id": "EXE-27-Chartres-Rose-Oculus",
+      "policy": "reference-only",
+      "tokens": [
+        "rose-window",
+        "stained-glass-oculus",
+        "cathedral-tracery-wheel"
+      ],
+      "summary": "Gothic stained-glass rose window oculus (Anthology EXE-27, W2-05, X06)."
+    },
+    {
+      "id": "OPT-04-Pelagic-Parting-Walls",
+      "policy": "reference-only",
+      "tokens": [
+        "parting-sea-walls",
+        "red-sea-corridor"
+      ],
+      "summary": "Parted walls of water corridor (Anthology OPT-04)."
+    },
+    {
+      "id": "OPT-06-Cauchy-Raindrop-Covenant",
+      "policy": "reference-only",
+      "tokens": [
+        "falling-raindrop-rainbow",
+        "noah-bow-droplet"
+      ],
+      "summary": "Macro spherical raindrop caustic rainbow (Anthology OPT-06)."
+    },
+    {
+      "id": "MAP-29-Tabernacle-CAD",
+      "policy": "reference-only",
+      "tokens": [
+        "tabernacle-blueprint",
+        "cubit-cad-cutaway",
+        "architectural-cyanotype"
+      ],
+      "summary": "Isometric CAD blueprint cutaway of the Tabernacle (Anthology MAP-29 & W2-04)."
+    },
+    {
+      "id": "MAP-30-Genealogy-Golden-River",
+      "policy": "reference-only",
+      "tokens": [
+        "genealogy-river-tributaries",
+        "42-generation-stream"
+      ],
+      "summary": "Flowing river tributaries of 42 generations (Anthology MAP-30)."
+    },
+    {
+      "id": "TAC-33-DebtCancelled-Stamp",
+      "policy": "reference-only",
+      "tokens": [
+        "wax-seal-cancelled-stamp",
+        "tetelestai-vellum-ledger"
+      ],
+      "summary": "Stamped vellum debt ledger with red wax seal (Anthology TAC-33)."
+    },
+    {
+      "id": "X02-Raymarched-Sacred-Cross",
+      "policy": "reference-only",
+      "tokens": [
+        "raymarched-monolith-cross",
+        "sdf-floating-cross"
+      ],
+      "summary": "Raymarched SDF monolith cross in volumetric fog (Complex X02)."
+    },
+    {
+      "id": "X03 / W2-06-Constellation-Promise",
+      "policy": "reference-only",
+      "tokens": [
+        "abrahamic-star-constellation-lines",
+        "night-sky-star-graph"
+      ],
+      "summary": "Connected night-sky star constellation graph (Complex X03 & Motif W2-06)."
+    },
+    {
+      "id": "X05 / W2-03-Living-Vine-Branches",
+      "policy": "reference-only",
+      "tokens": [
+        "creeping-vine-border",
+        "john-15-grapevine-frame"
+      ],
+      "summary": "Procedural creeping vine & leaf border frame (Complex X05 & Motif W2-03)."
+    },
+    {
+      "id": "AT-01..AT-10-Core-Advent-Pack",
+      "policy": "reference-only",
+      "tokens": [
+        "hymnal-knockout-centered-word",
+        "diagonal-torn-paper-two-column",
+        "five-advent-taper-candles-row",
+        "parabolic-700yr-arc-bridge",
+        "perforated-qr-ticket-stub",
+        "bethlehem-lantern-25d-plate"
+      ],
+      "summary": "First 10 Advent-Type variations (AT-01 through AT-10)."
+    },
+    {
+      "id": "WEEK1-HOPE-01..22-Layouts",
+      "policy": "reference-only",
+      "tokens": [
+        "vertical-left-side-stack-word",
+        "720px-giant-outlined-initial-letter",
+        "three-column-hymnal-text",
+        "two-half-vertical-sweep-split",
+        "four-rectangular-outline-candles"
+      ],
+      "summary": "Week 1 Advent-Hope layouts (keep 100% of the Orange/Cream/Gold/Gloock/Cormorant/Delafield theme, invent fresh slide mechanisms)."
+    }
+  ],
+  "activeBespokeScenes": []
+}

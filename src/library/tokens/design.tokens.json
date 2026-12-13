@@ -1,0 +1,43 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "studio": {
+    "canvas": { "width": { "$value": 1900 }, "height": { "$value": 700 }, "fps": { "$value": 30 } },
+    "safeBox": {
+      "left": { "$value": 437 },
+      "right": { "$value": 437 },
+      "width": { "$value": 1026 },
+      "top": { "$value": 70 },
+      "bottom": { "$value": 70 },
+      "height": { "$value": 560 }
+    }
+  },
+  "color": {
+    "ledSafe": {
+      "warmWhite": { "$type": "color", "$value": "#f5f1e8", "$description": "Anti-halation warm off-white for dark LED grounds (never pure #FFFFFF)" },
+      "softCream": { "$type": "color", "$value": "#fbf7e2" },
+      "mutedInkDark": { "$type": "color", "$value": "#c5bfb3" },
+      "obsidian": { "$type": "color", "$value": "#0b0d12" },
+      "charcoal": { "$type": "color", "$value": "#14161d" },
+      "warmGold": { "$type": "color", "$value": "#ecc978" },
+      "burnishedGold": { "$type": "color", "$value": "#c8963e" },
+      "terracotta": { "$type": "color", "$value": "#d9461a" },
+      "deepInkLight": { "$type": "color", "$value": "#231c15" }
+    }
+  },
+  "motion": {
+    "springs": {
+      "reverent": { "mass": 1.4, "stiffness": 80, "damping": 22 },
+      "editorial": { "mass": 1.0, "stiffness": 120, "damping": 22 },
+      "energetic": { "mass": 0.9, "stiffness": 210, "damping": 24, "overshootClamping": true }
+    },
+    "curves": {
+      "quintOut": [0.22, 1, 0.36, 1],
+      "expoOut": [0.16, 1, 0.3, 1]
+    },
+    "pulpitBudgetSec": {
+      "maxEntrance": 3.2,
+      "maxHoldDriftPxPerSec": 2.0,
+      "maxHeroLuminancePct": 28
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "motif:foundry-word-whisper",
+  "tier": "motif",
+  "complexityTier": 1,
+  "title": "Foundry Subtle Word Motion",
+  "description": "Restrained A24-style Boska + Newsreader typography combining KerningSettle, BaselineGlide, zero-reflow EmphasisBloom, RoughJS underline, and LuminanceWave.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": ["reverent", "stillness", "clarity", "editorial"],
+  "metaphors": ["stillness", "whisper", "presence", "prayer"],
+  "bestFor": ["thesis", "prayer-reflection", "verbatim-scripture"],
+  "pulpitSafety": { "motionRisk": "low", "centerClear": true, "maxLuminance": 0.16 },
+  "previewImage": "out/qa/u0/U04-Foundry-Subtle-Word-Motion_f180.png"
+}

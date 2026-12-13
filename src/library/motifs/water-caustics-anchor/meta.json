@@ -1,0 +1,32 @@
+{
+  "id": "motif:water-caustics-anchor",
+  "tier": "motif",
+  "complexityTier": 3,
+  "title": "Water Caustics & Anchor",
+  "description": "Strictly periodic WebGL2 Voronoi underwater caustics with RGB dispersion + refracted anchor wing emblem.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": [
+    "steadfast",
+    "peace",
+    "depth",
+    "hope"
+  ],
+  "metaphors": [
+    "anchor",
+    "storms",
+    "baptism",
+    "living-water",
+    "refuge"
+  ],
+  "bestFor": [
+    "theological-metaphor",
+    "worship-plate"
+  ],
+  "pulpitSafety": {
+    "motionRisk": "low",
+    "centerClear": true,
+    "maxLuminance": 0.28
+  },
+  "previewImage": "out/qa/w2/W2-02-Water-Caustics-Anchor_f180.png"
+}

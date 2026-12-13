@@ -1,0 +1,14 @@
+{
+  "id": "motif:biblical-map",
+  "tier": "motif",
+  "complexityTier": 2,
+  "title": "D3-Geo Historical Biblical Map",
+  "description": "Cartographically accurate Eastern Mediterranean map powered by d3-geo + world-atlas with animated route draw-on and city pins.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": ["historical", "grounded", "mission", "journey"],
+  "metaphors": ["journey", "mission", "geography", "pauls-journeys", "exodus"],
+  "bestFor": ["historical-context", "story"],
+  "pulpitSafety": { "motionRisk": "low", "centerClear": true, "maxLuminance": 0.65 },
+  "previewImage": "out/qa/u0/U03-Biblical-Map-Mediterranean_f180.png"
+}

@@ -1,0 +1,101 @@
+{
+  "title": "The Good Shepherd — Psalm 23 Micro-Film",
+  "grade": "golden-hour",
+  "letterbox": "none",
+  "transitionFrames": 24,
+  "shots": [
+    {
+      "id": "shot-01-lantern-dawn",
+      "kind": "depth-plate",
+      "durationFrames": 240,
+      "cameraMove": "push-in",
+      "plate": "plates/bethlehem-lantern.jpg",
+      "lighting": "candlelight",
+      "focusFrom": 0.2,
+      "focusTo": 0.78,
+      "aperture": 0.0055,
+      "fogStrength": 0.24,
+      "kicker": "PSALM 23 · PROLOGUE",
+      "caption": "Even when the valley grows dim, a lamp still burns ahead on the path.",
+      "reference": "PSALM 23:1–4 (ESV)"
+    },
+    {
+      "id": "shot-02-shepherd-pasture",
+      "kind": "puppet-stage",
+      "durationFrames": 246,
+      "cameraMove": "truck-right",
+      "skyMood": "dawn-pasture",
+      "kicker": "ACT I · STILL WATERS",
+      "caption": "The LORD is my shepherd; I shall not want. He leads me beside still waters.",
+      "reference": "PSALM 23:1–2",
+      "actors": [
+        {
+          "archetype": "shepherd",
+          "action": "walk",
+          "xPct": 0.56,
+          "xEndPct": 0.68,
+          "yPct": 0.83,
+          "scale": 0.96,
+          "storybook12fps": true,
+          "palette": "storybook-warm",
+          "speed": 0.9
+        },
+        {
+          "archetype": "lamb",
+          "action": "walk",
+          "xPct": 0.48,
+          "xEndPct": 0.59,
+          "yPct": 0.84,
+          "scale": 0.82,
+          "storybook12fps": true,
+          "palette": "storybook-warm",
+          "speed": 1.0,
+          "phaseOffset": 0.8
+        },
+        {
+          "archetype": "lamb",
+          "action": "graze",
+          "xPct": 0.77,
+          "yPct": 0.82,
+          "scale": 0.74,
+          "flipX": true,
+          "storybook12fps": true,
+          "palette": "storybook-warm",
+          "phaseOffset": 1.9
+        },
+        {
+          "archetype": "dove",
+          "action": "soar",
+          "xPct": 0.22,
+          "xEndPct": 0.76,
+          "yPct": 0.28,
+          "yEndPct": 0.21,
+          "scale": 0.68,
+          "storybook12fps": true,
+          "palette": "storybook-warm",
+          "speed": 1.1
+        }
+      ]
+    },
+    {
+      "id": "shot-03-house-of-the-lord",
+      "kind": "three-stage",
+      "durationFrames": 234,
+      "cameraMove": "push-in",
+      "preset": "sacred-colonnade",
+      "kicker": "ACT II · DWELLING PLACE",
+      "caption": "Surely goodness and mercy shall follow me all the days of my life.",
+      "reference": "PSALM 23:6"
+    },
+    {
+      "id": "shot-04-closing-scripture",
+      "kind": "title-card",
+      "durationFrames": 252,
+      "cameraMove": "still",
+      "kicker": "SUNDAY TEACHING · YOUR CHURCH",
+      "headline": "He Restores My Soul",
+      "scripture": "[6] Surely goodness and *mercy* shall follow me all the days of my life, and I shall dwell in the house of the LORD forever.",
+      "reference": "PSALM 23:6 · ESV"
+    }
+  ]
+}

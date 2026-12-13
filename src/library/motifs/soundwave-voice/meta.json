@@ -1,0 +1,27 @@
+{
+  "id": "motif:soundwave-voice",
+  "tier": "motif",
+  "complexityTier": 3,
+  "title": "Soundwave Voice (Audio-Reactive Waveform)",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": [
+    "voice",
+    "creation",
+    "testimony",
+    "acoustic",
+    "scripture"
+  ],
+  "bestFor": [
+    "voice of God",
+    "spoken word creation",
+    "congregational testimony clips",
+    "scripture reading highlights"
+  ],
+  "pulpitSafety": {
+    "motionRisk": "low",
+    "centerClear": true,
+    "audioReactive": true
+  },
+  "previewImage": "out/qa/w3/W3-01-Soundwave-Voice_f180.png"
+}

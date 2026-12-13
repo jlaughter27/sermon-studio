@@ -1,0 +1,33 @@
+{
+  "id": "motif:stained-glass-refraction",
+  "tier": "motif",
+  "complexityTier": 3,
+  "title": "Stained Glass Cathedral Refraction",
+  "description": "Strictly periodic WebGL2 ruby/amber/cobalt/gold cathedral prism beams drifting across dark limestone.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": [
+    "liturgical",
+    "reverent",
+    "beauty",
+    "worship"
+  ],
+  "metaphors": [
+    "light-of-the-world",
+    "sanctuary",
+    "christmas",
+    "easter",
+    "glory"
+  ],
+  "bestFor": [
+    "worship-plate",
+    "liturgy",
+    "climax"
+  ],
+  "pulpitSafety": {
+    "motionRisk": "low",
+    "centerClear": true,
+    "maxLuminance": 0.26
+  },
+  "previewImage": "out/qa/w2/W2-05-Stained-Glass-Refraction_f180.png"
+}

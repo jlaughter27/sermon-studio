@@ -1,0 +1,27 @@
+{
+  "churchName": "Grace Community Church",
+  "city": "Your City, ST",
+  "campusLabel": "",
+  "defaultTranslation": "ESV",
+  "qrUrl": "",
+  "screenPreset": "hd-16x9",
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "safeHorizontalPct": 0.08,
+    "safeVerticalPct": 0.08
+  },
+  "extraScreens": [],
+  "studioMode": "sunday",
+  "proPresenter": {
+    "defaultExportMode": "baked-h264",
+    "loopHoldSeconds": 10,
+    "playbackBehavior": "play-once-hold-last-frame",
+    "useHoldLoops": false
+  },
+  "series": {
+    "kit": "paper-ink",
+    "variant": "ember"
+  }
+}

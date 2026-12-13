@@ -1,0 +1,53 @@
+{
+  "palette": {
+    "bg": "#fdfaf1",
+    "cardBg": "#fffcf4",
+    "ink": "#243625",
+    "mutedInk": "#4c5b4a",
+    "primary": "#c67134",
+    "secondary": "#243625",
+    "highlight": "#9e2d2d",
+    "gold": "#e5b854"
+  },
+  "beats": [
+    {
+      "type": "opener",
+      "durationFrames": 180,
+      "kicker": "ANNUAL CELEBRATION · VISION SUNDAY",
+      "titleLine1": "Look What God Did",
+      "titleLine2": "Through You",
+      "subtitle": "Transformed lives, transforming a community.",
+      "footnote": "Replace these sample figures with your own church's impact numbers!"
+    },
+    {
+      "type": "gratitude",
+      "durationFrames": 180,
+      "calligraphy": "Thank you so much",
+      "message": "for being a part of seeing God transform lives that transform communities."
+    },
+    {
+      "type": "hero-stat",
+      "durationFrames": 180,
+      "heading": "Being the Church",
+      "value": 150,
+      "label": "Volunteers Who Served This Year",
+      "pills": ["2,400 schedule slots filled", "1 in 4 serving!"]
+    },
+    {
+      "type": "climax",
+      "durationFrames": 180,
+      "kicker": "AND BEST OF ALL…",
+      "value": 30,
+      "calligraphy": "Baptisms!",
+      "message": "Thirty people who went public with their faith in Jesus this year."
+    },
+    {
+      "type": "finale",
+      "durationFrames": 180,
+      "calligraphyLine1": "We're transforming lives",
+      "calligraphyLine2": "together.",
+      "message": "Thank you for serving faithfully every single week!",
+      "footer": "SERMON STUDIO V5.1 · IMPACT STORY TEMPLATE"
+    }
+  ]
+}

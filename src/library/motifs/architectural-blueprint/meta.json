@@ -1,0 +1,33 @@
+{
+  "id": "motif:architectural-blueprint",
+  "tier": "motif",
+  "complexityTier": 2,
+  "title": "Architectural Blueprint CAD",
+  "description": "Technical cobalt blueprint grid with seeded RoughJS wing elevation sketches and @remotion/paths self-drawing cornerstone specs.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": [
+    "structural",
+    "vision",
+    "clarity",
+    "grounded"
+  ],
+  "metaphors": [
+    "firm-foundation",
+    "cornerstone",
+    "nehemiah",
+    "building",
+    "vision"
+  ],
+  "bestFor": [
+    "teaching",
+    "vision-sunday",
+    "series-opener"
+  ],
+  "pulpitSafety": {
+    "motionRisk": "low",
+    "centerClear": true,
+    "maxLuminance": 0.25
+  },
+  "previewImage": "out/qa/w2/W2-04-Architectural-Blueprint_f180.png"
+}

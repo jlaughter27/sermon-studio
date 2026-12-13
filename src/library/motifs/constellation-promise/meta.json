@@ -1,0 +1,32 @@
+{
+  "id": "motif:constellation-promise",
+  "tier": "motif",
+  "complexityTier": 3,
+  "title": "Constellation Covenant Promise",
+  "description": "680-star cathedral night sky with golden SVG constellation polylines connecting across the outer 437px wings.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": [
+    "wonder",
+    "promise",
+    "faith",
+    "covenant"
+  ],
+  "metaphors": [
+    "count-the-stars",
+    "abraham",
+    "covenant",
+    "promise",
+    "cosmos"
+  ],
+  "bestFor": [
+    "theological-metaphor",
+    "scripture"
+  ],
+  "pulpitSafety": {
+    "motionRisk": "low",
+    "centerClear": true,
+    "maxLuminance": 0.22
+  },
+  "previewImage": "out/qa/w2/W2-06-Constellation-Promise_f180.png"
+}

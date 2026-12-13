@@ -1,0 +1,14 @@
+{
+  "id": "motif:cosmic-spark",
+  "tier": "motif",
+  "complexityTier": 4,
+  "title": "Cosmic Spark → Universe",
+  "description": "WebGL2 GLSL volumetric spiral nebula + shockwave + 900 analytical spiral stars unfolding from a single genesis spark.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": ["awe", "majesty", "creation", "hope"],
+  "metaphors": ["spark-to-universe", "creation", "let-there-be-light", "cosmos"],
+  "bestFor": ["climax", "theological-metaphor", "series-opener"],
+  "pulpitSafety": { "motionRisk": "medium", "centerClear": true, "maxLuminance": 0.28 },
+  "previewImage": "out/qa/u0/U01-Cosmic-Spark-To-Universe_f180.png"
+}

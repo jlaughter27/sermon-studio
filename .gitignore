@@ -1,0 +1,20 @@
+node_modules
+out/
+.remotion/
+.env
+.env.local
+.DS_Store
+*.log
+
+__pycache__/
+*.pyc
+public/plates/inbox/*
+!public/plates/inbox/.gitkeep
+
+# Private church events, member photos, purchased art packs & local scratch loops
+local-events/
+public/local/
+public/nutcracker/
+
+# Author-specific wording that `npm run share:build` replaces (never shared)
+share.private.json

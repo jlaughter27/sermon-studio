@@ -1,0 +1,32 @@
+{
+  "id": "motif:living-vine-branches",
+  "tier": "motif",
+  "complexityTier": 3,
+  "title": "Living Vine & Branches",
+  "description": "Procedural seeded recursive botanical vines growing cleanly in the 437px wings via @remotion/paths with golden sap luminescence.",
+  "entry": "index.tsx",
+  "status": "proven",
+  "emotions": [
+    "growth",
+    "organic",
+    "abiding",
+    "fruitfulness"
+  ],
+  "metaphors": [
+    "vine-and-branches",
+    "abide",
+    "discipleship",
+    "growth",
+    "john-15"
+  ],
+  "bestFor": [
+    "theological-metaphor",
+    "teaching"
+  ],
+  "pulpitSafety": {
+    "motionRisk": "low",
+    "centerClear": true,
+    "maxLuminance": 0.22
+  },
+  "previewImage": "out/qa/w2/W2-03-Living-Vine-Branches_f180.png"
+}
