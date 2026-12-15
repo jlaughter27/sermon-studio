@@ -12,6 +12,7 @@
  *   - private folders (local-events/, public/local/, public/nutcracker/, out/)
  *   - this church's sermon decks and slide plans, its audit notes and audit history
  *   - installed third-party skills (.agents/) and every symbolic link
+ *   - work held back for now (HOLD_BACK below), with the scripts, manifest entries and lines that point at it
  * It also replaces this church's name, city and web address in text files with neutral
  * placeholders, and points the active deck at the bundled sample message (docs/GET-THE-EXTRAS.md
  * tells the receiving church how to get what was left out). It then scans the result and fails if anything identifying is left.
@@ -62,6 +63,26 @@ const SAMPLE_ONLY_FOLDERS = [
   { prefix: "manuscripts/", keep: /^manuscripts\/(README\.md|DESIGN-BRIEF-TEMPLATE\.md|SERIES-BIBLE-TEMPLATE\.md|week-templates\/|sample-)/, reason: "this church's manuscript or plan" },
 ];
 /**
+ * Held back from the copy for now, though it stays in the studio: the 3D films, scenes and background
+ * loops made with the free renderer named by HOLD_BACK_WORD (assembled from parts, like ALWAYS_FORBIDDEN,
+ * so this file passes its own check). The copy leaves out every path containing the word and the paths
+ * below, drops the package.json scripts and manifest entries that point at them, and cuts the passing
+ * mentions below. In any text file, a line containing OMIT_MARK is dropped, and so is everything from a
+ * line containing OMIT_MARK-start to a line containing OMIT_MARK-end (write the mark inside a comment:
+ * an HTML comment in Markdown, a line or JSX comment in code). The finished copy is then checked for the
+ * word and for the dropped script names. To share the work again, set `enabled` to false.
+ */
+const HOLD_BACK_WORD = ["blen", "der"].join("");
+const HOLD_BACK_NAME = HOLD_BACK_WORD[0].toUpperCase() + HOLD_BACK_WORD.slice(1);
+const OMIT_MARK = ["share", "omit"].join(":");
+const HOLD_BACK = {
+  enabled: true,
+  reason: `${HOLD_BACK_NAME} work (held back for now)`,
+  paths: ["forge/", "scripts/forge.mjs", "scripts/showcase-assets.mjs"],
+  // Mentions inside a sentence or in skill front matter, where a marked line would take too much with it.
+  phrases: [`, optional ${HOLD_BACK_NAME}`, `${HOLD_BACK_NAME} loops, `, `${HOLD_BACK_NAME} plates, `, `${HOLD_BACK_NAME} background loops, `, `, ${HOLD_BACK_NAME} atmosphere plates`],
+};
+/**
  * Optional, never shared: `share.private.json` in the studio folder lists wording that is specific
  * to the people here and cannot be worked out from church.config.json, for example
  *   { "replace": [["Pastor Alex", "Pastor Sam"]], "forbid": ["alex.lastname"] }
@@ -83,6 +104,48 @@ const flag = (name) => process.argv.slice(2).find((a) => a.startsWith(`--${name}
 const readJson = (abs) => JSON.parse(fs.readFileSync(abs, "utf8"));
 const isText = (rel) => TEXT_EXTENSIONS.has(path.extname(rel).toLowerCase()) || /(^|\/)\.[a-z]+(rc|ignore)$/.test(rel) || /\.env\.example$/.test(rel);
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// ── Work held back for now (see HOLD_BACK) ───────────────────────────────────
+const isHeldBack = (rel) =>
+  HOLD_BACK.enabled && (rel.toLowerCase().includes(HOLD_BACK_WORD) || HOLD_BACK.paths.some((p) => (p.endsWith("/") ? rel.startsWith(p) : rel === p)));
+const droppedScripts = [];
+const scriptIsHeldBack = (name, command) =>
+  `${name} ${command}`.toLowerCase().includes(HOLD_BACK_WORD) ||
+  (command.match(/[\w./-]+\.(?:mjs|cjs|js|ts|py)\b/g) ?? []).some((file) => isHeldBack(file.replace(/^\.\//, "")));
+/** Drops the lines and blocks marked OMIT_MARK; stops the build if a block is left open or never opened. */
+const dropMarked = (rel, text) => {
+  const kept = [];
+  let openedAt = 0;
+  text.split("\n").forEach((line, index) => {
+    if (line.includes(`${OMIT_MARK}-start`)) {
+      if (openedAt) fail(`${rel}:${index + 1}: a second ${OMIT_MARK}-start before the ${OMIT_MARK}-end for line ${openedAt}.`);
+      openedAt = index + 1;
+    } else if (line.includes(`${OMIT_MARK}-end`)) {
+      if (!openedAt) fail(`${rel}:${index + 1}: ${OMIT_MARK}-end without a ${OMIT_MARK}-start.`);
+      openedAt = 0;
+    } else if (!openedAt && !line.includes(OMIT_MARK)) {
+      kept.push(line);
+    }
+  });
+  if (openedAt) fail(`${rel}:${openedAt}: ${OMIT_MARK}-start is never closed.`);
+  return kept.join("\n");
+};
+/** The copy of one text file with the held-back work taken out. */
+const holdBack = (rel, text) => {
+  if (!HOLD_BACK.enabled) return text;
+  if (rel === "package.json") {
+    const pkg = JSON.parse(text);
+    const scripts = Object.entries(pkg.scripts ?? {}).filter(([name, command]) => {
+      if (!scriptIsHeldBack(name, command)) return true;
+      droppedScripts.push(name);
+      return false;
+    });
+    return `${JSON.stringify({ ...pkg, scripts: Object.fromEntries(scripts) }, null, 2)}\n`;
+  }
+  if (rel === MANIFEST_REL) return `${JSON.stringify(JSON.parse(text).filter((entry) => !isHeldBack(entry.path)), null, 2)}\n`;
+  const cut = HOLD_BACK.phrases.reduce((out, phrase) => out.split(phrase).join(""), text);
+  return cut.includes(OMIT_MARK) ? dropMarked(rel, cut) : cut;
+};
 
 // ── Where the copy goes ──────────────────────────────────────────────────────
 const outArg = flag("out");
@@ -180,6 +243,7 @@ const skipReason = (rel) => {
   if (!stat) return "deleted in the working folder";
   if (stat.isSymbolicLink()) return "symbolic link";
   if (!stat.isFile()) return "not a regular file";
+  if (isHeldBack(rel)) return HOLD_BACK.reason;
   if (SKIP_EXACT.has(rel)) return SKIP_EXACT.get(rel);
   for (const [prefix, reason] of SKIP_PREFIX) if (rel.startsWith(prefix)) return reason;
   for (const folder of SAMPLE_ONLY_FOLDERS) if (rel.startsWith(folder.prefix) && !folder.keep.test(rel)) return folder.reason;
@@ -206,7 +270,7 @@ for (const rel of tracked) {
   fs.mkdirSync(path.dirname(to), { recursive: true });
   const size = fs.statSync(from).size;
   if (isText(rel) && size <= MAX_TEXT_BYTES) {
-    const result = neutralise(fs.readFileSync(from, "utf8"));
+    const result = neutralise(holdBack(rel, fs.readFileSync(from, "utf8")));
     fs.writeFileSync(to, result.text);
     replaced += result.count;
   } else {
@@ -270,6 +334,9 @@ const walk = (dir) =>
   });
 const problems = [];
 const binaries = [];
+const heldBackChecks = HOLD_BACK.enabled
+  ? [new RegExp(HOLD_BACK_WORD, "i"), ...droppedScripts.map((name) => new RegExp(`(?<![\\w:-])${escapeRe(name)}(?![\\w:-])`))]
+  : [];
 for (const { abs, link } of walk(OUT)) {
   const rel = path.relative(OUT, abs).split(path.sep).join("/");
   if (link) {
@@ -277,6 +344,7 @@ for (const { abs, link } of walk(OUT)) {
     continue;
   }
   for (const needle of forbidden) if (rel.toLowerCase().includes(needle.toLowerCase())) problems.push(`${rel}: file name contains “${needle}”`);
+  if (heldBackChecks.some((pattern) => pattern.test(rel))) problems.push(`${rel}: belongs to work held back for now (HOLD_BACK)`);
   const size = fs.statSync(abs).size;
   if (!isText(rel)) {
     binaries.push({ rel, size });
@@ -288,6 +356,10 @@ for (const { abs, link } of walk(OUT)) {
     const lower = line.toLowerCase();
     for (const needle of forbidden) if (lower.includes(needle.toLowerCase())) problems.push(`${rel}:${index + 1}: contains “${needle}”`);
     for (const pattern of SECRET_PATTERNS) if (pattern.test(line)) problems.push(`${rel}:${index + 1}: looks like a secret (${pattern.source.slice(0, 18)}…)`);
+    for (const pattern of heldBackChecks) {
+      const found = line.match(pattern)?.[0];
+      if (found) problems.push(`${rel}:${index + 1}: mentions work held back for now (“${found}”): leave the file out or mark the line ${OMIT_MARK} (HOLD_BACK)`);
+    }
   });
 }
 
@@ -298,6 +370,7 @@ console.log(`\nShare copy: ${OUT}`);
 console.log(`  ${copied} files copied (${(bytes / 1024 / 1024).toFixed(1)} MB), ${replaced} church-specific mentions replaced${sourceCommit ? `, from commit ${sourceCommit}` : ""}`);
 console.log(`  ${skipped.length} files left out:`);
 for (const [reason, count] of [...byReason.entries()].sort((a, b) => b[1] - a[1])) console.log(`    ${String(count).padStart(4)}  ${reason}`);
+if (droppedScripts.length > 0) console.log(`  ${droppedScripts.length} package.json scripts held back: ${droppedScripts.join(", ")}`);
 console.log(`  ${binaries.length} non-text files in the copy (${(binaries.reduce((sum, b) => sum + b.size, 0) / 1024 / 1024).toFixed(1)} MB):`);
 for (const b of binaries.sort((a, z) => z.size - a.size).slice(0, 12)) console.log(`    ${String(Math.round(b.size / 1024)).padStart(6)} KB  ${b.rel}`);
 if (binaries.length > 12) console.log(`    … and ${binaries.length - 12} more`);

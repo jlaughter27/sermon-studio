@@ -10,7 +10,7 @@ Read `church.config.json`, `studio-memory/taste.json`, and `studio-memory/concep
 > `npm run deck:from-manuscript -- "<manuscript>" --custom --plan-only` → preacher approves the words → design brief approved → `npm run deck:from-manuscript -- manuscripts/<name>.plan.md --select` → `npm run scene:new -- --all` → design each scene → `npm run deck:fit` (every slide ✓) → `npm run export:sunday` → `npm run qa:motion`.
 > Custom scenes take their words from the plan (props) and draw all readable text with `FitBlock` (`src/core/FitText.tsx`), which **refuses text below the screen's minimum size** and lets `deck:fit` confirm every approved word is on screen — split the text, never bypass the check.
 >
-> **Bigger instruments** (depth plates, symbol morphs, micro-films, characters, 3D, Blender plates, series looks): `.claude/skills/studio-toolbox/SKILL.md`. **A shared copy** gathers its missing typefaces, textures, video and plates with `docs/GET-THE-EXTRAS.md` and `npm run extras:check`.
+> **Bigger instruments** (depth plates, symbol morphs, micro-films, characters, 3D, series looks): `.claude/skills/studio-toolbox/SKILL.md`. **A shared copy** gathers its missing typefaces, textures, video and plates with `docs/GET-THE-EXTRAS.md` and `npm run extras:check`.
 >
 > **Short week:** the plain **Paper & Ink kit** (`src/kits/paper-ink/`, layouts `kit-*`, skill `sunday-deck`): the same command without `--custom`. It is a fallback, not the goal.
 >

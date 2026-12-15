@@ -70,12 +70,10 @@ The commands you will use most:
 | `npm run critique:packet -- <deck>` | frame strips, measurements and a review sheet for a fresh critic |
 | `npm run pitch:frames -- <deck> --slide=<id>` | two or three versions of one slide side by side, to choose by eye |
 | `npm run week:new` · `week:check` · `week:pdf` · `week:social` | the rest of the week: small-group guide, devotional, notes with blanks, social graphics, recap email |
-| `npm run forge:preview -- <effect>` · `forge:render` | seamless background loops rendered in Blender (optional, free) |
 | `npm run retro:show` · `retro:add` | what this church loved and never wants again, read before every build |
 | `npm run image:make` · `image:cutout` · `image:depth` · `image:upscale` | pictures made on this computer, free (optional, Apple Silicon) |
 | `npm run video:smooth -- <clip>` | smooth slow motion for filmed footage (optional) |
 | `npm run qa:iris` | EA's IRIS second opinion on flashing, red flashes and striped patterns (optional) |
-| `npm run showcase:blender` | re-render the six Blender showcase films after changing a scene (optional; needs Blender; `npm run showcase:assets` first for the Cycles films) |
 
 ## Try it in a few minutes
 

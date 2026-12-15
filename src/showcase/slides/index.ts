@@ -6,7 +6,7 @@ import { SL04_HingedTriptych, SL04Schema } from "./SL04_HingedTriptych";
 import { SL05_Constellation, SL05Schema } from "./SL05_Constellation";
 import { SLIDE_SHOWCASE_FRAMES } from "./shared";
 
-/** Five slide-animation showcases (Remotion only, no Blender needed). */
+/** Five slide-animation showcases, drawn entirely by Remotion. */
 export const SLIDE_SHOWCASE: ShowcaseEntry[] = [
   { id: "SHOW-SL-01-Gold-Leaf-Title", component: SL01_GoldLeafTitle, schema: SL01Schema, durationInFrames: SLIDE_SHOWCASE_FRAMES },
   { id: "SHOW-SL-02-Read-Along-Scripture", component: SL02_ReadAlongScripture, schema: SL02Schema, durationInFrames: SLIDE_SHOWCASE_FRAMES },

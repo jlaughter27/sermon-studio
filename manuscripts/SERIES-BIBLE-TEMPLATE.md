@@ -47,7 +47,6 @@ The weekly manuscript can still overrule the provisional image when it argues fo
 ## Series pieces (tick what the pastor wants)
 - [ ] Series bumper or title clip
 - [ ] Worship backgrounds that match the series (textless, dark centre)
-- [ ] A background loop from the forge (`npm run forge:list`)
 - [ ] Social look (4×5 and story)
 - [ ] Week kit defaults (which handouts every week)
 

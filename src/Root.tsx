@@ -263,7 +263,7 @@ export const RemotionRoot: React.FC = () => (
     {/* Setup aid: test pattern for the real screen (`npm run screen:test`) */}
     <Composition id="SCREEN-TEST" component={ScreenTest} durationInFrames={FPS * 10} fps={FPS} width={RENDER_TARGETS.wall.width} height={RENDER_TARGETS.wall.height} />
 
-    {/* Showcase: six Blender films and five slide animations (src/showcase) */}
+    {/* Showcase folders (src/showcase) */}
     <ShowcaseFolders />
 
     {/* 1:30 (2,700f @ 30fps) Symphonic Advent Series Bumper ("O Come, O Come, Emmanuel") */}

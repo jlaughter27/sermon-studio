@@ -1,3 +1,0 @@
-# Scanned textures and skies are fetched by `npm run showcase:assets` (Poly Haven, CC0); not stored in git.
-assets/
-__pycache__/

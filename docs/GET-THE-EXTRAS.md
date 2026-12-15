@@ -72,7 +72,7 @@ npm run extras:place -- --file="$HOME/Downloads/gold-leaf.jpeg" --as=textures/go
 
 Images are converted to the right format automatically. Videos must be MP4; H.264 is safest.
 
-**To make one instead:** foil and paper textures can be photographed under even, soft light, and a flame on black can be filmed in a dark room. The Blender bake (section 5) also makes atmospheric backgrounds.
+**To make one instead:** foil and paper textures can be photographed under even, soft light, and a flame on black can be filmed in a dark room.
 
 ## 4. Photographic plates (2.5D backgrounds)
 
@@ -91,14 +91,6 @@ npm run ingest:depth
 
 `ingest:plates` crops each still to this church's screen and records its brightness. `ingest:depth` makes the `.depth.png` map that gives the parallax. It works with no extra download. For finer depth maps it can use the optional Depth Anything V2 Small model (Apache-2.0) saved as `~/.cache/sermon-studio/depth_anything_v2_vits.onnx`, together with Python's `onnxruntime`. The ONNX export is published through https://github.com/fabio-sim/Depth-Anything-ONNX (releases). Ask before downloading it: it is about 100 MB. The original studio's depth maps were made without it.
 
-## 5. Blender plates (optional, free)
-
-`forge/blender/` renders 30-second seamless background loops entirely from code; they need no outside files. `npm run forge:list` shows the loop effects (window light, embers, water light) and the older plate scripts. Blender is free and open source: https://www.blender.org/download/ (on a Mac you can also use `brew install --cask blender`; ask first). Then follow `forge/README.md`: verify the GPU, then bake.
-
-The scripts are set up for Apple Silicon Macs (Cycles on Metal). On Windows or Linux with an NVIDIA card, change `prefs.compute_device_type = "METAL"` (and the `dev.type == "METAL"` check below it) to `"OPTIX"` or `"CUDA"` in each script. A bake takes from several minutes to an hour per plate.
-
-The six **showcase films** (`public/showcase/blender/`, folder `00D-Showcase-Blender-Films`) are already included, so the showcase works without Blender. You only need Blender to change one: edit its scene in `blender-showcase/` and run `npm run showcase:blender -- --only=<scene>`. Four are EEVEE (about 10–20 minutes per film on an M2 Max). Restored (`b2_restored`) and Creation (`b6_creation`) render in Cycles with scanned materials and photographed skies from Poly Haven (CC0); fetch those once with `npm run showcase:assets` (about 110 MB, kept out of git). Restored takes about 80 minutes; Creation is 30 seconds long and takes about 3 hours 40 minutes, so run it overnight. Any GPU that runs Blender 4.2+ works, no settings to change.
-
 ## 6. The original church's own artwork
 
 `npm run extras:check` also lists files under `public/local/`: the original church's series paper photographs, series key art, a music score and a character rig part. **These cannot be downloaded.** The Advent example and some Advent-themed samples look for them; without them, the paper shows as a flat colour. To use those scenes with this church's own look, put your own artwork at the same paths (keep it in `public/local/`), or build a new series theme (see `.claude/skills/studio-toolbox`).
@@ -111,7 +103,6 @@ Install only what this church will use, and ask first.
 |---|---|---|
 | poppler | reads PDF manuscripts directly, including bold lines | Mac: `brew install poppler` |
 | Remotion's agent skills | expert guidance for writing animation code | `npx remotion skills add` |
-| Blender | the plate bake (section 5) | blender.org |
 | Python 3 with `onnxruntime` | better depth maps (section 4) | `pip install onnxruntime` |
 | `uv` (runs `mlx-whisper` and the local image tools) | captions for vertical reels (`npm run reel:transcribe`), section 7B; Apple Silicon only | https://docs.astral.sh/uv/ |
 | Python 3 with `faster-whisper` | timing a micro-film to a voiceover (`npm run film:score`) | `pip install faster-whisper` |

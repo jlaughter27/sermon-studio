@@ -67,15 +67,11 @@ const record = (id, status, detail) => results.push({ id, status, detail });
   try {
     const ffmpeg = resolveBin("ffmpeg");
     execFileSync(ffmpeg, ["-version"], { stdio: "pipe" });
-    const pyFiles = fs
-      .readdirSync(path.join(STUDIO_ROOT, "forge/blender"))
-      .filter((f) => f.endsWith(".py"))
-      .map((f) => path.join(STUDIO_ROOT, "forge/blender", f));
-    execFileSync(resolveBin("python3"), ["-B", "-m", "py_compile", ...pyFiles], { stdio: "pipe" });
+    const verified = ["ffmpeg"];
     execFileSync(process.execPath, [path.join(STUDIO_ROOT, "scripts/debrief.mjs"), "--dry-run"], { stdio: "pipe" });
     execFileSync(process.execPath, [path.join(STUDIO_ROOT, "scripts/transcribe-reel.mjs"), "--dry-run"], { stdio: "pipe" });
     execFileSync(process.execPath, ["--check", path.join(STUDIO_ROOT, "mcp/sermon-studio-mcp/server.mjs")], { stdio: "pipe" });
-    record("toolchain-m2max", "PASS", `ffmpeg, ${pyFiles.length} Blender scripts (py_compile -B), debrief, transcribe-reel & MCP verified`);
+    record("toolchain-m2max", "PASS", `${verified.join(", ")}, debrief, transcribe-reel & MCP verified`);
   } catch (err) {
     record("toolchain-m2max", "FAIL", err instanceof Error ? err.message : String(err));
   }

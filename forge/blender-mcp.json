@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "blender": {
-      "command": "uvx",
-      "args": ["blender-mcp"],
-      "description": "Optional interactive Blender MCP server for mid-week Stage 1 Series Forge 3D plate authoring (requires Blender app open with blender-mcp addon enabled)."
-    }
-  }
-}

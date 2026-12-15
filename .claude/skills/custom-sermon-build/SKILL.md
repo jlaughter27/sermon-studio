@@ -161,7 +161,7 @@ Once the pastor approves the slides, offer the follow-ups with the `sermon-week-
 - **Light as grace:** keep one colour or light for what God does, and let it grow as the sermon moves.
 - **Silence:** a wordless beat before the turn, or plenty of empty space on a prayer slide, can be the strongest slide in the set.
 
-For moments that need more than drawn shapes and type (photographic depth plates, symbol morphs, micro-films, characters, 3D, Blender atmosphere plates), see `.claude/skills/studio-toolbox/SKILL.md`. Earlier builds in `src/anthology/`, `src/complex/` and `src/samples/` show techniques. They are not a menu to reskin. `npm run studio:interpret` checks a deck for ideas that repeat earlier builds; its suggested metaphors come from a fixed list and are never your idea.
+For moments that need more than drawn shapes and type (photographic depth plates, symbol morphs, micro-films, characters, 3D), see `.claude/skills/studio-toolbox/SKILL.md`. Earlier builds in `src/anthology/`, `src/complex/` and `src/samples/` show techniques. They are not a menu to reskin. `npm run studio:interpret` checks a deck for ideas that repeat earlier builds; its suggested metaphors come from a fixed list and are never your idea.
 
 ## On an LED wall
 

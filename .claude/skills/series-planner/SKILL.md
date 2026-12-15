@@ -57,7 +57,6 @@ Record the series in `studio-memory/concept-ledger.json` under `lockedSeriesThem
 Offer, and make only what the pastor ticks in the bible:
 - a series bumper or title clip;
 - textless worship backgrounds with a dark centre (`WorshipLyricPlate`, `studio-toolbox`);
-- a background loop from the forge, chosen or written to fit the world (`npm run forge:list`);
 - the social look, so week kit graphics match (`sermon-week-kit`).
 
 ## 6. Check it on every screen

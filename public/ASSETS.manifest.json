@@ -320,47 +320,5 @@
     "license": "CC0 1.0 (public domain)",
     "redistributable": true,
     "note": "Stone wall with moss in the joints. Colour map only, resized to 2048 px."
-  },
-  {
-    "path": "public/showcase/blender/b1_light.mp4",
-    "source": "Sermon Studio, rendered from blender-showcase/b1_light.py with Blender (EEVEE)",
-    "license": "Original work, shared with the studio",
-    "redistributable": true,
-    "note": "The Light Shines: light through a cross window in a stone chapel."
-  },
-  {
-    "path": "public/showcase/blender/b2_restored.mp4",
-    "source": "Sermon Studio, rendered from blender-showcase/b2_restored.py with Blender (Cycles), using Poly Haven scans and sky (CC0)",
-    "license": "Original work, shared with the studio",
-    "redistributable": true,
-    "note": "Restored: stones fly back into an arch at sunrise (reversed rigid-body collapse)."
-  },
-  {
-    "path": "public/showcase/blender/b3_still.mp4",
-    "source": "Sermon Studio, rendered from blender-showcase/b3_still.py with Blender (EEVEE)",
-    "license": "Original work, shared with the studio",
-    "redistributable": true,
-    "note": "Peace, Be Still: a storm sea falls calm under a dawn sun."
-  },
-  {
-    "path": "public/showcase/blender/b4_seed.mp4",
-    "source": "Sermon Studio, rendered from blender-showcase/b4_seed.py with Blender (EEVEE)",
-    "license": "Original work, shared with the studio",
-    "redistributable": true,
-    "note": "From a Seed: a tree grows from a glowing seed."
-  },
-  {
-    "path": "public/showcase/blender/b5_gathered.mp4",
-    "source": "Sermon Studio, rendered from blender-showcase/b5_gathered.py with Blender (EEVEE)",
-    "license": "Original work, shared with the studio",
-    "redistributable": true,
-    "note": "Fan into Flame: embers gather into a still flame."
-  },
-  {
-    "path": "public/showcase/blender/b6_creation.mp4",
-    "source": "Sermon Studio, rendered from blender-showcase/b6_creation.py with Blender (Cycles), using Poly Haven scans and sky (CC0)",
-    "license": "Original work, shared with the studio",
-    "redistributable": true,
-    "note": "Creation: 30 s through Genesis 1, from darkness over the deep to a sunrise over a new coast."
   }
 ]

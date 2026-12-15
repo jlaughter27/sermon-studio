@@ -25,8 +25,6 @@ The engine is built on Remotion `4.0.549`. Screen size and safe area always come
 - **Church Ops MCP & Closed Learning Loop (`mcp/sermon-studio-mcp/`, `scripts/debrief.mjs`):**
   - 7-tool local MCP server (`fetch_esv_passage`, `verify_esv_verbatim`, `search_visual_registry`, `extract_palette`, `render_preview_frame`, `run_qa_contact_sheet`, `pco_fetch_upcoming_sunday` via Planning Center Services v2).
   - `npm run studio:debrief` — Post-Sunday 60s CLI with cold-start dampened EMA, candidate-constraint guardrail, winner promotion to `Proven Winners`, and atomic JSON writes with `--rollback`.
-- **Stage 1 Offline Blender Cycles Metal Forge (`forge/`):**
-  - `verify_metal.py` + 6 seamless 30s Cycles Metal plate scripts (`cathedral_dust_gold.py` with full-range `-color_range pc` black for additive `screen`, `obsidian_silk_waves.py`, `candlelit_stone.py`, `deep_nebula.py`, `cathedral_rays.py`, `neural_brain_cycles.py`) + optional `forge/blender-mcp.json`.
 
 ## Essential Commands
 ```bash
