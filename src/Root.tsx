@@ -10,6 +10,7 @@ import {
   SocialQuoteCard,
 } from "./layouts/DeckRenderer";
 import { ACTIVE_DECK } from "./activeDeck";
+import { ShowcaseFolders } from "./showcase/ShowcaseFolders";
 import { ScreenTest } from "./core/ScreenTest";
 import { CosmicSparkMotif } from "./library/motifs/cosmic-spark";
 import { NeuralPathwaysMotif } from "./library/motifs/neural-pathways";
@@ -261,6 +262,9 @@ export const RemotionRoot: React.FC = () => (
   <>
     {/* Setup aid: test pattern for the real screen (`npm run screen:test`) */}
     <Composition id="SCREEN-TEST" component={ScreenTest} durationInFrames={FPS * 10} fps={FPS} width={RENDER_TARGETS.wall.width} height={RENDER_TARGETS.wall.height} />
+
+    {/* Showcase: six Blender films and five slide animations (src/showcase) */}
+    <ShowcaseFolders />
 
     {/* 1:30 (2,700f @ 30fps) Symphonic Advent Series Bumper ("O Come, O Come, Emmanuel") */}
     <Folder name="00-Advent-Series-Bumper-1m30s">

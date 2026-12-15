@@ -75,6 +75,7 @@ The commands you will use most:
 | `npm run image:make` · `image:cutout` · `image:depth` · `image:upscale` | pictures made on this computer, free (optional, Apple Silicon) |
 | `npm run video:smooth -- <clip>` | smooth slow motion for filmed footage (optional) |
 | `npm run qa:iris` | EA's IRIS second opinion on flashing, red flashes and striped patterns (optional) |
+| `npm run showcase:blender` | re-render the six Blender showcase films after changing a scene (optional; needs Blender; `npm run showcase:assets` first for the Cycles films) |
 
 ## Try it in a few minutes
 

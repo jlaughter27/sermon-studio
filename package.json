@@ -24,6 +24,8 @@
     "qa:motion": "node scripts/qa-motion.mjs",
     "qa:read": "node scripts/qa-read.mjs",
     "qa:iris": "node scripts/qa-iris.mjs",
+    "showcase:blender": "node scripts/showcase-blender.mjs",
+    "showcase:assets": "node scripts/showcase-assets.mjs",
     "critique:packet": "node scripts/critique-packet.mjs",
     "pitch:frames": "node scripts/pitch-frames.mjs frames",
     "pitch:choose": "node scripts/pitch-frames.mjs choose",

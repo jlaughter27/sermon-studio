@@ -97,6 +97,8 @@ npm run ingest:depth
 
 The scripts are set up for Apple Silicon Macs (Cycles on Metal). On Windows or Linux with an NVIDIA card, change `prefs.compute_device_type = "METAL"` (and the `dev.type == "METAL"` check below it) to `"OPTIX"` or `"CUDA"` in each script. A bake takes from several minutes to an hour per plate.
 
+The six **showcase films** (`public/showcase/blender/`, folder `00D-Showcase-Blender-Films`) are already included, so the showcase works without Blender. You only need Blender to change one: edit its scene in `blender-showcase/` and run `npm run showcase:blender -- --only=<scene>`. Four are EEVEE (about 10–20 minutes per film on an M2 Max). Restored (`b2_restored`) and Creation (`b6_creation`) render in Cycles with scanned materials and photographed skies from Poly Haven (CC0); fetch those once with `npm run showcase:assets` (about 110 MB, kept out of git). Restored takes about 80 minutes; Creation is 30 seconds long and takes about 3 hours 40 minutes, so run it overnight. Any GPU that runs Blender 4.2+ works, no settings to change.
+
 ## 6. The original church's own artwork
 
 `npm run extras:check` also lists files under `public/local/`: the original church's series paper photographs, series key art, a music score and a character rig part. **These cannot be downloaded.** The Advent example and some Advent-themed samples look for them; without them, the paper shows as a flat colour. To use those scenes with this church's own look, put your own artwork at the same paths (keep it in `public/local/`), or build a new series theme (see `.claude/skills/studio-toolbox`).
